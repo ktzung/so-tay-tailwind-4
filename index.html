@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="vi" data-st-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sổ tay Tailwind CSS 4 · Hướng dẫn Tailwind CSS v4 bằng tiếng Việt</title>
+<meta name="description" content="Sổ tay Tailwind CSS v4 tiếng Việt: cài đặt, khái niệm, toàn tập utility, variant, @theme — kèm ví dụ sửa mã và CSS thực sinh.">
+<meta name="generator" content="Sổ tay Tailwind CSS 4 — v4.3.5">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/so-tay.css">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('st-theme') || 'auto';
+    var c = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-st-theme', t === 'auto' ? c : t);
+    document.documentElement.setAttribute('data-st-theme-pref', t);
+  } catch (e) {}
+})();
+</script>
+</head>
+<body class="st-body" data-trang="chu">
+<svg class="st-sprite" hidden aria-hidden="true"><defs>
+<symbol id="st-i-light" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3.1"/><path d="M8 1.2v1.5M8 13.3v1.5M14.8 8h-1.5M2.7 8H1.2M12.8 3.2l-1.1 1.1M4.3 11.7l-1.1 1.1M12.8 12.8l-1.1-1.1M4.3 4.3 3.2 3.2" stroke-linecap="round"/></symbol>
+<symbol id="st-i-dark" viewBox="0 0 16 16"><path d="M13.4 9.8A5.8 5.8 0 0 1 6.2 2.6a5.8 5.8 0 1 0 7.2 7.2Z" stroke-linejoin="round"/></symbol>
+<symbol id="st-i-auto" viewBox="0 0 16 16"><rect x="1.6" y="2.6" width="12.8" height="9" rx="1.5"/><path d="M5.2 13.6h5.6M8 11.6v2M8 2.6v9"/></symbol>
+<symbol id="st-i-search" viewBox="0 0 16 16"><circle cx="6.7" cy="6.7" r="4.5"/><path d="m10.1 10.1 3.3 3.3" stroke-linecap="round"/></symbol>
+<symbol id="st-i-menu" viewBox="0 0 16 16"><path d="M2.2 4.2h11.6M2.2 8h11.6M2.2 11.8h11.6" stroke-linecap="round"/></symbol>
+<symbol id="st-i-ext" viewBox="0 0 16 16"><path d="M6.6 3.4H3.4v9.2h9.2V9.4"/><path d="M9.6 2.4h4v4"/><path d="M13.6 2.4 7.4 8.6" stroke-linecap="round"/></symbol>
+<symbol id="st-i-chev" viewBox="0 0 16 16"><path d="m4.5 6.5 3.5 3.5 3.5-3.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+<a class="st-skip" href="#st-chinh">Nhảy tới nội dung chính</a>
+<header class="st-topbar">
+  <div class="st-topbar__in">
+    <button class="st-iconbtn st-only-mobile" id="st-menu-btn" aria-label="Mở mục lục" aria-expanded="false">
+      <svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"><use href="#st-i-menu"/></svg>
+    </button>
+    <a class="st-brand" href="index.html">
+      <span class="st-brand__mark">TW</span>
+      <span class="st-brand__text">Sổ tay Tailwind CSS 4<em>v4.3.5</em></span>
+    </a>
+    <div class="st-topbar__spacer"></div>
+    <button class="st-searchbtn" id="st-search-open">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><use href="#st-i-search"/></svg>
+      <span class="st-searchbtn__label">Tìm trong sổ tay…</span>
+      <kbd>Ctrl K</kbd>
+    </button>
+    <div class="st-menu" data-st-menu>
+      <button class="st-iconbtn" data-st-menu-btn aria-label="Chọn giao diện sáng tối" aria-expanded="false">
+        <svg class="st-icon-active" viewBox="0 0 16 16" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#st-i-auto"/></svg>
+      </button>
+      <div class="st-menu__pop">
+        <p class="st-menu__cap">Giao diện</p>
+        <button class="st-menu__item" data-st-theme-value="light"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#st-i-light"/></svg>Sáng</button>
+        <button class="st-menu__item" data-st-theme-value="dark"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#st-i-dark"/></svg>Tối</button>
+        <button class="st-menu__item" data-st-theme-value="auto"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#st-i-auto"/></svg>Theo hệ thống</button>
+      </div>
+    </div>
+    <a class="st-iconbtn" href="https://tailwindcss.com/docs/" target="_blank" rel="noopener" title="Docs chính thức (tiếng Anh)">
+      <svg viewBox="0 0 16 16" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#st-i-ext"/></svg>
+    </a>
+  </div>
+</header>
+<div class="st-progress"><i id="st-progress-bar"></i></div>
+<main class="st-home__main" id="st-chinh"><div class="st-hero">
+  <div class="st-hero__glow" aria-hidden="true"></div>
+  <div class="st-hero__in">
+    <p class="st-hero__eyebrow"><span class="st-dot-live"></span> Tailwind CSS v4.3.5 · hướng dẫn tiếng Việt</p>
+    <h1 class="st-hero__title">Sổ tay <em>Tailwind CSS 4</em></h1>
+    <p class="st-hero__lead">Từ dòng CDN đầu tiên đến hệ màu OKLCH, token theme và hệ biến thể.
+      Mọi ví dụ đều <strong>sửa được ngay trên trang</strong> — gõ mã, xem kết quả tức thì,
+      xem cả CSS mà Tailwind thực sinh ra.</p>
+    <div class="st-hero__cta">
+      <a class="st-btn st-btn-lg st-btn-primary" href="tai-lieu/bat-dau/installation.html">Bắt đầu cài đặt</a>
+      <a class="st-btn st-btn-lg st-btn-ghost" href="tai-lieu/bat-dau/upgrade-guide.html">v3 lên v4 đổi những gì?</a>
+    </div>
+    <dl class="st-hero__stats">
+      <div><dt>123</dt><dd>trang tra cứu</dd></div>
+      <div><dt>177</dt><dd>khung demo trực tiếp</dd></div>
+      <div><dt>15</dt><dd>nhóm chủ đề</dd></div>
+      <div><dt>99</dt><dd>trang tiện ích</dd></div>
+    </dl>
+  </div>
+  <div class="st-hero__side">
+    <div class="st-codecard">
+      <div class="st-codecard__bar"><i></i><i></i><i></i><span>index.html</span></div>
+      <pre><code class="language-bash">npm install tailwindcss @tailwindcss/vite</code></pre>
+      <pre><code class="language-js">// vite.config.js
+import &#123; tailwindcss &#125; from "@tailwindcss/vite";
+export default &#123; plugins: [tailwindcss()] &#125;;</code></pre>
+      <pre><code class="language-css">/* app.css */
+@import "tailwindcss";</code></pre>
+      <pre><code class="language-xml">&lt;div class="mx-auto max-w-6xl px-6 py-16"&gt;
+  &lt;div class="grid gap-6 md:grid-cols-2"&gt;
+    &lt;button class="rounded-lg bg-sky-500 px-4 py-2
+                   text-white hover:bg-sky-400"&gt;
+      Lưu
+    &lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+    </div>
+  </div>
+</div>
+<section class="st-home">
+  <div class="st-home__in">
+    <h2 class="st-sec__h2">Mười lăm phần của sổ tay</h2>
+    <p class="st-sec__sub">Đọc tuần tự nếu bạn mới làm quen; nhảy thẳng vào một nhóm nếu đang cần tra gấp.</p>
+    <div class="st-home__grid">
+      <article class="st-home__card" style="--st-mau:#38bdf8">
+        <header class="st-home__card-head">
+          <span class="st-home__num">01</span>
+          <div><h3>Bắt đầu</h3><p>Cài đặt theo từng lối dựng, setup trình soạn thảo và những gì thay đổi lớn ở v4.</p></div>
+        </header>
+        <div class="st-home__chips"><a class="st-home__chip" href="tai-lieu/bat-dau/installation.html">Cài đặt Tailwind CSS v4</a><a class="st-home__chip" href="tai-lieu/bat-dau/using-vite.html">Dựng với Vite</a><a class="st-home__chip" href="tai-lieu/bat-dau/using-nextjs.html">Dựng với Next.js</a><a class="st-home__chip" href="tai-lieu/bat-dau/using-laravel.html">Dựng với Laravel</a><a class="st-home__chip" href="tai-lieu/bat-dau/using-postcss.html">Dựng với PostCSS</a><a class="st-home__chip" href="tai-lieu/bat-dau/tailwind-cli.html">Dựng với Tailwind CLI</a><a class="st-home__chip" href="tai-lieu/bat-dau/play-cdn.html">Play CDN cho thử nghiệm</a><a class="st-home__chip" href="tai-lieu/bat-dau/framework-guides.html">Hướng dẫn theo framework</a></div>
+        <footer class="st-home__card-foot">
+          <span class="st-home__prog"><i style="width:100%"></i></span>
+          <span class="st-home__count">11/11 trang</span>
+          <a class="st-home__go" href="tai-lieu/bat-dau/installation.html">Vào phần này →</a>
+        </footer>
+      </article>
+      <article class="st-home__card" style="--st-mau:#818cf8">
+        <header class="st-home__card-head">
+          <span class="st-home__num">02</span>
+          <div><h3>Khái niệm cốt lõi</h3><p>Cách Tailwind v4 nghĩ: utility-first, biến thể, theme bằng CSS, và nguồn lớp.</p></div>
+        </header>
+        <div class="st-home__chips"><a class="st-home__chip" href="tai-lieu/khai-niem/styling-with-utility-classes.html">Viết style bằng utility class</a><a class="st-home__chip" href="tai-lieu/khai-niem/detecting-classes-in-source-files.html">Tailwind tìm lớp trong tệp nguồn như thế nào</a><a class="st-home__chip" href="tai-lieu/khai-niem/hover-focus-and-other-states.html">hover, focus và các trạng thái</a><a class="st-home__chip" href="tai-lieu/khai-niem/responsive-design.html">Thiết kế responsive</a><a class="st-home__chip" href="tai-lieu/khai-niem/dark-mode.html">Chế độ tối</a><a class="st-home__chip" href="tai-lieu/khai-niem/theme.html">Biến theme</a><a class="st-home__chip" href="tai-lieu/khai-niem/colors.html">Bảng màu mặc định</a><a class="st-home__chip" href="tai-lieu/khai-niem/adding-custom-styles.html">Thêm style tùy chỉnh</a></div>
+        <footer class="st-home__card-foot">
+          <span class="st-home__prog"><i style="width:100%"></i></span>
+          <span class="st-home__count">11/11 trang</span>
+          <a class="st-home__go" href="tai-lieu/khai-niem/styling-with-utility-classes.html">Vào phần này →</a>
+        </footer>
+      </article>
+      <article class="st-home__card" style="--st-mau:#2dd4bf">
+        <header class="st-home__card-head">
+          <span class="st-home__num">03</span>
+          <div><h3>Bố cục</h3><p>Hộp, luồng tài liệu, positioning và các tiện ích cắt/xếp khối.</p></div>
+        </header>
+        <div class="st-home__chips"><a class="st-home__chip" href="tai-lieu/bo-cuc/box-sizing.html">Box sizing</a><a class="st-home__chip" href="tai-lieu/bo-cuc/display.html">Display</a><a class="st-home__chip" href="tai-lieu/bo-cuc/position.html">Position</a><a class="st-home__chip is-cho" href="tai-lieu/bo-cuc/top-right-bottom-left.html">inset — top/right/bottom/left</a><a class="st-home__chip is-cho" href="tai-lieu/bo-cuc/z-index.html">z-index</a><a class="st-home__chip is-cho" href="tai-lieu/bo-cuc/isolation.html">Isolation</a><a class="st-home__chip" href="tai-lieu/bo-cuc/overflow.html">Overflow</a><a class="st-home__chip is-cho" href="tai-lieu/bo-cuc/overscroll-behavior.html">Overscroll</a></div>
+        <footer class="st-home__card-foot">
+          <span class="st-home__prog"><i style="width:27%"></i></span>
+          <span class="st-home__count">4/15 trang</span>
+          <a class="st-home__go" href="tai-lieu/bo-cuc/box-sizing.html">Vào phần này →</a>
+        </footer>
+      </article>
+      <article class="st-home__card" style="--st-mau:#f472b6">
+        <header class="st-home__card-head">
+          <span class="st-home__num">04</span>
+          <div><h3>Flexbox & Grid</h3><p>Xếp hàng một trục, lưới hai trục, khoảng hở và căn chỉnh.</p></div>
+        </header>
+        <div class="st-home__chips"><a class="st-home__chip" href="tai-lieu/luoi/flexbox.html">Flexbox</a><a class="st-home__chip" href="tai-lieu/luoi/grid-template.html">Grid template</a><a class="st-home__chip" href="tai-lieu/luoi/grid-placement.html">Grid placement</a><a class="st-home__chip" href="tai-lieu/luoi/grid-auto.html">Grid auto</a><a class="st-home__chip" href="tai-lieu/luoi/gap.html">Gap</a><a class="st-home__chip" href="tai-lieu/luoi/alignment.html">Căn chỉnh</a><a class="st-home__chip is-cho" href="tai-lieu/luoi/container.html">Container</a><a class="st-home__chip" href="tai-lieu/luoi/grid-vs-flex.html">Chọn Grid hay Flexbox</a></div>
+        <footer class="st-home__card-foot">
+          <span class="st-home__prog"><i style="width:88%"></i></span>
+          <span class="st-home__count">7/8 trang</span>
+          <a class="st-home__go" href="tai-lieu/luoi/flexbox.html">Vào phần này →</a>
+        </footer>
+      </article>
+      <article class="st-home__card" style="--st-mau:#fb923c">
+        <header class="st-home__card-head">
+          <span class="st-home__num">05</span>
+          <div><h3>Kích thước & khoảng cách</h3><p>Hệ thang spacing, kích thước theo viewport và trục logic.</p></div>
+        </header>
+        <div class="st-home__chips"><a class="st-home__chip is-cho" href="tai-lieu/kich-thuoc/width.html">Width</a><a class="st-home__chip is-cho" href="tai-lieu/kich-thuoc/min-width.html">Min width</a><a class="st-home__chip is-cho" href="tai-lieu/kich-thuoc/max-width.html">Max width</a><a class="st-home__chip is-cho" href="tai-lieu/kich-thuoc/height.html">Height</a><a class="st-home__chip is-cho" href="tai-lieu/kich-thuoc/min-max-height.html">Min & max height</a><a class="st-home__chip is-cho" href="tai-lieu/kich-thuoc/inline-block-size.html">Inline & block size</a><a class="st-home__chip is-cho" href="tai-lieu/kich-thuoc/padding.html">Padding</a><a class="st-home__chip is-cho" href="tai-lieu/kich-thuoc/margin.html">Margin</a></div>
+        <footer class="st-home__card-foot">
+          <span class="st-home__prog"><i style="width:0%"></i></span>
+          <span class="st-home__count">0/9 trang</span>
+          <span class="st-home__wait">Đang viết</span>
+        </footer>
+      </article>
+      <article class="st-home__card" style="--st-mau:#a78bfa">
+        <header class="st-home__card-head">
+          <span class="st-home__num">06</span>
+          <div><h3>Văn bản</h3><p>Phông chữ, cỡ chữ, màu, khoảng chữ và cách chữ vỡ dòng.</p></div>
+        </header>
+        <div class="st-home__chips"><a class="st-home__chip is-cho" href="tai-lieu/van-ban/color.html">Màu chữ</a><a class="st-home__chip is-cho" href="tai-lieu/van-ban/font-family.html">Phông chữ</a><a class="st-home__chip is-cho" href="tai-lieu/van-ban/font-size.html">Cỡ chữ</a><a class="st-home__chip is-cho" href="tai-lieu/van-ban/font-weight.html">Độ đậm</a><a class="st-home__chip is-cho" href="tai-lieu/van-ban/font-variant.html">Kiểu & biến thể chữ</a><a class="st-home__chip is-cho" href="tai-lieu/van-ban/text-align.html">Căn chữ</a><a class="st-home__chip is-cho" href="tai-lieu/van-ban/text-decoration.html">Gạch chân & gạch ngang</a><a class="st-home__chip is-cho" href="tai-lieu/van-ban/text-transform.html">Chuyển kiểu chữ</a></div>
+        <footer class="st-home__card-foot">
+          <span class="st-home__prog"><i style="width:0%"></i></span>
+          <span class="st-home__count">0/15 trang</span>
+          <span class="st-home__wait">Đang viết</span>
+        </footer>
+      </article>
+      <article class="st-home__card" style="--st-mau:#34d399">
+        <header class="st-home__card-head">
+          <span class="st-home__num">07</span>
+          <div><h3>Nền & ảnh</h3><p>Màu nền, gradient, nền ảnh, blend mode và mask.</p></div>
+        </header>
+        <div class="st-home__chips"><a class="st-home__chip is-cho" href="tai-lieu/nen/background-color.html">Màu nền</a><a class="st-home__chip is-cho" href="tai-lieu/nen/background-image.html">Ảnh nền & gradient</a><a class="st-home__chip is-cho" href="tai-lieu/nen/background-position.html">Vị trí nền</a><a class="st-home__chip is-cho" href="tai-lieu/nen/background-size-repeat.html">Cỡ & lặp nền</a><a class="st-home__chip is-cho" href="tai-lieu/nen/background-clip-origin.html">Clip & origin</a><a class="st-home__chip is-cho" href="tai-lieu/nen/mask.html">Mask</a><a class="st-home__chip is-cho" href="tai-lieu/nen/blend-mode.html">Blend mode</a><a class="st-home__chip is-cho" href="tai-lieu/nen/gradient-recipes.html">Công thức gradient</a></div>
+        <footer class="st-home__card-foot">
+          <span class="st-home__prog"><i style="width:0%"></i></span>
+          <span class="st-home__count">0/8 trang</span>
+          <span class="st-home__wait">Đang viết</span>
+        </footer>
+      </article>
+      <article class="st-home__card" style="--st-mau:#f59e0b">
+        <header class="st-home__card-head">
+          <span class="st-home__num">08</span>
+          <div><h3>Viền & outline</h3><p>Bo góc, viền, vòng ring và vạch chia.</p></div>
+        </header>
+        <div class="st-home__chips"><a class="st-home__chip is-cho" href="tai-lieu/vien/border-style-width.html">Kiểu & độ dày viền</a><a class="st-home__chip is-cho" href="tai-lieu/vien/border-color.html">Màu viền</a><a class="st-home__chip is-cho" href="tai-lieu/vien/border-radius.html">Bo góc</a><a class="st-home__chip is-cho" href="tai-lieu/vien/outline.html">Outline & focus ring</a><a class="st-home__chip is-cho" href="tai-lieu/vien/ring.html">Ring</a><a class="st-home__chip is-cho" href="tai-lieu/vien/divide.html">Vạch chia</a></div>
+        <footer class="st-home__card-foot">
+          <span class="st-home__prog"><i style="width:0%"></i></span>
+          <span class="st-home__count">0/6 trang</span>
+          <span class="st-home__wait">Đang viết</span>
+        </footer>
+      </article>
+      <article class="st-home__card" style="--st-mau:#ef4444">
+        <header class="st-home__card-head">
+          <span class="st-home__num">09</span>
+          <div><h3>Hiệu ứng</h3><p>Bóng, mờ, scheme màu và zoom.</p></div>
+        </header>
+        <div class="st-home__chips"><a class="st-home__chip is-cho" href="tai-lieu/hieu-ung/box-shadow.html">Box shadow</a><a class="st-home__chip is-cho" href="tai-lieu/hieu-ung/opacity.html">Opacity</a><a class="st-home__chip is-cho" href="tai-lieu/hieu-ung/filter.html">Filter</a><a class="st-home__chip is-cho" href="tai-lieu/hieu-ung/backdrop-filter.html">Backdrop filter</a><a class="st-home__chip is-cho" href="tai-lieu/hieu-ung/color-scheme.html">Color scheme</a><a class="st-home__chip is-cho" href="tai-lieu/hieu-ung/accent-caret.html">Accent & caret</a><a class="st-home__chip is-cho" href="tai-lieu/hieu-ung/zoom.html">Zoom</a></div>
+        <footer class="st-home__card-foot">
+          <span class="st-home__prog"><i style="width:0%"></i></span>
+          <span class="st-home__count">0/7 trang</span>
+          <span class="st-home__wait">Đang viết</span>
+        </footer>
+      </article>
+      <article class="st-home__card" style="--st-mau:#06b6d4">
+        <header class="st-home__card-head">
+          <span class="st-home__num">10</span>
+          <div><h3>Biến dạng</h3><p>Tịnh tiến, xoay, co giãn, phối cảnh 3D.</p></div>
+        </header>
+        <div class="st-home__chips"><a class="st-home__chip is-cho" href="tai-lieu/bien-dang/transform.html">Transform</a><a class="st-home__chip is-cho" href="tai-lieu/bien-dang/translate.html">Translate</a><a class="st-home__chip is-cho" href="tai-lieu/bien-dang/rotate.html">Rotate</a><a class="st-home__chip is-cho" href="tai-lieu/bien-dang/scale.html">Scale</a><a class="st-home__chip is-cho" href="tai-lieu/bien-dang/skew.html">Skew</a><a class="st-home__chip is-cho" href="tai-lieu/bien-dang/transform-origin.html">Transform origin</a><a class="st-home__chip is-cho" href="tai-lieu/bien-dang/perspective.html">Perspective</a><a class="st-home__chip is-cho" href="tai-lieu/bien-dang/transform-style.html">Transform style</a></div>
+        <footer class="st-home__card-foot">
+          <span class="st-home__prog"><i style="width:0%"></i></span>
+          <span class="st-home__count">0/8 trang</span>
+          <span class="st-home__wait">Đang viết</span>
+        </footer>
+      </article>
+      <article class="st-home__card" style="--st-mau:#6366f1">
+        <header class="st-home__card-head">
+          <span class="st-home__num">11</span>
+          <div><h3>Chuyển động</h3><p>Transition, animation và điều khiển cuộn có động.</p></div>
+        </header>
+        <div class="st-home__chips"><a class="st-home__chip is-cho" href="tai-lieu/chuyen-dong/transition.html">Transition</a><a class="st-home__chip is-cho" href="tai-lieu/chuyen-dong/timing-function.html">Hàm thời gian</a><a class="st-home__chip is-cho" href="tai-lieu/chuyen-dong/transition-behavior.html">Transition behavior</a><a class="st-home__chip is-cho" href="tai-lieu/chuyen-dong/animation.html">Animation</a><a class="st-home__chip is-cho" href="tai-lieu/chuyen-dong/will-change.html">Will change</a><a class="st-home__chip is-cho" href="tai-lieu/chuyen-dong/motion-recipes.html">Công thức chuyển động</a></div>
+        <footer class="st-home__card-foot">
+          <span class="st-home__prog"><i style="width:0%"></i></span>
+          <span class="st-home__count">0/6 trang</span>
+          <span class="st-home__wait">Đang viết</span>
+        </footer>
+      </article>
+      <article class="st-home__card" style="--st-mau:#14b8a6">
+        <header class="st-home__card-head">
+          <span class="st-home__num">12</span>
+          <div><h3>Bảng</h3><p>Bố cục bảng, đường viền và caption.</p></div>
+        </header>
+        <div class="st-home__chips"><a class="st-home__chip is-cho" href="tai-lieu/bang/table-layout.html">Table layout</a><a class="st-home__chip is-cho" href="tai-lieu/bang/caption-side.html">Caption side</a><a class="st-home__chip is-cho" href="tai-lieu/bang/border-collapse.html">Border collapse</a><a class="st-home__chip is-cho" href="tai-lieu/bang/table-recipes.html">Công thức bảng</a></div>
+        <footer class="st-home__card-foot">
+          <span class="st-home__prog"><i style="width:0%"></i></span>
+          <span class="st-home__count">0/4 trang</span>
+          <span class="st-home__wait">Đang viết</span>
+        </footer>
+      </article>
+      <article class="st-home__card" style="--st-mau:#e879f9">
+        <header class="st-home__card-head">
+          <span class="st-home__num">13</span>
+          <div><h3>Tương tác</h3><p>Con trỏ, cuộn, chạm và hành vi điều khiển form.</p></div>
+        </header>
+        <div class="st-home__chips"><a class="st-home__chip is-cho" href="tai-lieu/tuong-tac/appearance.html">Appearance</a><a class="st-home__chip is-cho" href="tai-lieu/tuong-tac/cursor.html">Cursor</a><a class="st-home__chip is-cho" href="tai-lieu/tuong-tac/pointer-events.html">Pointer events</a><a class="st-home__chip is-cho" href="tai-lieu/tuong-tac/resize.html">Resize</a><a class="st-home__chip is-cho" href="tai-lieu/tuong-tac/user-select.html">User select</a><a class="st-home__chip is-cho" href="tai-lieu/tuong-tac/field-sizing.html">Field sizing</a><a class="st-home__chip is-cho" href="tai-lieu/tuong-tac/touch-action.html">Touch action</a><a class="st-home__chip is-cho" href="tai-lieu/tuong-tac/scroll-behavior.html">Scroll behavior</a></div>
+        <footer class="st-home__card-foot">
+          <span class="st-home__prog"><i style="width:0%"></i></span>
+          <span class="st-home__count">0/10 trang</span>
+          <span class="st-home__wait">Đang viết</span>
+        </footer>
+      </article>
+      <article class="st-home__card" style="--st-mau:#94a3b8">
+        <header class="st-home__card-head">
+          <span class="st-home__num">14</span>
+          <div><h3>Trợ năng & mode ép buộc</h3><p>Lớp hỗ trợ screen reader và chế độ tương phản cao.</p></div>
+        </header>
+        <div class="st-home__chips"><a class="st-home__chip is-cho" href="tai-lieu/tro-giup/screen-readers.html">Lớp cho screen reader</a><a class="st-home__chip is-cho" href="tai-lieu/tro-giup/forced-color-adjust.html">Forced color adjust</a><a class="st-home__chip is-cho" href="tai-lieu/tro-giup/accessible-recipes.html">Công thức trợ năng</a></div>
+        <footer class="st-home__card-foot">
+          <span class="st-home__prog"><i style="width:0%"></i></span>
+          <span class="st-home__count">0/3 trang</span>
+          <span class="st-home__wait">Đang viết</span>
+        </footer>
+      </article>
+      <article class="st-home__card" style="--st-mau:#0ea5e9">
+        <header class="st-home__card-head">
+          <span class="st-home__num">15</span>
+          <div><h3>Tailwind Studio</h3><p>Bàn dựng trang chạy ngay trong trình duyệt: xếp khối, chỉnh variant, xuất HTML.</p></div>
+        </header>
+        <div class="st-home__chips"><a class="st-home__chip is-cho" href="tai-lieu/studio/xuong.html">Bàn dựng Tailwind Studio</a><a class="st-home__chip is-cho" href="tai-lieu/studio/khoi.html">Thư viện khối</a></div>
+        <footer class="st-home__card-foot">
+          <span class="st-home__prog"><i style="width:0%"></i></span>
+          <span class="st-home__count">0/2 trang</span>
+          <span class="st-home__wait">Đang viết</span>
+        </footer>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="st-shift">
+  <div class="st-shift__in">
+    <h2 class="st-sec__h2">Ba thay đổi lớn nhất của v6</h2>
+    <div class="st-shift__grid">
+      <article><span>01</span><h3>Màu chuyển sang OKLCH</h3><p>Bảng màu dựng bằng <code>oklch()</code> và <code>color-mix()</code>, thêm <code>light-dark()</code> cho chế độ sáng/tối — đều hơn về thị giác và gọn hơn hex.</p></article>
+      <article><span>02</span><h3>Bớt JavaScript</h3><p>Accordion dùng thẻ <code>&lt;details&gt;</code> gốc, Dialog dùng <code>&lt;dialog&gt;</code> gốc. Nhiều thành phần chạy được mà không cần script.</p></article>
+      <article><span>03</span><h3>Thành phần mới</h3><p>Field, Combobox, Datepicker, Chips, Drawer, Menu, Stepper, Avatar, Toggler, Prose và Nav overflow.</p></article>
+    </div>
+  </div>
+</section>
+</main><footer class="st-home__foot">
+  <div class="st-home__foot-in">
+    <p><strong>Sổ tay Tailwind CSS 4</strong> — tài liệu học tập tiếng Việt, biên soạn từ docs chính thức của Tailwind Labs.</p>
+    <p>Tailwind CSS: mã nguồn MIT, tài liệu CC BY 4.0. Sổ tay này ghi rõ nguồn ở cuối mỗi trang.</p>
+  </div>
+</footer>
+<div class="st-modal" id="st-search" hidden role="dialog" aria-modal="true" aria-label="Tìm kiếm trong sổ tay">
+  <div class="st-modal__box">
+    <div class="st-modal__head">
+      <svg viewBox="0 0 16 16" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><use href="#st-i-search"/></svg>
+      <input id="st-q" type="search" placeholder="Tìm theo tên trang, lớp CSS, từ khoá…" autocomplete="off" spellcheck="false">
+      <kbd>Esc</kbd>
+    </div>
+    <p class="st-modal__tip" id="st-tip">Thử gõ <code>bg-sky-500</code>, <code>md:grid-cols-3</code>, <code>--spacing</code> — tên lớp CSS được ưu tiên hơn văn xuôi.</p>
+    <ul class="st-results" id="st-results"></ul>
+    <div class="st-modal__foot"><span><kbd>↑</kbd><kbd>↓</kbd> di chuyển</span><span><kbd>Enter</kbd> mở trang</span></div>
+  </div>
+</div>
+<script src="assets/js/highlight/highlight.min.js"></script>
+<script src="assets/js/highlight/languages/xml.min.js"></script>
+<script src="assets/js/highlight/languages/css.min.js"></script>
+<script src="assets/js/highlight/languages/scss.min.js"></script>
+<script src="assets/js/highlight/languages/javascript.min.js"></script>
+<script src="assets/js/highlight/languages/typescript.min.js"></script>
+<script src="assets/js/highlight/languages/json.min.js"></script>
+<script src="assets/js/highlight/languages/bash.min.js"></script>
+<script src="assets/js/du-lieu.js"></script>
+<script src="assets/js/so-tay.js" defer></script>
+</body>
+</html>

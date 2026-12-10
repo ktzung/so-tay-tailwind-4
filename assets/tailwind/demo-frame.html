@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khung demo — Sổ tay Tailwind CSS</title>
+<link rel="stylesheet" href="../css/demo.css">
+</head>
+<body class="st-frame">
+<script>
+/* Hợp đồng giữa trang sổ tay và khung này (đo ngày 10-12-2026):
+   - Lần vẽ đầu: mã HTML nằm sau dấu # của URL. Hash không gửi lên server và không cần
+     origin chung, nên cơ chế này chạy nguyên vẹn cả khi mở trang bằng file://.
+   - Các lần sửa tiếp: page mẹ postMessage {type:'st-vi-ma', html}. Play CDN có theo dõi DOM
+     nên chỉ cần thay innerHTML là utility được sinh lại, không nạp lại frame.
+   - Chiều ngược lại, frame báo về {type:'st-vi-xong', css, cao} để page mẹ hiển thị panel
+     "CSS Tailwind thực sinh" và chỉnh chiều cao iframe sát nội dung. */
+(function () {
+  "use strict";
+
+  function giai_ma() {
+    var h = location.hash || "";
+    if (h.charAt(0) === "#") h = h.slice(1);
+    try {
+      return decodeURIComponent(h);
+    } catch (e) {
+      return h; // hash bị cắt giữa chuỗi escape — vẽ nguyên văn còn hơn trắng khung
+    }
+  }
+
+  // document.write trong lúc parse chạy ĐỒNG BỘ: markup có mặt trong DOM trước khi
+  // tailwindcss-browser đọc tài liệu, nên lần vẽ đầu không bị trễ một nhịp.
+  document.write(giai_ma());
+})();
+</script>
+<script src="./tailwindcss-browser-4.3.5.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  function class_dung_trong_frame() {
+    var ra = [];
+    document.querySelectorAll("[class]").forEach(function (el) {
+      el.classList.forEach(function (c) {
+        // lớp st-* là của sổ tay (demo.css), không phải Tailwind — đưa vào bảng kê thì người
+        // đọc sẽ tưởng Tailwind sinh ra chúng.
+        if (c.indexOf("st-") !== 0) ra.push(c);
+      });
+    });
+    return ra;
+  }
+
+  function thong_ke_css() {
+    var dung = class_dung_trong_frame();
+    var bat = [];
+    dung.forEach(function (c) {
+      var s;
+      try { s = (window.CSS && CSS.escape) ? CSS.escape(c) : c.replace(/[^a-zA-Z0-9_-]/g, "\\$&"); }
+      catch (e) { s = c; }
+      bat.push("." + s);
+    });
+    if (!bat.length) return "";
+    var dong = [];
+
+    function khop(sel) {
+      for (var i = 0; i < bat.length; i++) if (sel.indexOf(bat[i]) !== -1) return true;
+      return false;
+    }
+
+    /* Tailwind v4 BỌC mọi thứ trong @layer theme/base/components/utilities, nên rule thật nằm ở
+       tầng hai ba — duyệt phẳng `sheet.cssRules` chỉ thấy @layer và báo "chưa sinh quy tắc nào"
+       dù utility đang áp dụng đúng (đo 10-12-2026). Phải đệ quy. Vỏ @media/@supports được giữ lại
+       vì đó chính là thứ người đọc cần nhìn thấy của `md:` và `dark:`; vỏ @layer theme/base bỏ vì
+       đó là token và reset, không phải CSS của lớp đang demo. */
+    function duyet(rules, ven) {
+      Array.prototype.forEach.call(rules, function (r) {
+        if (r.selectorText !== undefined) {
+          if (khop(r.selectorText)) dong.push(ven + r.cssText.replace(/\s+/g, " ").trim());
+          return;
+        }
+        if (!r.cssRules) return;
+        var text = (r.cssText || "").trim();
+        if (/^@layer\s+(theme|base)\b/.test(text)) return;
+        var mo = "";
+        if (r.conditionText && /^@(media|supports)/.test(text)) mo = text.slice(0, text.indexOf("{")).trim();
+        if (mo) {
+          // Vỏ @media chỉ đáng in khi BÊN TRONG có quy tắc khớp lớp đang demo —
+          // không thì ra một khối rỗng "@media (…) { }" rất dễ hiểu nhầm là Tailwind sinh ra nó.
+          var truoc = dong.length;
+          duyet(r.cssRules, ven + "  ");
+          if (dong.length === truoc) return;
+          dong.splice(truoc, 0, ven + mo + " {");
+          dong.push(ven + "}");
+          return;
+        }
+        duyet(r.cssRules, ven);
+      });
+    }
+
+    Array.prototype.forEach.call(document.styleSheets, function (sheet) {
+      var rules;
+      try {
+        rules = sheet.cssRules;
+      } catch (e) {
+        return; // sheet không đọc được — bỏ qua, không đoán mò
+      }
+      if (rules) duyet(rules, "");
+    });
+    return dong.filter(function (v, i) { return dong.indexOf(v) === i; }).join("\n");
+  }
+
+  /* Đo CHIỀU CAO NỘI DUNG, không đo scrollHeight của documentElement: cái đó không bao giờ
+     nhỏ hơn viewport, mà viewport lại do trang mẹ đặt theo chính số này — vòng lặp tự tham
+     chiếu khiến khung kẹt ở chiều cao khởi điểm (đo 10-12: thẻ navbar 90 px vẫn chiếm 248 px,
+     thành một khoảng trắng lớn dưới demo). Lấy đáy của phần tử cuối cùng trong body. */
+  function do_cao() {
+    var b = document.body;
+    if (!b) return 0;
+    var dem = 0;
+    Array.prototype.forEach.call(b.children, function (el) {
+      var h = el.getBoundingClientRect().bottom;
+      if (h > dem) dem = h;
+    });
+    var ven = parseFloat(getComputedStyle(b).paddingBottom) || 0;
+    return Math.round(Math.max(dem + ven, b.scrollHeight));
+  }
+
+  /* clientWidth của documentElement = bề rộng viewport mà media query bên trong frame thật
+     sự nhìn thấy (đã trừ scrollbar). Trang mẹ dùng số này để in nhãn bề rộng, nên người đọc
+     thấy chính xác con số quyết định sm/md/lg/xl thay vì số mình vừa chọn. */
+  function do_rong_thuc() {
+    var d = document.documentElement;
+    return d ? d.clientWidth : 0;
+  }
+
+  var dem = 0;
+  function bao() {
+    var tin = { type: "st-vi-xong", css: thong_ke_css(), cao: do_cao(), rong: do_rong_thuc(), da: ++dem };
+    try { parent.postMessage(tin, "*"); } catch (e) {}
+    return tin;
+  }
+
+  window.addEventListener("message", function (e) {
+    var d = e.data || {};
+    if (d.type !== "st-vi-ma") return;
+    document.body.innerHTML = d.html || "";
+    document.body.classList.add("st-frame");
+    ve_lai();
+  });
+
+  /* Play CDN sinh <style> SAU khi tài liệu đã parse xong, nên đọc CSS ngay là đọc tài liệu
+     chưa áp style — biểu hiện là chuỗi rỗng. Điều kiện dừng: đã lấy được rule, hoặc đã qua
+     12 nhịp (~200ms), hoặc không còn lớp utility nào để sinh. */
+  function ve_lai() {
+    var nhip = 0;
+    (function thu() {
+      var da = thong_ke_css();
+      nhip++;
+      if (da || nhip > 12) {
+        setTimeout(bao, 60); // một nhịp nữa cho Lightning CSS ghi đủ rule
+        return;
+      }
+      requestAnimationFrame(thu);
+    })();
+  }
+
+  if (document.readyState === "complete" || document.readyState === "interactive") ve_lai();
+  else window.addEventListener("DOMContentLoaded", ve_lai);
+})();
+</script>
+</body>
+</html>

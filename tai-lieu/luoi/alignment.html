@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="vi" data-st-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alignment — justify-*, items-*, self-*, place-* · Sổ tay Tailwind CSS 4</title>
+<meta name="description" content="Sơ đồ tra nhanh căn chỉnh trong Tailwind v4: trục nào (inline hay block), tầng nào (khối, con, hay chính nó), và vì sao justify-center nhảy sang dọc.">
+<meta name="generator" content="Sổ tay Tailwind CSS 4 — v4.3.5">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/fonts.css">
+<link rel="stylesheet" href="../../assets/css/so-tay.css">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('st-theme') || 'auto';
+    var c = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-st-theme', t === 'auto' ? c : t);
+    document.documentElement.setAttribute('data-st-theme-pref', t);
+  } catch (e) {}
+})();
+</script>
+</head>
+<body class="st-body" data-trang="tai-lieu">
+<svg class="st-sprite" hidden aria-hidden="true"><defs>
+<symbol id="st-i-light" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3.1"/><path d="M8 1.2v1.5M8 13.3v1.5M14.8 8h-1.5M2.7 8H1.2M12.8 3.2l-1.1 1.1M4.3 11.7l-1.1 1.1M12.8 12.8l-1.1-1.1M4.3 4.3 3.2 3.2" stroke-linecap="round"/></symbol>
+<symbol id="st-i-dark" viewBox="0 0 16 16"><path d="M13.4 9.8A5.8 5.8 0 0 1 6.2 2.6a5.8 5.8 0 1 0 7.2 7.2Z" stroke-linejoin="round"/></symbol>
+<symbol id="st-i-auto" viewBox="0 0 16 16"><rect x="1.6" y="2.6" width="12.8" height="9" rx="1.5"/><path d="M5.2 13.6h5.6M8 11.6v2M8 2.6v9"/></symbol>
+<symbol id="st-i-search" viewBox="0 0 16 16"><circle cx="6.7" cy="6.7" r="4.5"/><path d="m10.1 10.1 3.3 3.3" stroke-linecap="round"/></symbol>
+<symbol id="st-i-menu" viewBox="0 0 16 16"><path d="M2.2 4.2h11.6M2.2 8h11.6M2.2 11.8h11.6" stroke-linecap="round"/></symbol>
+<symbol id="st-i-ext" viewBox="0 0 16 16"><path d="M6.6 3.4H3.4v9.2h9.2V9.4"/><path d="M9.6 2.4h4v4"/><path d="M13.6 2.4 7.4 8.6" stroke-linecap="round"/></symbol>
+<symbol id="st-i-chev" viewBox="0 0 16 16"><path d="m4.5 6.5 3.5 3.5 3.5-3.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+<a class="st-skip" href="#st-chinh">Nhảy tới nội dung chính</a>
+<header class="st-topbar">
+  <div class="st-topbar__in">
+    <button class="st-iconbtn st-only-mobile" id="st-menu-btn" aria-label="Mở mục lục" aria-expanded="false">
+      <svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"><use href="#st-i-menu"/></svg>
+    </button>
+    <a class="st-brand" href="../../index.html">
+      <span class="st-brand__mark">TW</span>
+      <span class="st-brand__text">Sổ tay Tailwind CSS 4<em>v4.3.5</em></span>
+    </a>
+    <div class="st-topbar__spacer"></div>
+    <button class="st-searchbtn" id="st-search-open">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><use href="#st-i-search"/></svg>
+      <span class="st-searchbtn__label">Tìm trong sổ tay…</span>
+      <kbd>Ctrl K</kbd>
+    </button>
+    <div class="st-menu" data-st-menu>
+      <button class="st-iconbtn" data-st-menu-btn aria-label="Chọn giao diện sáng tối" aria-expanded="false">
+        <svg class="st-icon-active" viewBox="0 0 16 16" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#st-i-auto"/></svg>
+      </button>
+      <div class="st-menu__pop">
+        <p class="st-menu__cap">Giao diện</p>
+        <button class="st-menu__item" data-st-theme-value="light"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#st-i-light"/></svg>Sáng</button>
+        <button class="st-menu__item" data-st-theme-value="dark"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#st-i-dark"/></svg>Tối</button>
+        <button class="st-menu__item" data-st-theme-value="auto"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#st-i-auto"/></svg>Theo hệ thống</button>
+      </div>
+    </div>
+    <a class="st-iconbtn" href="https://tailwindcss.com/docs/" target="_blank" rel="noopener" title="Docs chính thức (tiếng Anh)">
+      <svg viewBox="0 0 16 16" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#st-i-ext"/></svg>
+    </a>
+  </div>
+</header>
+<div class="st-progress"><i id="st-progress-bar"></i></div>
+<div class="st-shell">
+<aside class="st-sidebar" id="st-sidebar" aria-label="Mục lục sổ tay">
+  <div class="st-sidebar__in">
+    <details class="st-nav__group" style="--st-mau:#38bdf8">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bắt đầu</span>
+        <span class="st-nav__count">11/11</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/installation.html">Cài đặt Tailwind CSS v4</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/using-vite.html">Dựng với Vite</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/using-nextjs.html">Dựng với Next.js</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/using-laravel.html">Dựng với Laravel</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/using-postcss.html">Dựng với PostCSS</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/tailwind-cli.html">Dựng với Tailwind CLI</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/play-cdn.html">Play CDN cho thử nghiệm</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/framework-guides.html">Hướng dẫn theo framework</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/editor-setup.html">Setup trình soạn thảo</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/compatibility.html">Tương thích trình duyệt</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/upgrade-guide.html">Nâng cấp từ v3 lên v4</a>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#818cf8">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Khái niệm cốt lõi</span>
+        <span class="st-nav__count">11/11</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/khai-niem/styling-with-utility-classes.html">Viết style bằng utility class</a>
+        <a class="st-nav__link" href="../../tai-lieu/khai-niem/detecting-classes-in-source-files.html">Tailwind tìm lớp trong tệp nguồn như thế nào</a>
+        <a class="st-nav__link" href="../../tai-lieu/khai-niem/hover-focus-and-other-states.html">hover, focus và các trạng thái</a>
+        <a class="st-nav__link" href="../../tai-lieu/khai-niem/responsive-design.html">Thiết kế responsive</a>
+        <a class="st-nav__link" href="../../tai-lieu/khai-niem/dark-mode.html">Chế độ tối</a>
+        <a class="st-nav__link" href="../../tai-lieu/khai-niem/theme.html">Biến theme</a>
+        <a class="st-nav__link" href="../../tai-lieu/khai-niem/colors.html">Bảng màu mặc định</a>
+        <a class="st-nav__link" href="../../tai-lieu/khai-niem/adding-custom-styles.html">Thêm style tùy chỉnh</a>
+        <a class="st-nav__link" href="../../tai-lieu/khai-niem/functions-and-directives.html">Hàm và chỉ thị</a>
+        <a class="st-nav__link" href="../../tai-lieu/khai-niem/preflight.html">Preflight</a>
+        <a class="st-nav__link" href="../../tai-lieu/khai-niem/variant-list.html">Toàn tập variant <span class="st-tag-new">mới</span></a>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#2dd4bf">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bố cục</span>
+        <span class="st-nav__count">4/15</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/box-sizing.html">Box sizing</a>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/display.html">Display</a>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/position.html">Position</a>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">inset — top/right/bottom/left</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">z-index</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Isolation</span>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/overflow.html">Overflow</a>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Overscroll</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Aspect ratio</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Multi-column</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Page break</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Float & clear</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Object fit & position</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Visibility</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Backface visibility</span>
+      </div>
+    </details>
+    <details class="st-nav__group" open style="--st-mau:#f472b6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Flexbox & Grid</span>
+        <span class="st-nav__count">7/8</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/luoi/flexbox.html">Flexbox</a>
+        <a class="st-nav__link" href="../../tai-lieu/luoi/grid-template.html">Grid template</a>
+        <a class="st-nav__link" href="../../tai-lieu/luoi/grid-placement.html">Grid placement</a>
+        <a class="st-nav__link" href="../../tai-lieu/luoi/grid-auto.html">Grid auto</a>
+        <a class="st-nav__link" href="../../tai-lieu/luoi/gap.html">Gap</a>
+        <a class="st-nav__link is-active" href="../../tai-lieu/luoi/alignment.html" aria-current="page">Căn chỉnh</a>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Container</span>
+        <a class="st-nav__link" href="../../tai-lieu/luoi/grid-vs-flex.html">Chọn Grid hay Flexbox <span class="st-tag-new">mới</span></a>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#fb923c">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Kích thước & khoảng cách</span>
+        <span class="st-nav__count">0/9</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Width</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Min width</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Max width</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Height</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Min & max height</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Inline & block size</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Padding</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Margin</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Thang spacing</span>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#a78bfa">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Văn bản</span>
+        <span class="st-nav__count">0/15</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Màu chữ</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Phông chữ</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Cỡ chữ</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Độ đậm</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Kiểu & biến thể chữ</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Căn chữ</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Gạch chân & gạch ngang</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Chuyển kiểu chữ</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Dòng & khoảng chữ</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Khoảng trắng & vỡ dòng</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Cắt chữ</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Danh sách</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Nội dung generated</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Căn dọc</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Công thức xếp chữ</span>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#34d399">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Nền & ảnh</span>
+        <span class="st-nav__count">0/8</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Màu nền</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Ảnh nền & gradient</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Vị trí nền</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Cỡ & lặp nền</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Clip & origin</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Mask</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Blend mode</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Công thức gradient</span>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#f59e0b">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Viền & outline</span>
+        <span class="st-nav__count">0/6</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Kiểu & độ dày viền</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Màu viền</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Bo góc</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Outline & focus ring</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Ring</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Vạch chia</span>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#ef4444">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Hiệu ứng</span>
+        <span class="st-nav__count">0/7</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Box shadow</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Opacity</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Filter</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Backdrop filter</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Color scheme</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Accent & caret</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Zoom</span>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#06b6d4">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Biến dạng</span>
+        <span class="st-nav__count">0/8</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Transform</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Translate</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Rotate</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Scale</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Skew</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Transform origin</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Perspective</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Transform style</span>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#6366f1">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Chuyển động</span>
+        <span class="st-nav__count">0/6</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Transition</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Hàm thời gian</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Transition behavior</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Animation</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Will change</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Công thức chuyển động</span>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#14b8a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bảng</span>
+        <span class="st-nav__count">0/4</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Table layout</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Caption side</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Border collapse</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Công thức bảng</span>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#e879f9">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Tương tác</span>
+        <span class="st-nav__count">0/10</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Appearance</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Cursor</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Pointer events</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Resize</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">User select</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Field sizing</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Touch action</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Scroll behavior</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Scroll snap</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Scrollbar</span>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#94a3b8">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Trợ năng & mode ép buộc</span>
+        <span class="st-nav__count">0/3</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Lớp cho screen reader</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Forced color adjust</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Công thức trợ năng</span>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#0ea5e9">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Tailwind Studio</span>
+        <span class="st-nav__count">0/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Bàn dựng Tailwind Studio</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Thư viện khối</span>
+      </div>
+    </details>
+    <div class="st-sidebar__foot">
+      <p>Bám sát docs chính thức <strong>v4.3.5</strong>. Mọi utility trong sổ tay đều được biên dịch thật bằng Tailwind CLI trước khi trang được sinh.</p>
+    </div>
+  </div>
+</aside>
+<div class="st-scrim" id="st-scrim" hidden></div>
+  <main class="st-main" id="st-chinh">
+    <div class="st-col">
+<div class="st-masthead" style="--st-mau:#f472b6">
+  <p class="st-masthead__crumb">Flexbox & Grid <span aria-hidden="true">/</span> Alignment — justify-*, items-*, self-*, place-*</p>
+  <h1 class="st-masthead__title">Alignment — justify-*, items-*, self-*, place-*</h1>
+  <p class="st-masthead__lead">Chín tệp docs gộp về đúng hai câu hỏi: lệnh này chạy trên <strong>trục nào</strong> và gửi tới <strong>tầng nào</strong>. Trả lời được hai câu đó thì không phải học thuộc lớp — và không còn cảnh <code>justify-center</code> “không ăn”.</p>
+  <ul class="st-masthead__meta">
+    <li><span>Nhóm</span><strong>Flexbox & Grid</strong></li>
+    <li><span>Docs gốc</span><a href="https://tailwindcss.com/docs/justify-content" target="_blank" rel="noopener">justify-content</a></li>
+    
+  </ul>
+</div>
+      <article class="st-article">
+<div class="callout callout-quan-trong">
+<p><strong>Tiền tố lớp không nhất quán, và đó là nguồn lỗi số một.</strong> Trong Tailwind, <code class="st-nowrap">items-*</code>, <code class="st-nowrap">self-*</code>, <code class="st-nowrap">content-*</code> là viết tắt của <strong><code class="st-nowrap">align-</code></strong>items / align-self / align-content, còn <code class="st-nowrap">justify-*</code> lại là viết tắt của <strong><code class="st-nowrap">justify-</code></strong>content. Vậy <code class="st-nowrap">content-center</code> = <code>align-content: center</code> (trục dọc), còn <code class="st-nowrap">justify-center</code> = <code>justify-content: center</code> (trục ngang) — trái ngược hẳn linh tính. Quy tắc nhớ: <strong><code class="st-nowrap">align-*</code> là trục BLOCK (dọc ở văn bản LTR), <code class="st-nowrap">justify-*</code> là trục INLINE (ngang)</strong>. Riêng họ <code class="st-nowrap">-safe</code> (<code class="st-nowrap">justify-end-safe</code>, <code class="st-nowrap">place-items-center-safe</code>…) là chữ ký của bộ utility v4: bạn sẽ thấy nó trong demo của trang khác và tưởng lớp bịa — nó có thật.</p>
+</div>
+<h2 id="trục-hay-hướng-nhìn-flex-direction-đừng-nhìn-tên-lớp">Trục hay hướng: nhìn <code class="st-nowrap">flex-direction</code>, đừng nhìn tên lớp</h2>
+<p>Ở grid, hai trục dính chặt vào vật lý: inline = ngang, block = dọc. Ở flex thì khác — <code class="st-nowrap">flex-direction</code> <strong>quay luôn trục inline</strong>, nên mọi <code class="st-nowrap">justify-*</code> đổi hướng theo nó.</p>
+<div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Hai khung, cùng lớp justify-center + items-end</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button><button type="button" class="st-demo__mode" data-mode="css" title="Xem CSS mà Tailwind thực sinh cho ví dụ">CSS</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hạ bề rộng khung xem. Khung ở đây là iframe thật nên bề rộng khung điều khiển luôn breakpoint sm/md/lg/xl/2xl — chọn 768 px thì md: đổi bố cục ngay, không cần giãn cửa sổ. Trang tự bật chế độ Kết quả để khung có nguyên bề ngang, và nhãn bên cạnh hiển thị bề rộng THẬT mà media query nhìn thấy."><option value="">Tự do</option><option value="375">375 px · điện thoại</option><option value="640">640 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><span class="st-demo__rong" aria-live="polite"></span><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><iframe class="st-demo__canvas st-demo__frame" title="Hai khung, cùng lớp justify-center + items-end" loading="lazy"></iframe></div><div class="st-demo__pane st-demo__pane--css"><p class="st-demo__css-cap">CSS Tailwind thực sinh cho khung này</p><pre class="st-demo__css" aria-live="polite"></pre></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="grid gap-3 sm:grid-cols-2"&gt;
+  &lt;div class="flex h-44 items-end justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 p-3"&gt;
+    &lt;div class="st-cell w-14 py-2"&gt;01&lt;/div&gt;
+    &lt;div class="st-cell w-14 py-2"&gt;02&lt;/div&gt;
+    &lt;div class="st-cell w-14 py-4"&gt;03&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="flex h-44 flex-col items-end justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 p-3"&gt;
+    &lt;div class="st-cell w-14 py-1"&gt;01&lt;/div&gt;
+    &lt;div class="st-cell w-14 py-1"&gt;02&lt;/div&gt;
+    &lt;div class="st-cell w-14 py-1"&gt;03&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Khung dưới chỉ thêm flex-col. Bỏ lớp đó đi và cả cụm nhảy từ hàng sang cột — justify-center chạy trên trục inline, không phải trục ngang.</p></div>
+<p>Cùng một <code class="st-nowrap">justify-center</code>: hàng thì gom cụm vào giữa <strong>ngang</strong>, cột thì gom vào giữa <strong>dọc</strong>. Còn <code class="st-nowrap">items-end</code> lộn từ “đáy” sang “mép phải”. Đó là lý do không nên dịch <code class="st-nowrap">items-*</code> là “căn dọc”.</p>
+<div class="st-table-wrap"><table>
+<thead>
+<tr>
+<th>Lớp</th>
+<th>CSS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="st-nowrap">justify-normal</code></td>
+<td><code>justify-content: normal;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">justify-start</code></td>
+<td><code>justify-content: flex-start;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">justify-center</code></td>
+<td><code>justify-content: center;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">justify-center-safe</code></td>
+<td><code>justify-content: safe center;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">justify-end</code></td>
+<td><code>justify-content: flex-end;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">justify-end-safe</code></td>
+<td><code>justify-content: safe flex-end;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">justify-between</code></td>
+<td><code>justify-content: space-between;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">justify-around</code></td>
+<td><code>justify-content: space-around;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">justify-evenly</code></td>
+<td><code>justify-content: space-evenly;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">justify-stretch</code></td>
+<td><code>justify-content: stretch;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">justify-baseline</code></td>
+<td><code>justify-content: baseline;</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code class="st-nowrap">justify-stretch</code> và <code class="st-nowrap">justify-baseline</code> chỉ có nghĩa với grid (và flex nhiều dòng); với flex một dòng, stretch trên trục main không tạo thêm chỗ cho ai — muốn item to ra theo trục main thì dùng <code>grow</code> hoặc <code class="st-nowrap">w-full</code>.</p>
+<h2 id="ba-tầng-khối-track-mọi-item-hay-chính-item-này">Ba tầng: khối track, mọi item, hay chính item này</h2>
+<div class="st-table-wrap"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Viết</th>
+<th>Thuộc tính thật</th>
+<th>Trục</th>
+<th>Ai nhận lệnh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="st-nowrap">content-*</code></td>
+<td><code class="st-nowrap">align-content</code></td>
+<td>block</td>
+<td>cả cụm track</td>
+</tr>
+<tr>
+<td><code class="st-nowrap">justify-*</code></td>
+<td><code class="st-nowrap">justify-content</code></td>
+<td>inline</td>
+<td>cả cụm item/track</td>
+</tr>
+<tr>
+<td><code class="st-nowrap">items-*</code></td>
+<td><code class="st-nowrap">align-items</code></td>
+<td>block</td>
+<td>mọi item trong container</td>
+</tr>
+<tr>
+<td><code class="st-nowrap">justify-items-*</code></td>
+<td><code class="st-nowrap">justify-items</code></td>
+<td>inline</td>
+<td>mọi item (chỉ grid)</td>
+</tr>
+<tr>
+<td><code class="st-nowrap">self-*</code></td>
+<td><code class="st-nowrap">align-self</code></td>
+<td>block</td>
+<td>đúng một item</td>
+</tr>
+<tr>
+<td><code class="st-nowrap">justify-self-*</code></td>
+<td><code class="st-nowrap">justify-self</code></td>
+<td>inline</td>
+<td>đúng một item (chỉ grid)</td>
+</tr>
+</tbody>
+</table></div>
+<div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Ba tầng trong một khung: content-center + items-end + self-stretch</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button><button type="button" class="st-demo__mode" data-mode="css" title="Xem CSS mà Tailwind thực sinh cho ví dụ">CSS</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hạ bề rộng khung xem. Khung ở đây là iframe thật nên bề rộng khung điều khiển luôn breakpoint sm/md/lg/xl/2xl — chọn 768 px thì md: đổi bố cục ngay, không cần giãn cửa sổ. Trang tự bật chế độ Kết quả để khung có nguyên bề ngang, và nhãn bên cạnh hiển thị bề rộng THẬT mà media query nhìn thấy."><option value="">Tự do</option><option value="375">375 px · điện thoại</option><option value="640">640 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><span class="st-demo__rong" aria-live="polite"></span><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><iframe class="st-demo__canvas st-demo__frame" title="Ba tầng trong một khung: content-center + items-end + self-stretch" loading="lazy"></iframe></div><div class="st-demo__pane st-demo__pane--css"><p class="st-demo__css-cap">CSS Tailwind thực sinh cho khung này</p><pre class="st-demo__css" aria-live="polite"></pre></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="grid h-64 grid-cols-3 content-center items-end gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs"&gt;
+  &lt;div class="st-cell w-full py-2"&gt;items-end&lt;/div&gt;
+  &lt;div class="st-cell w-full py-6"&gt;items-end&lt;/div&gt;
+  &lt;div class="st-cell w-full self-stretch"&gt;self-stretch&lt;/div&gt;
+  &lt;div class="st-cell w-full py-3"&gt;items-end&lt;/div&gt;
+  &lt;div class="st-cell w-full"&gt;items-end&lt;/div&gt;
+&lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Sửa self-stretch thành self-center để xem tầng item thắng tầng container.</p></div>
+<p><code class="st-nowrap">content-center</code> dồn <strong>cả hai hàng</strong> vào giữa theo trục block; <code class="st-nowrap">items-end</code> dán mỗi ô xuống đáy <strong>ô của nó</strong>; <code class="st-nowrap">self-stretch</code> phủ lệnh của cha cho một mình ô số 3. Thứ tự ưu tiên: <code class="st-nowrap">self-*</code> &gt; <code class="st-nowrap">items-*</code>, và <code class="st-nowrap">content-*</code> đứng ở tầng khác nên không “đánh nhau” với hai cái kia.</p>
+<div class="st-table-wrap"><table>
+<thead>
+<tr>
+<th>Lớp</th>
+<th>CSS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="st-nowrap">content-normal</code></td>
+<td><code>align-content: normal;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">content-start</code></td>
+<td><code>align-content: flex-start;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">content-center</code></td>
+<td><code>align-content: center;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">content-end</code></td>
+<td><code>align-content: flex-end;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">content-between</code></td>
+<td><code>align-content: space-between;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">content-around</code></td>
+<td><code>align-content: space-around;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">content-evenly</code></td>
+<td><code>align-content: space-evenly;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">content-baseline</code></td>
+<td><code>align-content: baseline;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">content-stretch</code></td>
+<td><code>align-content: stretch;</code></td>
+</tr>
+</tbody>
+</table></div>
+<div class="st-table-wrap"><table>
+<thead>
+<tr>
+<th>Lớp</th>
+<th>CSS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="st-nowrap">items-stretch</code></td>
+<td><code>align-items: stretch;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">items-start</code></td>
+<td><code>align-items: flex-start;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">items-center</code></td>
+<td><code>align-items: center;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">items-center-safe</code></td>
+<td><code>align-items: safe center;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">items-end</code></td>
+<td><code>align-items: flex-end;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">items-end-safe</code></td>
+<td><code>align-items: safe flex-end;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">items-baseline</code></td>
+<td><code>align-items: baseline;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">items-baseline-last</code></td>
+<td><code>align-items: last baseline;</code></td>
+</tr>
+</tbody>
+</table></div>
+<div class="st-table-wrap"><table>
+<thead>
+<tr>
+<th>Lớp</th>
+<th>CSS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="st-nowrap">self-auto</code></td>
+<td><code>align-self: auto;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">self-start</code></td>
+<td><code>align-self: flex-start;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">self-center</code></td>
+<td><code>align-self: center;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">self-center-safe</code></td>
+<td><code>align-self: safe center;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">self-end</code></td>
+<td><code>align-self: flex-end;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">self-end-safe</code></td>
+<td><code>align-self: safe flex-end;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">self-stretch</code></td>
+<td><code>align-self: stretch;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">self-baseline</code></td>
+<td><code>align-self: baseline;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">self-baseline-last</code></td>
+<td><code>align-self: last baseline;</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Ba họ <strong>không đều nhau</strong>: chỉ <code class="st-nowrap">content-*</code> có <code class="st-nowrap">between/around/evenly</code>; chỉ <code class="st-nowrap">items-*</code> và <code class="st-nowrap">self-*</code> có <code>baseline</code>; chỉ <code class="st-nowrap">self-*</code> có <code>auto</code> (quay về nhận lệnh từ <code class="st-nowrap">items-*</code>). Không tồn tại <code class="st-nowrap">items-between</code> hay <code class="st-nowrap">self-between</code> — đó là <code class="st-nowrap">content-between</code>/<code class="st-nowrap">justify-between</code>.</p>
+<h2 id="vì-sao-content-center-trông-như-không-làm-gì">Vì sao <code class="st-nowrap">content-center</code> trông như không làm gì?</h2>
+<p>Vì nó đúng là không làm gì — khi không còn chỗ trống. <code class="st-nowrap">align-content</code> chỉ phân phối <strong>phần dư</strong>; hết phần dư thì mọi giá trị cho cùng một kết quả.</p>
+<div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Cùng content-center, khác nhau ở chiều cao khung</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button><button type="button" class="st-demo__mode" data-mode="css" title="Xem CSS mà Tailwind thực sinh cho ví dụ">CSS</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hạ bề rộng khung xem. Khung ở đây là iframe thật nên bề rộng khung điều khiển luôn breakpoint sm/md/lg/xl/2xl — chọn 768 px thì md: đổi bố cục ngay, không cần giãn cửa sổ. Trang tự bật chế độ Kết quả để khung có nguyên bề ngang, và nhãn bên cạnh hiển thị bề rộng THẬT mà media query nhìn thấy."><option value="">Tự do</option><option value="375">375 px · điện thoại</option><option value="640">640 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><span class="st-demo__rong" aria-live="polite"></span><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><iframe class="st-demo__canvas st-demo__frame" title="Cùng content-center, khác nhau ở chiều cao khung" loading="lazy"></iframe></div><div class="st-demo__pane st-demo__pane--css"><p class="st-demo__css-cap">CSS Tailwind thực sinh cho khung này</p><pre class="st-demo__css" aria-live="polite"></pre></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="grid gap-4 sm:grid-cols-2"&gt;
+  &lt;div class="grid grid-cols-3 content-center gap-2 rounded-xl border border-slate-200 p-3 text-xs"&gt;
+    &lt;div class="st-cell st-cell--so py-2"&gt;01&lt;/div&gt;
+    &lt;div class="st-cell st-cell--so py-2"&gt;02&lt;/div&gt;
+    &lt;div class="st-cell st-cell--so py-2"&gt;03&lt;/div&gt;
+    &lt;div class="st-cell st-cell--so py-2"&gt;04&lt;/div&gt;
+    &lt;div class="st-cell st-cell--so py-2"&gt;05&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="grid h-56 grid-cols-3 content-center gap-2 rounded-xl border border-sky-200 bg-sky-50/40 p-3 text-xs"&gt;
+    &lt;div class="st-cell st-cell--so py-2"&gt;01&lt;/div&gt;
+    &lt;div class="st-cell st-cell--so py-2"&gt;02&lt;/div&gt;
+    &lt;div class="st-cell st-cell--so py-2"&gt;03&lt;/div&gt;
+    &lt;div class="st-cell st-cell--so py-2"&gt;04&lt;/div&gt;
+    &lt;div class="st-cell st-cell--so py-2"&gt;05&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Khung trên cao theo nội dung nên lớp vô hình. Thêm h-56 cho khung trên thì cụm hàng nhảy lên giữa.</p></div>
+<p>Điều kiện để <code class="st-nowrap">-content</code> có chỗ chơi: container cao hơn (hoặc rộng hơn, với <code class="st-nowrap">justify-content</code>) tổng nội dung. Nghĩa là phải có <code class="st-nowrap">h-*</code>, <code class="st-nowrap">min-h-dvh</code>, hoặc track khai báo cứng nhỏ hơn vùng chứa — xem <a href="../luoi/grid-template.html">Grid template</a>. Ở flex <strong>một dòng</strong>, <code class="st-nowrap">align-content</code> cũng chạy (theo Box Alignment), nhưng thường người ta muốn <code class="st-nowrap">items-center</code> hơn.</p>
+<h2 id="between-around-evenly-khác-nhau-ở-hai-mép"><code>between</code>, <code>around</code>, <code>evenly</code> khác nhau ở hai mép</h2>
+<p>Cả ba chỉ khác nhau khi <strong>còn chỗ trống</strong> và khi có từ hai item trở lên; khác biệt nằm ở phần chỗ thừa dồn về hai đầu.</p>
+<div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Cùng ba item, ba cách chia chỗ thừa</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button><button type="button" class="st-demo__mode" data-mode="css" title="Xem CSS mà Tailwind thực sinh cho ví dụ">CSS</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hạ bề rộng khung xem. Khung ở đây là iframe thật nên bề rộng khung điều khiển luôn breakpoint sm/md/lg/xl/2xl — chọn 768 px thì md: đổi bố cục ngay, không cần giãn cửa sổ. Trang tự bật chế độ Kết quả để khung có nguyên bề ngang, và nhãn bên cạnh hiển thị bề rộng THẬT mà media query nhìn thấy."><option value="">Tự do</option><option value="375">375 px · điện thoại</option><option value="640">640 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><span class="st-demo__rong" aria-live="polite"></span><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><iframe class="st-demo__canvas st-demo__frame" title="Cùng ba item, ba cách chia chỗ thừa" loading="lazy"></iframe></div><div class="st-demo__pane st-demo__pane--css"><p class="st-demo__css-cap">CSS Tailwind thực sinh cho khung này</p><pre class="st-demo__css" aria-live="polite"></pre></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="grid gap-3 text-xs"&gt;
+  &lt;div class="flex justify-between gap-0 rounded-xl border border-slate-200 bg-slate-50 p-2"&gt;
+    &lt;div class="st-cell px-3 py-2"&gt;between&lt;/div&gt;
+    &lt;div class="st-cell px-3 py-2"&gt;02&lt;/div&gt;
+    &lt;div class="st-cell px-3 py-2"&gt;03&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="flex justify-around rounded-xl border border-slate-200 bg-slate-50 p-2"&gt;
+    &lt;div class="st-cell px-3 py-2"&gt;around&lt;/div&gt;
+    &lt;div class="st-cell px-3 py-2"&gt;02&lt;/div&gt;
+    &lt;div class="st-cell px-3 py-2"&gt;03&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="flex justify-evenly rounded-xl border border-slate-200 bg-slate-50 p-2"&gt;
+    &lt;div class="st-cell px-3 py-2"&gt;evenly&lt;/div&gt;
+    &lt;div class="st-cell px-3 py-2"&gt;02&lt;/div&gt;
+    &lt;div class="st-cell px-3 py-2"&gt;03&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">So khe hở ở hai mép ngoài: between = 0, around = nửa khe, evenly = cả khe.</p></div>
+<p><code>around</code> cho mỗi item hai khoảng nhỏ bằng nhau ở hai bên nên khoảng giữa hai item <strong>gấp đôi</strong> mép; <code>evenly</code> chia đều mọi khe, mép bằng giữa. Muốn khoảng giữa đúng bằng <code>gap</code>, dùng <code>between</code> cộng <code class="st-nowrap">gap-*</code> — xem <a href="../luoi/gap.html">Gap</a>.</p>
+<h2 id="place--một-dòng-dựng-cả-hai-trục"><code class="st-nowrap">place-*</code>: một dòng dựng cả hai trục</h2>
+<p><code class="st-nowrap">place-*</code> là shorthand của cặp <strong><code class="st-nowrap">align-</code> rồi <code class="st-nowrap">justify-</code></strong> — đúng thứ tự đó trong CSS (<code>place-items: &lt;block&gt; &lt;inline&gt;</code>). Tailwind chỉ expose dạng một giá trị, tức là đặt <strong>cùng một giá trị cho cả hai trục</strong>.</p>
+<div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">place-content-center so với place-items-center</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button><button type="button" class="st-demo__mode" data-mode="css" title="Xem CSS mà Tailwind thực sinh cho ví dụ">CSS</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hạ bề rộng khung xem. Khung ở đây là iframe thật nên bề rộng khung điều khiển luôn breakpoint sm/md/lg/xl/2xl — chọn 768 px thì md: đổi bố cục ngay, không cần giãn cửa sổ. Trang tự bật chế độ Kết quả để khung có nguyên bề ngang, và nhãn bên cạnh hiển thị bề rộng THẬT mà media query nhìn thấy."><option value="">Tự do</option><option value="375">375 px · điện thoại</option><option value="640">640 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><span class="st-demo__rong" aria-live="polite"></span><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><iframe class="st-demo__canvas st-demo__frame" title="place-content-center so với place-items-center" loading="lazy"></iframe></div><div class="st-demo__pane st-demo__pane--css"><p class="st-demo__css-cap">CSS Tailwind thực sinh cho khung này</p><pre class="st-demo__css" aria-live="polite"></pre></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="grid gap-3 sm:grid-cols-2 text-xs"&gt;
+  &lt;div class="grid h-44 grid-cols-2 place-content-center gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3"&gt;
+    &lt;div class="st-cell st-cell--so w-16 py-2"&gt;01&lt;/div&gt;
+    &lt;div class="st-cell st-cell--so w-16 py-2"&gt;02&lt;/div&gt;
+    &lt;div class="st-cell st-cell--so w-16 py-2"&gt;03&lt;/div&gt;
+    &lt;div class="st-cell st-cell--so w-16 py-2"&gt;04&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="grid h-44 grid-cols-2 place-items-center gap-3 rounded-xl border border-amber-200 bg-amber-50/50 p-3"&gt;
+    &lt;div class="st-cell st-cell--so py-2"&gt;01&lt;/div&gt;
+    &lt;div class="st-cell st-cell--so py-2"&gt;02&lt;/div&gt;
+    &lt;div class="st-cell st-cell--so py-2"&gt;03&lt;/div&gt;
+    &lt;div class="st-cell st-cell--so py-2"&gt;04&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Bốn item như nhau. Cái trái co track về kích thước nội dung rồi căn cả cụm; cái phải giữ track căng đầy và căn từng item trong ô.</p></div>
+<p>Vì sao <code class="st-nowrap">place-items-center</code> một dòng dựng được cả khung giữa? Vì nó đặt <code>align-items: center</code> <strong>và</strong> <code>justify-items: center</code>: mỗi item co về kích thước nội dung rồi tự canh giữa ô của nó trên cả hai trục. Với <strong>một</strong> item duy nhất (modal, avatar, icon trong nút) thì ô đó chính là cả khung — nên một lớp ăn cả hai chiều, ngắn hơn <code>flex items-center justify-center</code>.</p>
+<div class="st-table-wrap"><table>
+<thead>
+<tr>
+<th>Lớp</th>
+<th>CSS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="st-nowrap">place-content-start</code></td>
+<td><code>place-content: start;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">place-content-center</code></td>
+<td><code>place-content: center;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">place-content-end</code></td>
+<td><code>place-content: end;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">place-content-between</code></td>
+<td><code>place-content: space-between;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">place-content-stretch</code></td>
+<td><code>place-content: stretch;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">place-items-start</code></td>
+<td><code>place-items: start;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">place-items-center</code></td>
+<td><code>place-items: center;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">place-items-end</code></td>
+<td><code>place-items: end;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">place-items-baseline</code></td>
+<td><code>place-items: baseline;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">place-items-stretch</code></td>
+<td><code>place-items: stretch;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">place-self-auto</code></td>
+<td><code>place-self: auto;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">place-self-center</code></td>
+<td><code>place-self: center;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">place-self-start</code></td>
+<td><code>place-self: start;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">place-self-end</code></td>
+<td><code>place-self: end;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">place-self-stretch</code></td>
+<td><code>place-self: stretch;</code></td>
+</tr>
+</tbody>
+</table></div>
+<div class="callout callout-can-bao">
+<p><strong><code class="st-nowrap">place-items-center</code> chỉ dựng giữa trên grid, không phải trên flex.</strong> Phần <code class="st-nowrap">justify-items</code> của nó bị Flexbox bỏ qua — trình duyệt không áp <code class="st-nowrap">justify-items</code> cho flex item. Đặt <code class="st-nowrap">place-items-center</code> lên <code>flex flex-col</code> thì bạn có item nằm giữa <strong>dọc</strong> mà vẫn dán mép trái. Trên flex, bản tương đương thật sự là <code>items-center justify-center</code> hoặc <code class="st-nowrap">place-content-center</code>.</p>
+</div>
+<h2 id="trục-inline-của-grid-justify-items--và-justify-self-">Trục inline của grid: <code class="st-nowrap">justify-items-*</code> và <code class="st-nowrap">justify-self-*</code></h2>
+<p>Grid có ô, nên nó căn được item theo chiều <strong>ngang trong ô</strong> — thứ mà flex không có lớp riêng. Đây là chỗ <code class="st-nowrap">justify-*</code> không còn là “phân phối cả cụm”.</p>
+<div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Ba ô lưới, mỗi ô một cách xử lý mép trong</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button><button type="button" class="st-demo__mode" data-mode="css" title="Xem CSS mà Tailwind thực sinh cho ví dụ">CSS</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hạ bề rộng khung xem. Khung ở đây là iframe thật nên bề rộng khung điều khiển luôn breakpoint sm/md/lg/xl/2xl — chọn 768 px thì md: đổi bố cục ngay, không cần giãn cửa sổ. Trang tự bật chế độ Kết quả để khung có nguyên bề ngang, và nhãn bên cạnh hiển thị bề rộng THẬT mà media query nhìn thấy."><option value="">Tự do</option><option value="375">375 px · điện thoại</option><option value="640">640 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><span class="st-demo__rong" aria-live="polite"></span><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><iframe class="st-demo__canvas st-demo__frame" title="Ba ô lưới, mỗi ô một cách xử lý mép trong" loading="lazy"></iframe></div><div class="st-demo__pane st-demo__pane--css"><p class="st-demo__css-cap">CSS Tailwind thực sinh cho khung này</p><pre class="st-demo__css" aria-live="polite"></pre></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="grid grid-cols-3 justify-items-stretch gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs"&gt;
+  &lt;div class="w-full rounded-md bg-white p-2 ring-1 ring-slate-200"&gt;stretch (thừa hưởng)&lt;/div&gt;
+  &lt;div class="justify-self-end rounded-md bg-white px-3 py-2 ring-1 ring-slate-200"&gt;justify-self-end&lt;/div&gt;
+  &lt;div class="justify-self-stretch rounded-md bg-white px-3 py-2 ring-1 ring-slate-200"&gt;justify-self-stretch&lt;/div&gt;
+&lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">justify-items-stretch căng đầy ô; justify-self-end và justify-self-stretch ghi đè từng ô.</p></div>
+<div class="st-table-wrap"><table>
+<thead>
+<tr>
+<th>Lớp</th>
+<th>CSS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="st-nowrap">justify-items-start</code></td>
+<td><code>justify-items: start;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">justify-items-center</code></td>
+<td><code>justify-items: center;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">justify-items-end</code></td>
+<td><code>justify-items: end;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">justify-items-stretch</code></td>
+<td><code>justify-items: stretch;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">justify-items-normal</code></td>
+<td><code>justify-items: normal;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">justify-self-auto</code></td>
+<td><code>justify-self: auto;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">justify-self-start</code></td>
+<td><code>justify-self: start;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">justify-self-center</code></td>
+<td><code>justify-self: center;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">justify-self-end</code></td>
+<td><code>justify-self: end;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">justify-self-stretch</code></td>
+<td><code>justify-self: stretch;</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="grid-và-flex-khác-nhau-ở-stretch-và-ô-rỗng">Grid và Flex khác nhau ở <code>stretch</code> và ô rỗng</h2>
+<div class="st-table-wrap"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Hành vi</th>
+<th>Grid</th>
+<th>Flex</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mặc định của <code class="st-nowrap">align-items</code></td>
+<td><code>stretch</code> — item căng theo cả hai trục</td>
+<td><code>stretch</code> — chỉ trục cross</td>
+</tr>
+<tr>
+<td>Item căng theo trục chính</td>
+<td><code class="st-nowrap">justify-items-stretch</code> / <code class="st-nowrap">justify-self-stretch</code></td>
+<td><code>grow</code>, <code class="st-nowrap">w-full</code> (không có lớp <code class="st-nowrap">justify-*</code> cho item)</td>
+</tr>
+<tr>
+<td>Ô không có nội dung</td>
+<td>vẫn tồn tại, vẫn ăn chỗ, <code class="st-nowrap">-content</code> không dồn được</td>
+<td>không có ô — không item thì không line</td>
+</tr>
+</tbody>
+</table></div>
+<div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Lưới 3x3 chỉ 2 item: hàng rỗng vẫn chiếm chỗ</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button><button type="button" class="st-demo__mode" data-mode="css" title="Xem CSS mà Tailwind thực sinh cho ví dụ">CSS</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hạ bề rộng khung xem. Khung ở đây là iframe thật nên bề rộng khung điều khiển luôn breakpoint sm/md/lg/xl/2xl — chọn 768 px thì md: đổi bố cục ngay, không cần giãn cửa sổ. Trang tự bật chế độ Kết quả để khung có nguyên bề ngang, và nhãn bên cạnh hiển thị bề rộng THẬT mà media query nhìn thấy."><option value="">Tự do</option><option value="375">375 px · điện thoại</option><option value="640">640 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><span class="st-demo__rong" aria-live="polite"></span><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><iframe class="st-demo__canvas st-demo__frame" title="Lưới 3x3 chỉ 2 item: hàng rỗng vẫn chiếm chỗ" loading="lazy"></iframe></div><div class="st-demo__pane st-demo__pane--css"><p class="st-demo__css-cap">CSS Tailwind thực sinh cho khung này</p><pre class="st-demo__css" aria-live="polite"></pre></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="grid h-56 grid-cols-3 grid-rows-3 content-center gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs"&gt;
+  &lt;div class="st-cell st-cell--so"&gt;01&lt;/div&gt;
+  &lt;div class="st-cell st-cell--so"&gt;02&lt;/div&gt;
+&lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">content-center không kéo cụm lên giữa được vì 3 hàng đã chia hết chiều cao. Bỏ grid-rows-3 thì thấy khác.</p></div>
+<p>Muốn <code class="st-nowrap">content-center</code> thắng ở tình huống này thì đừng khai <code class="st-nowrap">grid-rows-*</code> cứng, hoặc chuyển sang <code class="st-nowrap">items-center</code>/<code class="st-nowrap">place-items-center</code>. Bảng tiêu chí đầy đủ nằm ở <a href="../luoi/grid-vs-flex.html">Chọn Grid hay Flexbox</a>.</p>
+<h2 id="ba-lỗi-kinh-điển">Ba lỗi kinh điển</h2>
+<div class="callout callout-loi">
+<p><strong>Triệu chứng:</strong> thêm <code class="st-nowrap">justify-center</code> vào navbar <code>flex</code> mà chữ không xuống giữa theo chiều dọc. <strong>Nguyên nhân:</strong> <code class="st-nowrap">justify-*</code> chạy trên trục inline — tức <strong>ngang</strong> — còn chiều dọc là việc của <code class="st-nowrap">align-items</code>. <strong>Sửa:</strong> <code class="st-nowrap">items-center</code> cho mọi item, hoặc <code class="st-nowrap">self-center</code> cho riêng item đó.</p>
+</div>
+<div class="callout callout-loi">
+<p><strong>Triệu chứng:</strong> <code class="st-nowrap">content-center</code> trên lưới một hàng “không ăn”. <strong>Nguyên nhân:</strong> không có phần dư để phân phối — container cao đúng bằng nội dung. <strong>Sửa:</strong> cho khung chiều cao (<code class="st-nowrap">h-56</code>, <code class="st-nowrap">min-h-dvh</code>) hoặc dùng <code class="st-nowrap">items-*</code>/<code class="st-nowrap">place-items-*</code> nếu ý bạn là căn trong ô chứ không căn cả cụm.</p>
+</div>
+<div class="callout callout-kinh-nghiem">
+<p><strong>Ba tổ hợp phủ 90% việc căn chỉnh:</strong> <code>flex items-center justify-between</code> cho thanh công cụ; <code>grid place-items-center</code> cho một thứ giữa khung; <code>flex flex-col items-start</code> cho khối chữ. Cần gì thêm (<code>baseline</code>, <code class="st-nowrap">self-*</code>, <code class="st-nowrap">content-*</code>) hãy thêm sau khi nhìn kết quả, đừng thêm trước.</p>
+</div>
+<h2 id="đuôi--safe-và-giá-trị-tuỳ-biến">Đuôi <code class="st-nowrap">-safe</code> và giá trị tuỳ biến</h2>
+<div class="callout callout-meo">
+<p><strong><code class="st-nowrap">-safe</code> chống “mất đồ” khi tràn.</strong> Căn <code>end</code>/<code>center</code> trong hộp cuộn được đẩy nội dung qua mép <strong>trước</strong> điểm cuộn — không cuộn ngược lại tới đó nổi. <code class="st-nowrap">justify-end-safe</code> sinh <code>justify-content: safe flex-end</code>: khi tràn thì tự quay về <code>start</code> để mọi item còn với tới.</p>
+</div>
+<div class="st-demo" data-st-demo data-mode="view"><div class="st-demo__bar"><span class="st-demo__label">Bảng chọn cuộn ngang: justify-end so với justify-end-safe</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button><button type="button" class="st-demo__mode" data-mode="css" title="Xem CSS mà Tailwind thực sinh cho ví dụ">CSS</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hạ bề rộng khung xem. Khung ở đây là iframe thật nên bề rộng khung điều khiển luôn breakpoint sm/md/lg/xl/2xl — chọn 768 px thì md: đổi bố cục ngay, không cần giãn cửa sổ. Trang tự bật chế độ Kết quả để khung có nguyên bề ngang, và nhãn bên cạnh hiển thị bề rộng THẬT mà media query nhìn thấy."><option value="">Tự do</option><option value="375">375 px · điện thoại</option><option value="640">640 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><span class="st-demo__rong" aria-live="polite"></span><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><iframe class="st-demo__canvas st-demo__frame" title="Bảng chọn cuộn ngang: justify-end so với justify-end-safe" loading="lazy"></iframe></div><div class="st-demo__pane st-demo__pane--css"><p class="st-demo__css-cap">CSS Tailwind thực sinh cho khung này</p><pre class="st-demo__css" aria-live="polite"></pre></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="grid gap-3 text-xs items-[center] justify-[space-between] place-items-[center] self-[center] place-self-[center] justify-self-[end] align-content-[center]"&gt;
+  &lt;div class="flex justify-end gap-2 overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-2"&gt;
+    &lt;div class="st-cell shrink-0 px-3 py-2"&gt;01&lt;/div&gt;
+    &lt;div class="st-cell shrink-0 px-3 py-2"&gt;02&lt;/div&gt;
+    &lt;div class="st-cell shrink-0 px-3 py-2"&gt;03&lt;/div&gt;
+    &lt;div class="st-cell shrink-0 px-3 py-2"&gt;04&lt;/div&gt;
+    &lt;div class="st-cell shrink-0 px-3 py-2"&gt;05&lt;/div&gt;
+    &lt;div class="st-cell shrink-0 px-3 py-2"&gt;06&lt;/div&gt;
+    &lt;div class="st-cell shrink-0 px-3 py-2"&gt;07&lt;/div&gt;
+    &lt;div class="st-cell shrink-0 px-3 py-2"&gt;08&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="flex justify-end-safe gap-2 overflow-x-auto rounded-xl border border-sky-200 bg-sky-50/40 p-2"&gt;
+    &lt;div class="st-cell shrink-0 px-3 py-2"&gt;01&lt;/div&gt;
+    &lt;div class="st-cell shrink-0 px-3 py-2"&gt;02&lt;/div&gt;
+    &lt;div class="st-cell shrink-0 px-3 py-2"&gt;03&lt;/div&gt;
+    &lt;div class="st-cell shrink-0 px-3 py-2"&gt;04&lt;/div&gt;
+    &lt;div class="st-cell shrink-0 px-3 py-2"&gt;05&lt;/div&gt;
+    &lt;div class="st-cell shrink-0 px-3 py-2"&gt;06&lt;/div&gt;
+    &lt;div class="st-cell shrink-0 px-3 py-2"&gt;07&lt;/div&gt;
+    &lt;div class="st-cell shrink-0 px-3 py-2"&gt;08&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Kéo thanh cuộn ở hai khung. Khung trên không cuộn tới item đầu tiên; khung dưới tự rơi về start.</p></div>
+<p>Cần cặp giá trị khác nhau cho hai trục — điều mà <code class="st-nowrap">place-*</code> một giá trị không làm được — thì dùng arbitrary value, dấu gạch dưới thay khoảng trắng: <code>place-content-[start_end]</code>, <code>justify-items-[legacy_center]</code>, <code class="st-nowrap">self-[flex-end]</code>, <code class="st-nowrap">content-[first_baseline]</code>. Kiểm CSS sinh ra bằng nút <strong>CSS</strong> của khung demo trước khi tin.</p>
+<h2 id="xem-tiếp">Xem tiếp</h2>
+<ul>
+<li><a href="../luoi/flexbox.html">Flexbox</a> — <code class="st-nowrap">flex-direction</code> tạo ra trục inline mà mọi <code class="st-nowrap">justify-*</code> phải theo.</li>
+<li><a href="../luoi/grid-template.html">Grid template</a> — khai báo track để chủ động tạo chỗ trống cho <code class="st-nowrap">content-*</code>.</li>
+<li><a href="../luoi/grid-vs-flex.html">Chọn Grid hay Flexbox</a> — <code>stretch</code> và ô rỗng quyết định bố cục.</li>
+<li><a href="../luoi/gap.html">Gap</a> — khoảng hở cố định khác với khoảng hở do căn chỉnh phân phối.</li>
+<li><a href="../bo-cuc/display.html">Display</a> — bật <code>grid</code>/<code>flex</code> thì bộ lớp này mới có hiệu lực.</li>
+<li><a href="../van-ban/vertical-align.html">Vertical align</a> — căn chữ trong một dòng, đừng nhầm sang <code class="st-nowrap">items-*</code>.</li>
+</ul>
+
+      </article>
+<footer class="st-foot"><nav class="st-flips" aria-label="Sang trang kế tiếp"><a class="st-flip st-flip--prev" href="../../tai-lieu/luoi/gap.html"><span>Trang trước</span><strong>Gap</strong></a></nav><div class="st-foot__note"><p><strong>Nguồn.</strong> Trang này bám sát docs chính thức <a href="https://tailwindcss.com/docs/justify-content" target="_blank" rel="noopener">justify-content</a> của Tailwind CSS v4.3.5. Toàn bộ CSS/JS đã tải về thư mục <code>assets/</code> nên sổ tay chạy được khi mất mạng.</p></div></footer>    </div>
+  </main>
+<div class="st-rail"><nav class="st-toc" aria-label="Trong trang này"><p class="st-toc__title">Trong trang này</p><a class="st-toc__link st-toc__link--2" href="#trục-hay-hướng-nhìn-flex-direction-đừng-nhìn-tên-lớp">Trục hay hướng: nhìn flex-direction, đừng nhìn tên lớp</a><a class="st-toc__link st-toc__link--2" href="#ba-tầng-khối-track-mọi-item-hay-chính-item-này">Ba tầng: khối track, mọi item, hay chính item này</a><a class="st-toc__link st-toc__link--2" href="#vì-sao-content-center-trông-như-không-làm-gì">Vì sao content-center trông như không làm gì?</a><a class="st-toc__link st-toc__link--2" href="#between-around-evenly-khác-nhau-ở-hai-mép">between, around, evenly khác nhau ở hai mép</a><a class="st-toc__link st-toc__link--2" href="#place--một-dòng-dựng-cả-hai-trục">place-*: một dòng dựng cả hai trục</a><a class="st-toc__link st-toc__link--2" href="#trục-inline-của-grid-justify-items--và-justify-self-">Trục inline của grid: justify-items-* và justify-self-*</a><a class="st-toc__link st-toc__link--2" href="#grid-và-flex-khác-nhau-ở-stretch-và-ô-rỗng">Grid và Flex khác nhau ở stretch và ô rỗng</a><a class="st-toc__link st-toc__link--2" href="#ba-lỗi-kinh-điển">Ba lỗi kinh điển</a><a class="st-toc__link st-toc__link--2" href="#đuôi--safe-và-giá-trị-tuỳ-biến">Đuôi -safe và giá trị tuỳ biến</a><a class="st-toc__link st-toc__link--2" href="#xem-tiếp">Xem tiếp</a></nav></div>
+</div>
+<div class="st-modal" id="st-search" hidden role="dialog" aria-modal="true" aria-label="Tìm kiếm trong sổ tay">
+  <div class="st-modal__box">
+    <div class="st-modal__head">
+      <svg viewBox="0 0 16 16" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><use href="#st-i-search"/></svg>
+      <input id="st-q" type="search" placeholder="Tìm theo tên trang, lớp CSS, từ khoá…" autocomplete="off" spellcheck="false">
+      <kbd>Esc</kbd>
+    </div>
+    <p class="st-modal__tip" id="st-tip">Thử gõ <code>bg-sky-500</code>, <code>md:grid-cols-3</code>, <code>--spacing</code> — tên lớp CSS được ưu tiên hơn văn xuôi.</p>
+    <ul class="st-results" id="st-results"></ul>
+    <div class="st-modal__foot"><span><kbd>↑</kbd><kbd>↓</kbd> di chuyển</span><span><kbd>Enter</kbd> mở trang</span></div>
+  </div>
+</div>
+<script src="../../assets/js/highlight/highlight.min.js"></script>
+<script src="../../assets/js/highlight/languages/xml.min.js"></script>
+<script src="../../assets/js/highlight/languages/css.min.js"></script>
+<script src="../../assets/js/highlight/languages/scss.min.js"></script>
+<script src="../../assets/js/highlight/languages/javascript.min.js"></script>
+<script src="../../assets/js/highlight/languages/typescript.min.js"></script>
+<script src="../../assets/js/highlight/languages/json.min.js"></script>
+<script src="../../assets/js/highlight/languages/bash.min.js"></script>
+<script src="../../assets/js/du-lieu.js"></script>
+<script src="../../assets/js/so-tay.js" defer></script>

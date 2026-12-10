@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="vi" data-st-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hướng dẫn theo framework — plugin Vite, PostCSS hay CLI · Sổ tay Tailwind CSS 4</title>
+<meta name="description" content="Đối chiếu 19 hướng dẫn framework của docs thành ba lối gọi Tailwind v4: plugin Vite, plugin PostCSS, hay CLI chạy riêng.">
+<meta name="generator" content="Sổ tay Tailwind CSS 4 — v4.3.5">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/fonts.css">
+<link rel="stylesheet" href="../../assets/css/so-tay.css">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('st-theme') || 'auto';
+    var c = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-st-theme', t === 'auto' ? c : t);
+    document.documentElement.setAttribute('data-st-theme-pref', t);
+  } catch (e) {}
+})();
+</script>
+</head>
+<body class="st-body" data-trang="tai-lieu">
+<svg class="st-sprite" hidden aria-hidden="true"><defs>
+<symbol id="st-i-light" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3.1"/><path d="M8 1.2v1.5M8 13.3v1.5M14.8 8h-1.5M2.7 8H1.2M12.8 3.2l-1.1 1.1M4.3 11.7l-1.1 1.1M12.8 12.8l-1.1-1.1M4.3 4.3 3.2 3.2" stroke-linecap="round"/></symbol>
+<symbol id="st-i-dark" viewBox="0 0 16 16"><path d="M13.4 9.8A5.8 5.8 0 0 1 6.2 2.6a5.8 5.8 0 1 0 7.2 7.2Z" stroke-linejoin="round"/></symbol>
+<symbol id="st-i-auto" viewBox="0 0 16 16"><rect x="1.6" y="2.6" width="12.8" height="9" rx="1.5"/><path d="M5.2 13.6h5.6M8 11.6v2M8 2.6v9"/></symbol>
+<symbol id="st-i-search" viewBox="0 0 16 16"><circle cx="6.7" cy="6.7" r="4.5"/><path d="m10.1 10.1 3.3 3.3" stroke-linecap="round"/></symbol>
+<symbol id="st-i-menu" viewBox="0 0 16 16"><path d="M2.2 4.2h11.6M2.2 8h11.6M2.2 11.8h11.6" stroke-linecap="round"/></symbol>
+<symbol id="st-i-ext" viewBox="0 0 16 16"><path d="M6.6 3.4H3.4v9.2h9.2V9.4"/><path d="M9.6 2.4h4v4"/><path d="M13.6 2.4 7.4 8.6" stroke-linecap="round"/></symbol>
+<symbol id="st-i-chev" viewBox="0 0 16 16"><path d="m4.5 6.5 3.5 3.5 3.5-3.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+<a class="st-skip" href="#st-chinh">Nhảy tới nội dung chính</a>
+<header class="st-topbar">
+  <div class="st-topbar__in">
+    <button class="st-iconbtn st-only-mobile" id="st-menu-btn" aria-label="Mở mục lục" aria-expanded="false">
+      <svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"><use href="#st-i-menu"/></svg>
+    </button>
+    <a class="st-brand" href="../../index.html">
+      <span class="st-brand__mark">TW</span>
+      <span class="st-brand__text">Sổ tay Tailwind CSS 4<em>v4.3.5</em></span>
+    </a>
+    <div class="st-topbar__spacer"></div>
+    <button class="st-searchbtn" id="st-search-open">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><use href="#st-i-search"/></svg>
+      <span class="st-searchbtn__label">Tìm trong sổ tay…</span>
+      <kbd>Ctrl K</kbd>
+    </button>
+    <div class="st-menu" data-st-menu>
+      <button class="st-iconbtn" data-st-menu-btn aria-label="Chọn giao diện sáng tối" aria-expanded="false">
+        <svg class="st-icon-active" viewBox="0 0 16 16" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#st-i-auto"/></svg>
+      </button>
+      <div class="st-menu__pop">
+        <p class="st-menu__cap">Giao diện</p>
+        <button class="st-menu__item" data-st-theme-value="light"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#st-i-light"/></svg>Sáng</button>
+        <button class="st-menu__item" data-st-theme-value="dark"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#st-i-dark"/></svg>Tối</button>
+        <button class="st-menu__item" data-st-theme-value="auto"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#st-i-auto"/></svg>Theo hệ thống</button>
+      </div>
+    </div>
+    <a class="st-iconbtn" href="https://tailwindcss.com/docs/" target="_blank" rel="noopener" title="Docs chính thức (tiếng Anh)">
+      <svg viewBox="0 0 16 16" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#st-i-ext"/></svg>
+    </a>
+  </div>
+</header>
+<div class="st-progress"><i id="st-progress-bar"></i></div>
+<div class="st-shell">
+<aside class="st-sidebar" id="st-sidebar" aria-label="Mục lục sổ tay">
+  <div class="st-sidebar__in">
+    <details class="st-nav__group" open style="--st-mau:#38bdf8">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bắt đầu</span>
+        <span class="st-nav__count">11/11</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/installation.html">Cài đặt Tailwind CSS v4</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/using-vite.html">Dựng với Vite</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/using-nextjs.html">Dựng với Next.js</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/using-laravel.html">Dựng với Laravel</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/using-postcss.html">Dựng với PostCSS</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/tailwind-cli.html">Dựng với Tailwind CLI</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/play-cdn.html">Play CDN cho thử nghiệm</a>
+        <a class="st-nav__link is-active" href="../../tai-lieu/bat-dau/framework-guides.html" aria-current="page">Hướng dẫn theo framework</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/editor-setup.html">Setup trình soạn thảo</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/compatibility.html">Tương thích trình duyệt</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/upgrade-guide.html">Nâng cấp từ v3 lên v4</a>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#818cf8">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Khái niệm cốt lõi</span>
+        <span class="st-nav__count">11/11</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/khai-niem/styling-with-utility-classes.html">Viết style bằng utility class</a>
+        <a class="st-nav__link" href="../../tai-lieu/khai-niem/detecting-classes-in-source-files.html">Tailwind tìm lớp trong tệp nguồn như thế nào</a>
+        <a class="st-nav__link" href="../../tai-lieu/khai-niem/hover-focus-and-other-states.html">hover, focus và các trạng thái</a>
+        <a class="st-nav__link" href="../../tai-lieu/khai-niem/responsive-design.html">Thiết kế responsive</a>
+        <a class="st-nav__link" href="../../tai-lieu/khai-niem/dark-mode.html">Chế độ tối</a>
+        <a class="st-nav__link" href="../../tai-lieu/khai-niem/theme.html">Biến theme</a>
+        <a class="st-nav__link" href="../../tai-lieu/khai-niem/colors.html">Bảng màu mặc định</a>
+        <a class="st-nav__link" href="../../tai-lieu/khai-niem/adding-custom-styles.html">Thêm style tùy chỉnh</a>
+        <a class="st-nav__link" href="../../tai-lieu/khai-niem/functions-and-directives.html">Hàm và chỉ thị</a>
+        <a class="st-nav__link" href="../../tai-lieu/khai-niem/preflight.html">Preflight</a>
+        <a class="st-nav__link" href="../../tai-lieu/khai-niem/variant-list.html">Toàn tập variant <span class="st-tag-new">mới</span></a>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#2dd4bf">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bố cục</span>
+        <span class="st-nav__count">4/15</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/box-sizing.html">Box sizing</a>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/display.html">Display</a>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/position.html">Position</a>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">inset — top/right/bottom/left</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">z-index</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Isolation</span>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/overflow.html">Overflow</a>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Overscroll</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Aspect ratio</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Multi-column</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Page break</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Float & clear</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Object fit & position</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Visibility</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Backface visibility</span>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#f472b6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Flexbox & Grid</span>
+        <span class="st-nav__count">7/8</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/luoi/flexbox.html">Flexbox</a>
+        <a class="st-nav__link" href="../../tai-lieu/luoi/grid-template.html">Grid template</a>
+        <a class="st-nav__link" href="../../tai-lieu/luoi/grid-placement.html">Grid placement</a>
+        <a class="st-nav__link" href="../../tai-lieu/luoi/grid-auto.html">Grid auto</a>
+        <a class="st-nav__link" href="../../tai-lieu/luoi/gap.html">Gap</a>
+        <a class="st-nav__link" href="../../tai-lieu/luoi/alignment.html">Căn chỉnh</a>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Container</span>
+        <a class="st-nav__link" href="../../tai-lieu/luoi/grid-vs-flex.html">Chọn Grid hay Flexbox <span class="st-tag-new">mới</span></a>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#fb923c">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Kích thước & khoảng cách</span>
+        <span class="st-nav__count">0/9</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Width</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Min width</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Max width</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Height</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Min & max height</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Inline & block size</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Padding</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Margin</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Thang spacing</span>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#a78bfa">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Văn bản</span>
+        <span class="st-nav__count">0/15</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Màu chữ</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Phông chữ</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Cỡ chữ</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Độ đậm</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Kiểu & biến thể chữ</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Căn chữ</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Gạch chân & gạch ngang</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Chuyển kiểu chữ</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Dòng & khoảng chữ</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Khoảng trắng & vỡ dòng</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Cắt chữ</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Danh sách</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Nội dung generated</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Căn dọc</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Công thức xếp chữ</span>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#34d399">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Nền & ảnh</span>
+        <span class="st-nav__count">0/8</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Màu nền</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Ảnh nền & gradient</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Vị trí nền</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Cỡ & lặp nền</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Clip & origin</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Mask</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Blend mode</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Công thức gradient</span>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#f59e0b">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Viền & outline</span>
+        <span class="st-nav__count">0/6</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Kiểu & độ dày viền</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Màu viền</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Bo góc</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Outline & focus ring</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Ring</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Vạch chia</span>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#ef4444">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Hiệu ứng</span>
+        <span class="st-nav__count">0/7</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Box shadow</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Opacity</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Filter</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Backdrop filter</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Color scheme</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Accent & caret</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Zoom</span>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#06b6d4">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Biến dạng</span>
+        <span class="st-nav__count">0/8</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Transform</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Translate</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Rotate</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Scale</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Skew</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Transform origin</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Perspective</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Transform style</span>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#6366f1">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Chuyển động</span>
+        <span class="st-nav__count">0/6</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Transition</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Hàm thời gian</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Transition behavior</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Animation</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Will change</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Công thức chuyển động</span>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#14b8a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bảng</span>
+        <span class="st-nav__count">0/4</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Table layout</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Caption side</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Border collapse</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Công thức bảng</span>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#e879f9">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Tương tác</span>
+        <span class="st-nav__count">0/10</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Appearance</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Cursor</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Pointer events</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Resize</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">User select</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Field sizing</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Touch action</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Scroll behavior</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Scroll snap</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Scrollbar</span>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#94a3b8">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Trợ năng & mode ép buộc</span>
+        <span class="st-nav__count">0/3</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Lớp cho screen reader</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Forced color adjust</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Công thức trợ năng</span>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#0ea5e9">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Tailwind Studio</span>
+        <span class="st-nav__count">0/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Bàn dựng Tailwind Studio</span>
+        <span class="st-nav__link st-nav__todo" title="Chưa viết — bổ sung ở đợt sau">Thư viện khối</span>
+      </div>
+    </details>
+    <div class="st-sidebar__foot">
+      <p>Bám sát docs chính thức <strong>v4.3.5</strong>. Mọi utility trong sổ tay đều được biên dịch thật bằng Tailwind CLI trước khi trang được sinh.</p>
+    </div>
+  </div>
+</aside>
+<div class="st-scrim" id="st-scrim" hidden></div>
+  <main class="st-main" id="st-chinh">
+    <div class="st-col">
+<div class="st-masthead" style="--st-mau:#38bdf8">
+  <p class="st-masthead__crumb">Bắt đầu <span aria-hidden="true">/</span> Hướng dẫn theo framework — plugin Vite, PostCSS hay CLI</p>
+  <h1 class="st-masthead__title">Hướng dẫn theo framework — plugin Vite, PostCSS hay CLI</h1>
+  <p class="st-masthead__lead">Mười chín trang hướng dẫn framework của docs thật ra chỉ là <strong>ba</strong> trang đội váy khác nhau. Biết trang mình sắp đọc thuộc nhóm nào, bạn tiết kiệm phần lớn thời gian — và tránh được cú paste cấu hình v3 vào dự án v4.</p>
+  <ul class="st-masthead__meta">
+    <li><span>Nhóm</span><strong>Bắt đầu</strong></li>
+    <li><span>Docs gốc</span><a href="https://tailwindcss.com/docs/installation/framework-guides" target="_blank" rel="noopener">installation/framework-guides</a></li>
+    
+  </ul>
+</div>
+      <article class="st-article">
+<div class="callout callout-quan-trong">
+<p><strong>Chỉ một chi tiết thay đổi giữa các framework: ai gọi Tailwind.</strong> Vite plugin (<code class="st-nowrap">@tailwindcss/vite</code>), PostCSS plugin (<code class="st-nowrap">@tailwindcss/postcss</code>), hay một tiến trình ngoài chạy CLI. Ba bước còn lại — cài gói, viết <code>@import "tailwindcss";</code> vào một tệp CSS gốc, bật dev server — giống hệt nhau, và cú pháp lớp thì giống hệt nhau tuyệt đối. Vì vậy đọc hết <a href="../bat-dau/using-vite.html">Dựng với Vite</a> rồi mới sang framework của mình nhanh hơn nhiều: mười trong số mười chín hướng dẫn framework về bản chất là trang Vite với một tệp config đổi tên.</p>
+</div>
+<h2 id="khối-này-giống-nhau-trên-mọi-framework">Khối này giống nhau trên mọi framework</h2>
+<p>Trước khi bàn chuyện cài đặt, hãy nhìn thứ không đổi. Khối dưới đây nằm trong khung demo — khung này là một iframe <code class="st-nowrap">file://</code> thuần, không có React, không có Blade, không có bundler nào.</p>
+<div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Thẻ bảng điều khiển — markup không có quốc tịch</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button><button type="button" class="st-demo__mode" data-mode="css" title="Xem CSS mà Tailwind thực sinh cho ví dụ">CSS</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hạ bề rộng khung xem. Khung ở đây là iframe thật nên bề rộng khung điều khiển luôn breakpoint sm/md/lg/xl/2xl — chọn 768 px thì md: đổi bố cục ngay, không cần giãn cửa sổ. Trang tự bật chế độ Kết quả để khung có nguyên bề ngang, và nhãn bên cạnh hiển thị bề rộng THẬT mà media query nhìn thấy."><option value="">Tự do</option><option value="375">375 px · điện thoại</option><option value="640">640 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><span class="st-demo__rong" aria-live="polite"></span><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><iframe class="st-demo__canvas st-demo__frame" title="Thẻ bảng điều khiển — markup không có quốc tịch" loading="lazy"></iframe></div><div class="st-demo__pane st-demo__pane--css"><p class="st-demo__css-cap">CSS Tailwind thực sinh cho khung này</p><pre class="st-demo__css" aria-live="polite"></pre></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="mx-auto w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"&gt;
+  &lt;div class="flex items-start gap-4"&gt;
+    &lt;span class="grid size-11 shrink-0 place-items-center rounded-xl bg-sky-500 font-mono text-sm font-bold text-white"&gt;V4&lt;/span&gt;
+    &lt;div class="min-w-0"&gt;
+      &lt;p class="truncate font-semibold text-slate-900"&gt;Bảng điều hành thư viện&lt;/p&gt;
+      &lt;p class="mt-0.5 text-sm text-slate-500"&gt;Nguồn CSS không biết markup nằm ở đâu.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;span class="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700 ring-1 ring-emerald-600/20"&gt;
+      &lt;span class="size-1.5 rounded-full bg-emerald-500"&gt;&lt;/span&gt;dev
+    &lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class="mt-4 grid grid-cols-3 gap-2 text-center"&gt;
+    &lt;div class="rounded-lg bg-slate-50 py-2"&gt;
+      &lt;p class="text-lg font-bold text-slate-900"&gt;128&lt;/p&gt;
+      &lt;p class="text-xs text-slate-500"&gt;mượn&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="rounded-lg bg-slate-50 py-2"&gt;
+      &lt;p class="text-lg font-bold text-slate-900"&gt;7&lt;/p&gt;
+      &lt;p class="text-xs text-slate-500"&gt;quá hạn&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="rounded-lg bg-slate-50 py-2"&gt;
+      &lt;p class="text-lg font-bold text-slate-900"&gt;3,4&lt;/p&gt;
+      &lt;p class="text-xs text-slate-500"&gt;kB CSS&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;button class="mt-4 w-full rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-slate-700 focus:ring-2 focus:ring-slate-400"&gt;
+    Mở báo cáo
+  &lt;/button&gt;
+&lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Xoá thử một lớp khỏi thuộc tính class: CSS ở tab cùng tên lớp biến mất theo. Không có khái niệm lớp riêng của Next.js.</p></div>
+<p>Dán nguyên markup đó vào <code>page.tsx</code> của Next.js, vào <code>index.html.heex</code> của Phoenix, hay vào <code>+page.svelte</code> của SvelteKit — CSS nhận được là cùng một văn bản. Đó là lý do trang này không lặp lại lệnh của mười chín framework: lệnh là phần phụ, và phần phụ thì tra được.</p>
+<p>Vài lớp trong khối trên, đối chiếu với CSS mà Tailwind v4.3.5 thật sự sinh:</p>
+<div class="st-table-wrap"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Lớp</th>
+<th>CSS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="st-nowrap">size-11</code></td>
+<td><code>width: calc(var(--spacing) * 11); height: calc(var(--spacing) * 11);</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">shrink-0</code></td>
+<td><code>flex-shrink: 0;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">min-w-0</code></td>
+<td><code>min-width: 0px;</code></td>
+</tr>
+<tr>
+<td><code>truncate</code></td>
+<td><code>overflow: hidden; text-overflow: ellipsis; white-space: nowrap;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">gap-1.5</code></td>
+<td><code>gap: calc(var(--spacing) * 1.5);</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">place-items-center</code></td>
+<td><code>place-items: center;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">grid-cols-3</code></td>
+<td><code>grid-template-columns: repeat(3, minmax(0, 1fr));</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">text-slate-500</code></td>
+<td><code>color: var(--color-slate-500);</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="ba-lối-gọi-tailwind">Ba lối gọi Tailwind</h2>
+<p><strong>Lối một — plugin Vite.</strong> Không cần PostCSS, không cần tệp cấu hình riêng: Tailwind nằm trong mảng <code>plugins</code>.</p>
+<pre class="shell"><code>npm install tailwindcss @tailwindcss/vite</code></pre>
+<div class="sourceCode" id="cb2"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> { defineConfig } <span class="im">from</span> <span class="st">&quot;vite&quot;</span><span class="op">;</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> tailwindcss <span class="im">from</span> <span class="st">&quot;@tailwindcss/vite&quot;</span><span class="op">;</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="im">export</span> <span class="im">default</span> <span class="fu">defineConfig</span>({</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">plugins</span><span class="op">:</span> [<span class="fu">tailwindcss</span>()]<span class="op">,</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>})<span class="op">;</span></span></code></pre></div>
+<p><strong>Lối hai — plugin PostCSS.</strong> Dùng khi dự án đã có một pipeline CSS và bundler không phải Vite.</p>
+<pre class="shell"><code>npm install tailwindcss @tailwindcss/postcss postcss</code></pre>
+<div class="sourceCode" id="cb4"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">export</span> <span class="im">default</span> {</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">plugins</span><span class="op">:</span> {</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;@tailwindcss/postcss&quot;</span><span class="op">:</span> {}<span class="op">,</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  }<span class="op">,</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>}<span class="op">;</span></span></code></pre></div>
+<p><strong>Lối ba — CLI chạy riêng.</strong> Bundler của framework không đụng vào CSS; một tiến trình độc lập biên dịch và xem file.</p>
+<pre class="shell"><code>npx @tailwindcss/cli -i ./src/input.css -o ./src/output.css --watch</code></pre>
+<p>Cả ba lối đều đọc cùng một tệp CSS gốc, và tệp đó luôn mở đầu bằng đúng một dòng:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode css"><code class="sourceCode css"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">@import</span> <span class="st">&quot;tailwindcss&quot;</span><span class="op">;</span></span></code></pre></div>
+<p>Không có <code>tailwind.config.js</code> trong số đó. Ở v4, chủ đề (theme) là biến CSS, còn danh sách đường dẫn quét lớp thì tự động — chỉ ba framework trong bảng dưới đây cần các bạn can thiệp bằng <code>@source</code>.</p>
+<h2 id="sổ-tay-đối-chiếu-mười-chín-framework">Sổ tay đối chiếu: mười chín framework</h2>
+<p>Bảng dựng từ <code>REGISTER</code> chính thức của docs (khoá <code>tile.title</code>), giữ nguyên tên tiếng Anh. Cột cuối cho biết sổ tay này có trang riêng hay phải sang docs.</p>
+<div class="st-table-wrap"><table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Framework</th>
+<th>Tích hợp thật sự dùng</th>
+<th>Tệp khai báo</th>
+<th>Tệp CSS gốc</th>
+<th>Sổ tay</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Next.js</td>
+<td><code class="st-nowrap">@tailwindcss/postcss</code></td>
+<td><code>postcss.config.mjs</code></td>
+<td><code class="st-nowrap">app/globals.css</code></td>
+<td>có — <a href="../bat-dau/using-nextjs.html">using-nextjs</a></td>
+</tr>
+<tr>
+<td>Laravel</td>
+<td><code class="st-nowrap">@tailwindcss/vite</code>; bản Mix dùng PostCSS</td>
+<td><code>vite.config.ts</code> / <code>webpack.mix.js</code></td>
+<td><code class="st-nowrap">resources/css/app.css</code> + <code>@source</code></td>
+<td>có — <a href="../bat-dau/using-laravel.html">using-laravel</a></td>
+</tr>
+<tr>
+<td>Nuxt</td>
+<td><code class="st-nowrap">@tailwindcss/vite</code></td>
+<td><code>nuxt.config.ts</code> (mảng vite.plugins và css)</td>
+<td><code class="st-nowrap">app/assets/css/main.css</code></td>
+<td>docs ngoài → đọc using-vite</td>
+</tr>
+<tr>
+<td>SolidJS</td>
+<td><code class="st-nowrap">@tailwindcss/vite</code></td>
+<td><code>vite.config.ts</code></td>
+<td><code class="st-nowrap">src/index.css</code></td>
+<td>docs ngoài → đọc using-vite</td>
+</tr>
+<tr>
+<td>SvelteKit</td>
+<td><code class="st-nowrap">@tailwindcss/vite</code></td>
+<td><code>vite.config.ts</code></td>
+<td><code class="st-nowrap">src/app.css</code> (nạp trong <code>+layout.svelte</code>)</td>
+<td>docs ngoài → đọc using-vite</td>
+</tr>
+<tr>
+<td>Gatsby</td>
+<td><code class="st-nowrap">@tailwindcss/postcss</code> + gatsby-plugin-postcss</td>
+<td><code class="st-nowrap">gatsby-config.js</code>, <code>postcss.config.js</code></td>
+<td><code class="st-nowrap">src/styles/global.css</code> (nạp trong <code class="st-nowrap">gatsby-browser.js</code>)</td>
+<td>docs ngoài → đọc using-postcss</td>
+</tr>
+<tr>
+<td>Angular</td>
+<td><code class="st-nowrap">@tailwindcss/postcss</code></td>
+<td><code>.postcssrc.json</code></td>
+<td><code class="st-nowrap">src/styles.css</code></td>
+<td>docs ngoài → đọc using-postcss</td>
+</tr>
+<tr>
+<td>Ruby on Rails</td>
+<td>gem tailwindcss-rails (gói CLI)</td>
+<td><code>Gemfile</code> + lệnh tailwindcss:install</td>
+<td>gem tự sinh, các bạn không phải viết <code>@import</code></td>
+<td>docs ngoài → đọc tailwind-cli</td>
+</tr>
+<tr>
+<td>React Router</td>
+<td><code class="st-nowrap">@tailwindcss/vite</code></td>
+<td><code>vite.config.ts</code></td>
+<td><code class="st-nowrap">app/app.css</code></td>
+<td>docs ngoài → đọc using-vite</td>
+</tr>
+<tr>
+<td>TanStack Start</td>
+<td><code class="st-nowrap">@tailwindcss/vite</code></td>
+<td><code>vite.config.ts</code></td>
+<td><code class="st-nowrap">src/styles.css</code> (nạp bằng <code>?url</code>)</td>
+<td>docs ngoài → đọc using-vite</td>
+</tr>
+<tr>
+<td>Phoenix</td>
+<td>plugin Elixir <code>:tailwind</code> (tải binary CLI)</td>
+<td><code>mix.exs</code>, <code class="st-nowrap">config/config.exs</code></td>
+<td><code class="st-nowrap">assets/css/app.css</code></td>
+<td>docs ngoài → đọc tailwind-cli</td>
+</tr>
+<tr>
+<td>Parcel</td>
+<td><code class="st-nowrap">@tailwindcss/postcss</code></td>
+<td><code>.postcssrc</code></td>
+<td><code class="st-nowrap">src/index.css</code> (nạp bằng <code>&lt;link&gt;</code>)</td>
+<td>docs ngoài → đọc using-postcss</td>
+</tr>
+<tr>
+<td>Symfony</td>
+<td><code class="st-nowrap">@tailwindcss/postcss</code> + postcss-loader</td>
+<td><code>webpack.config.js</code>, <code>postcss.config.mjs</code></td>
+<td><code class="st-nowrap">assets/styles/app.css</code> + dòng <span class="citation" data-cites="source">@source</span> not</td>
+<td>docs ngoài → đọc using-postcss</td>
+</tr>
+<tr>
+<td>Meteor</td>
+<td><code class="st-nowrap">@tailwindcss/postcss</code> + postcss-load-config</td>
+<td><code>postcss.config.mjs</code></td>
+<td><code class="st-nowrap">client/main.css</code></td>
+<td>docs ngoài → đọc using-postcss</td>
+</tr>
+<tr>
+<td>AdonisJS</td>
+<td><code class="st-nowrap">@tailwindcss/vite</code></td>
+<td><code>vite.config.ts</code></td>
+<td><code class="st-nowrap">resources/css/app.css</code> + <code>@source</code></td>
+<td>docs ngoài → đọc using-vite</td>
+</tr>
+<tr>
+<td>Ember.js</td>
+<td><code class="st-nowrap">@tailwindcss/vite</code></td>
+<td><code>vite.config.mjs</code></td>
+<td><code class="st-nowrap">app/styles/app.css</code> (nạp bằng <code>&lt;link&gt;</code>)</td>
+<td>docs ngoài → đọc using-vite</td>
+</tr>
+<tr>
+<td>Astro</td>
+<td><code class="st-nowrap">@tailwindcss/vite</code></td>
+<td><code>astro.config.mjs</code> (mảng vite.plugins)</td>
+<td><code class="st-nowrap">src/styles/global.css</code></td>
+<td>docs ngoài → đọc using-vite</td>
+</tr>
+<tr>
+<td>Qwik</td>
+<td><code class="st-nowrap">@tailwindcss/vite</code></td>
+<td><code>vite.config.ts</code></td>
+<td><code class="st-nowrap">src/global.css</code></td>
+<td>docs ngoài → đọc using-vite</td>
+</tr>
+<tr>
+<td>Rspack</td>
+<td><code class="st-nowrap">@tailwindcss/postcss</code> + postcss-loader</td>
+<td><code>rspack.config.ts</code>, <code>postcss.config.mjs</code></td>
+<td><code class="st-nowrap">src/index.css</code> / <code class="st-nowrap">src/style.css</code></td>
+<td>docs ngoài → đọc using-postcss</td>
+</tr>
+</tbody>
+</table></div>
+<p>Đếm lại: <strong>10</strong> trang là plugin Vite, <strong>7</strong> trang là plugin PostCSS, <strong>2</strong> trang để một tiến trình ngoài gọi CLI (Ruby on Rails và Phoenix). Chỉ <strong>2</strong> hướng dẫn có tab lựa chọn: Laravel (Vite / Mix) và Rspack (React / Vue). Chỉ <strong>3</strong> hướng dẫn yêu cầu viết <code>@source</code>: Laravel, AdonisJS, Symfony.</p>
+<div class="callout callout-ghi-chu">
+<p><strong>Giữ đúng tên riêng, đừng Việt hoá.</strong> docs gắn nhãn <strong>Nuxt</strong> dù slug của nó là nuxt và tệp nguồn mang tên nuxtjs; <strong>Ember.js</strong>, <strong>Next.js</strong> có dấu chấm; <strong>AdonisJS</strong>, <strong>SolidJS</strong> viết liền hoa; <strong>React Router</strong>, <strong>Ruby on Rails</strong>, <strong>TanStack Start</strong> có khoảng trắng. Sai một dấu chấm trong câu lệnh tạo dự án là tìm kiếm không ra hướng dẫn. Framework không có trong bảng — Vue thuần, Express, PHP không qua Symfony — docs trả lời bằng một câu: dùng plugin Vite, plugin PostCSS hoặc CLI.</p>
+</div>
+<h2 id="cùng-markup-khác-chỗ-nạp-css">Cùng markup, khác chỗ nạp CSS</h2>
+<p>Điểm khác nhau thật sự thứ hai — sau “ai gọi Tailwind” — là <strong>CSS chui vào trang bằng ngả nào</strong>. Đây là chỗ người ta chép đoạn nạp CSS từ framework khác sang rồi đoán mò.</p>
+<div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Bốn ngả nạp cùng một tệp CSS</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button><button type="button" class="st-demo__mode" data-mode="css" title="Xem CSS mà Tailwind thực sinh cho ví dụ">CSS</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hạ bề rộng khung xem. Khung ở đây là iframe thật nên bề rộng khung điều khiển luôn breakpoint sm/md/lg/xl/2xl — chọn 768 px thì md: đổi bố cục ngay, không cần giãn cửa sổ. Trang tự bật chế độ Kết quả để khung có nguyên bề ngang, và nhãn bên cạnh hiển thị bề rộng THẬT mà media query nhìn thấy."><option value="">Tự do</option><option value="375">375 px · điện thoại</option><option value="640">640 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><span class="st-demo__rong" aria-live="polite"></span><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><iframe class="st-demo__canvas st-demo__frame" title="Bốn ngả nạp cùng một tệp CSS" loading="lazy"></iframe></div><div class="st-demo__pane st-demo__pane--css"><p class="st-demo__css-cap">CSS Tailwind thực sinh cho khung này</p><pre class="st-demo__css" aria-live="polite"></pre></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="grid gap-3 sm:grid-cols-2"&gt;
+  &lt;div class="rounded-xl border border-slate-200 bg-white p-4"&gt;
+    &lt;p class="font-mono text-xs uppercase tracking-widest text-slate-400"&gt;import trong JS&lt;/p&gt;
+    &lt;p class="mt-2 rounded-md bg-slate-900 px-3 py-1.5 font-mono text-xs text-emerald-300"&gt;import "../app.css"&lt;/p&gt;
+    &lt;p class="mt-2 text-sm text-slate-500"&gt;SvelteKit, Astro, Gatsby, Phoenix&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="rounded-xl border border-slate-200 bg-white p-4"&gt;
+    &lt;p class="font-mono text-xs uppercase tracking-widest text-slate-400"&gt;link trong HTML&lt;/p&gt;
+    &lt;p class="mt-2 rounded-md bg-slate-900 px-3 py-1.5 font-mono text-xs text-emerald-300"&gt;&amp;lt;link href="./index.css"&amp;gt;&lt;/p&gt;
+    &lt;p class="mt-2 text-sm text-slate-500"&gt;Parcel, Ember.js&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="rounded-xl border border-slate-200 bg-white p-4"&gt;
+    &lt;p class="font-mono text-xs uppercase tracking-widest text-slate-400"&gt;hàm của engine view&lt;/p&gt;
+    &lt;p class="mt-2 rounded-md bg-slate-900 px-3 py-1.5 font-mono text-xs text-emerald-300"&gt;@vite('resources/css/app.css')&lt;/p&gt;
+    &lt;p class="mt-2 text-sm text-slate-500"&gt;Laravel, AdonisJS&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="rounded-xl border border-slate-200 bg-white p-4"&gt;
+    &lt;p class="font-mono text-xs uppercase tracking-widest text-slate-400"&gt;danh sách css của config&lt;/p&gt;
+    &lt;p class="mt-2 rounded-md bg-slate-900 px-3 py-1.5 font-mono text-xs text-emerald-300"&gt;css: ["~/assets/css/main.css"]&lt;/p&gt;
+    &lt;p class="mt-2 text-sm text-slate-500"&gt;Nuxt, TanStack Start&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Bốn cách, một kết quả. Chọn cách mà framework của bạn hỗ trợ — đừng trộn hai cách trong một dự án.</p></div>
+<p>Nếu trang chạy mà không có một chút style nào, 90% là tệp CSS gốc chưa được nạp theo ngả nào trong bốn ngả trên — chứ không phải plugin sai.</p>
+<h2 id="ba-câu-hỏi-khi-gặp-framework-lạ">Ba câu hỏi khi gặp framework lạ</h2>
+<p>Gặp một framework không có trong bảng — SolidStart, VitePress, một trình dựng nội bộ — đừng tìm hướng dẫn. Hỏi ba câu theo thứ tự:</p>
+<p><strong>1. Dev server có rebuild CSS khi các bạn sửa một lớp không?</strong> Trả lời bằng khung dưới đây: sửa một con số trong <code class="st-nowrap">sm:grid-cols-2</code>, mở tab <strong>CSS</strong> của khung. CSS đổi ngay thì pipeline còn sống; ở dự án thật mà nó không đổi thì vấn đề nằm ở watcher, không ở Tailwind.</p>
+<p><strong>2. Nguồn lớp nằm ở đâu so với điểm xuất phát của lệnh build?</strong> v4 quét mọi tệp tính từ thư mục hiện hành của tiến trình build, nhưng bỏ qua <code>node_modules</code> và mọi thứ <code>.gitignore</code> loại. Hai chi tiết đó giải thích cả ba trường hợp viết <code>@source</code> trong bảng trên: Laravel và AdonisJS phải gọi lại lớp nằm trong <code class="st-nowrap">vendor/</code> và <code class="st-nowrap">storage/framework/views</code> vốn bị ignore; Symfony thì làm ngược lại — <code>@source not "../../public"</code> để loại chính thư mục build, nếu không watch mode biên dịch xong lại thấy tệp mới, thấy tệp mới lại biên dịch, lặp vô hạn.</p>
+<p><strong>3. Có SSR hay hydration làm lộ CSS muộn không?</strong> Page do server render rồi hydrate sẽ có khoảnh khắc HTML hiện ra trước khi stylesheet kịp tới — FOUC. Next.js giải bằng cách nạp CSS qua <code class="st-nowrap">app/layout.tsx</code>, Ember phải thay thẻ <code>&lt;link&gt;</code> virtual của Embroider. Đây là câu hỏi về <strong>thứ tự nạp</strong>, không phải về Tailwind.</p>
+<div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Nghiệm câu hỏi 1: sửa lớp, nhìn tab CSS</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button><button type="button" class="st-demo__mode" data-mode="css" title="Xem CSS mà Tailwind thực sinh cho ví dụ">CSS</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hạ bề rộng khung xem. Khung ở đây là iframe thật nên bề rộng khung điều khiển luôn breakpoint sm/md/lg/xl/2xl — chọn 768 px thì md: đổi bố cục ngay, không cần giãn cửa sổ. Trang tự bật chế độ Kết quả để khung có nguyên bề ngang, và nhãn bên cạnh hiển thị bề rộng THẬT mà media query nhìn thấy."><option value="">Tự do</option><option value="375">375 px · điện thoại</option><option value="640">640 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><span class="st-demo__rong" aria-live="polite"></span><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><iframe class="st-demo__canvas st-demo__frame" title="Nghiệm câu hỏi 1: sửa lớp, nhìn tab CSS" loading="lazy"></iframe></div><div class="st-demo__pane st-demo__pane--css"><p class="st-demo__css-cap">CSS Tailwind thực sinh cho khung này</p><pre class="st-demo__css" aria-live="polite"></pre></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3"&gt;
+  &lt;div class="st-cell"&gt;1 — plugin Vite&lt;/div&gt;
+  &lt;div class="st-cell"&gt;2 — plugin PostCSS&lt;/div&gt;
+  &lt;div class="st-cell"&gt;3 — CLI watch&lt;/div&gt;
+&lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Đổi lg:grid-cols-3 thành lg:grid-cols-4 rồi bấm nút CSS. Không có gì đổi nghĩa là CSS không được build lại.</p></div>
+<h2 id="thường-vấp-những-cái-tên-gần-giống-nhau">Thường vấp: những cái tên gần giống nhau</h2>
+<p>Đây là chỗ người đọc paste cấu hình v3 vào dự án v4, thấy im lặng, rồi tố Tailwind hỏng. Bảng dưới là các cặp dễ nhầm nhất, kèm hệ quả thật.</p>
+<div class="st-table-wrap"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Bạn gõ / đọc thấy</th>
+<th>Thực chất là</th>
+<th>Hệ quả nếu nhầm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tailwindcss</code> trên npm</td>
+<td>v3: gói này <strong>là</strong> plugin PostCSS. v4: chỉ là lõi engine + các tệp CSS thành phần</td>
+<td>build báo không tìm thấy plugin, dù <code>package.json</code> ghi phiên bản đúng</td>
+</tr>
+<tr>
+<td><code class="st-nowrap">@tailwindcss/postcss</code></td>
+<td>plugin PostCSS chính thức của v4, gói riêng</td>
+<td>viết thiếu <code>@</code> → PostCSS báo <em>Unknown plugin</em></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">tailwindcss/postcss</code></td>
+<td><strong>không tồn tại</strong> ở v4 — gói <code>tailwindcss</code> không mở đường dẫn con này</td>
+<td>install vẫn xong, build chết khi resolve plugin</td>
+</tr>
+<tr>
+<td><code>tailwindcss: {}</code> trong <code>postcss.config.js</code></td>
+<td>cấu hình đúng của v3, vì hồi đó gói <code>tailwindcss</code> chính là plugin</td>
+<td>cấu hình bị bỏ qua, trang chạy mà không có một dòng CSS nào</td>
+</tr>
+<tr>
+<td><code class="st-nowrap">@tailwindcss/vite</code></td>
+<td>plugin Vite, không cần PostCSS lẫn <code>postcss.config</code></td>
+<td>bật cả hai lối → Tailwind chạy hai lần, lỗi đọc khó quy kết</td>
+</tr>
+<tr>
+<td><code class="st-nowrap">@tailwindcss/cli</code></td>
+<td>gói CLI riêng của v4; ở v3 lệnh build nằm trong gói <code>tailwindcss</code></td>
+<td>script cũ trong <code>package.json</code> còn nguyên, chạy không ra tệp CSS</td>
+</tr>
+<tr>
+<td><code>tailwind.config.js</code></td>
+<td>không được tự động nạp ở v4</td>
+<td>muốn dùng tiếp tệp cũ phải viết <code>@config "../../tailwind.config.js";</code></td>
+</tr>
+<tr>
+<td>“Tailwind CSS v4” trong docs</td>
+<td>gói <code>tailwindcss</code> version <code>4.x</code> — sổ tay chốt 4.3.5</td>
+<td>docs có chỗ ghim bản cũ hơn (Phoenix ghi 4.1.10 trong <code>config.exs</code>) — ghim theo bản các bạn cài, đừng chép số</td>
+</tr>
+</tbody>
+</table></div>
+<div class="callout callout-loi">
+<p><strong>Angular cần <code class="st-nowrap">--force</code>.</strong> Không phải lỗi mạng hay lỗi phiên bản: Angular khai peer dependency trên <code>tailwindcss</code> v3, nên lệnh cài ba gói ở mục trên bị từ chối. docs buộc họ thêm cờ <code class="st-nowrap">--force</code>. Nếu các bạn bỏ cờ này rồi mang lỗi đi hỏi, cả hai bên đều trả lời sai.</p>
+</div>
+<div class="callout callout-can-bao">
+<p><strong>Nhầm lối gọi thì lỗi im lặng, không lỗi ầm.</strong> Một plugin PostCSS khai trong <code>vite.config.ts</code> sẽ bị Vite bỏ qua không kêu; ngược lại <code class="st-nowrap">@tailwindcss/vite</code> đặt trong <code>postcss.config.mjs</code> chỉ khiến bundler không resolve được tên. Cả hai trường hợp đều cho cùng một triệu chứng: trang chạy, markup đúng, CSS rỗng. Kiểm tra đầu tiên là tab <strong>CSS</strong> của một khối bất kỳ — không có quy tắc nào nghĩa là Tailwind chưa hề được gọi.</p>
+</div>
+<div class="callout callout-kinh-nghiem">
+<p><strong>Thứ tự đọc các bạn nên theo.</strong> Đọc <a href="../bat-dau/using-vite.html">Dựng với Vite</a> đến hết mục <code>@theme</code> trước, rồi quay lại bảng ở trên tìm framework của mình. Sau đó các bạn chỉ còn hai việc: thêm một dòng vào tệp khai báo ở cột ba, và chắc chắn tệp ở cột bốn được nạp theo một trong bốn ngả. Nếu framework của các bạn là Next.js hoặc Laravel, sổ tay đã có trang riêng — khỏi sang docs.</p>
+</div>
+<div class="callout callout-meo">
+<p><strong>Mười giây để biết một hướng dẫn có thật sự khác biệt không:</strong> mở tệp nguồn của nó, tìm chuỗi <code class="st-nowrap">@tailwindcss/</code>. Gặp vite → đó là bản sao của trang Vite. Gặp postcss → xem <a href="../bat-dau/using-postcss.html">Dựng với PostCSS</a>. Không gặp gì → hướng dẫn đó tự gọi CLI, và <a href="../bat-dau/tailwind-cli.html">Tailwind CLI</a> giải thích được hành vi.</p>
+</div>
+<h2 id="xem-tiếp">Xem tiếp</h2>
+<ul>
+<li><a href="../bat-dau/using-vite.html">Dựng với Vite</a> — mười hướng dẫn framework kể trên thực chất là trang này.</li>
+<li><a href="../bat-dau/using-nextjs.html">Dựng với Next.js</a> — trang riêng cho framework dùng PostCSS đông người nhất.</li>
+<li><a href="../bat-dau/using-laravel.html">Dựng với Laravel</a> — trang riêng, kèm hai tab Vite/Mix và ba dòng <code>@source</code> thật sự cần thiết.</li>
+<li><a href="../bat-dau/using-postcss.html">Dựng với PostCSS</a> — lối cho Gatsby, Angular, Parcel, Symfony, Meteor, Rspack.</li>
+<li><a href="../bat-dau/tailwind-cli.html">Tailwind CLI</a> — đọc trước khi động tới Phoenix hay Ruby on Rails.</li>
+<li><a href="../khai-niem/detecting-classes-in-source-files.html">Phát hiện lớp trong tệp nguồn</a> — vì sao <code>@source</code> tồn tại.</li>
+<li><a href="../bat-dau/upgrade-guide.html">Nâng cấp từ v3</a> — bảng đối chiếu cấu hình, chỗ cái tên <code>tailwindcss</code> đổi nghĩa.</li>
+</ul>
+
+      </article>
+<footer class="st-foot"><nav class="st-flips" aria-label="Sang trang kế tiếp"><a class="st-flip st-flip--prev" href="../../tai-lieu/bat-dau/play-cdn.html"><span>Trang trước</span><strong>Play CDN cho thử nghiệm</strong></a><a class="st-flip st-flip--next" href="../../tai-lieu/bat-dau/editor-setup.html"><span>Trang sau</span><strong>Setup trình soạn thảo</strong></a></nav><div class="st-foot__note"><p><strong>Nguồn.</strong> Trang này bám sát docs chính thức <a href="https://tailwindcss.com/docs/installation/framework-guides" target="_blank" rel="noopener">installation/framework-guides</a> của Tailwind CSS v4.3.5. Toàn bộ CSS/JS đã tải về thư mục <code>assets/</code> nên sổ tay chạy được khi mất mạng.</p></div></footer>    </div>
+  </main>
+<div class="st-rail"><nav class="st-toc" aria-label="Trong trang này"><p class="st-toc__title">Trong trang này</p><a class="st-toc__link st-toc__link--2" href="#khối-này-giống-nhau-trên-mọi-framework">Khối này giống nhau trên mọi framework</a><a class="st-toc__link st-toc__link--2" href="#ba-lối-gọi-tailwind">Ba lối gọi Tailwind</a><a class="st-toc__link st-toc__link--2" href="#sổ-tay-đối-chiếu-mười-chín-framework">Sổ tay đối chiếu: mười chín framework</a><a class="st-toc__link st-toc__link--2" href="#cùng-markup-khác-chỗ-nạp-css">Cùng markup, khác chỗ nạp CSS</a><a class="st-toc__link st-toc__link--2" href="#ba-câu-hỏi-khi-gặp-framework-lạ">Ba câu hỏi khi gặp framework lạ</a><a class="st-toc__link st-toc__link--2" href="#thường-vấp-những-cái-tên-gần-giống-nhau">Thường vấp: những cái tên gần giống nhau</a><a class="st-toc__link st-toc__link--2" href="#xem-tiếp">Xem tiếp</a></nav></div>
+</div>
+<div class="st-modal" id="st-search" hidden role="dialog" aria-modal="true" aria-label="Tìm kiếm trong sổ tay">
+  <div class="st-modal__box">
+    <div class="st-modal__head">
+      <svg viewBox="0 0 16 16" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><use href="#st-i-search"/></svg>
+      <input id="st-q" type="search" placeholder="Tìm theo tên trang, lớp CSS, từ khoá…" autocomplete="off" spellcheck="false">
+      <kbd>Esc</kbd>
+    </div>
+    <p class="st-modal__tip" id="st-tip">Thử gõ <code>bg-sky-500</code>, <code>md:grid-cols-3</code>, <code>--spacing</code> — tên lớp CSS được ưu tiên hơn văn xuôi.</p>
+    <ul class="st-results" id="st-results"></ul>
+    <div class="st-modal__foot"><span><kbd>↑</kbd><kbd>↓</kbd> di chuyển</span><span><kbd>Enter</kbd> mở trang</span></div>
+  </div>
+</div>
+<script src="../../assets/js/highlight/highlight.min.js"></script>
+<script src="../../assets/js/highlight/languages/xml.min.js"></script>
+<script src="../../assets/js/highlight/languages/css.min.js"></script>
+<script src="../../assets/js/highlight/languages/scss.min.js"></script>
+<script src="../../assets/js/highlight/languages/javascript.min.js"></script>
+<script src="../../assets/js/highlight/languages/typescript.min.js"></script>
+<script src="../../assets/js/highlight/languages/json.min.js"></script>
+<script src="../../assets/js/highlight/languages/bash.min.js"></script>
+<script src="../../assets/js/du-lieu.js"></script>
+<script src="../../assets/js/so-tay.js" defer></script>

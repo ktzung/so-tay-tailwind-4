@@ -1,0 +1,74 @@
+/* Nạp vào CHÍNH KHUNG DEMO (assets/tailwind/demo-frame.html), không nạp cho trang sổ tay.
+   Trang sổ tay dùng assets/css/so-tay.css; iframe demo phải tách biệt để Preflight của
+   Tailwind không đụng bố cục sổ tay và ngược lại. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body.st-frame {
+  /* 16px là mốc để người đọc nhìn ra p-4 = đúng một đơn vị spacing của v4 */
+  font: 400 16px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #0f172a;
+  background: #fff;
+  padding: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Ô kẻ biên cho ví dụ lưới/spacing — KHÔNG phải utility của Tailwind, sổ tay tự định nghĩa
+   ngay trong tệp này nên cổng kiem_lop_tw không đòi nó sinh CSS Tailwind. */
+.st-cell {
+  background: #e0f2fe;
+  border: 1px dashed #7dd3fc;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #075985;
+  text-align: center;
+  overflow-wrap: break-word;
+}
+
+.st-cell--so {
+  background: #fef3c7;
+  border-color: #fbbf24;
+  color: #92400e;
+}
+
+.st-label {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #475569;
+  text-transform: uppercase;
+}
+
+/* Ảnh giả trong demo bố cục: giữ tỉ lệ, không để ảnh vỡ khung khi kéo hẹp iframe. */
+.st-frame img {
+  max-width: 100%;
+  height: auto;
+}
+
+.st-frame :where(pre, code) {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .st-frame *,
+  .st-frame *::before,
+  .st-frame *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
