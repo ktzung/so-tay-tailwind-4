@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="vi" data-st-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Content — content-['…'], content-none, before: và after: · Sổ tay Tailwind CSS 4</title>
+<meta name="description" content="Cú pháp content-['…'] của Tailwind v4 đo bằng CLI 4.3.5: nháy, dấu cách, escape, attr(), counter() và vì sao phải kèm before:/after:.">
+<meta name="generator" content="Sổ tay Tailwind CSS 4 — v4.3.5">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/fonts.css">
+<link rel="stylesheet" href="../../assets/css/so-tay.css">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('st-theme') || 'auto';
+    var c = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-st-theme', t === 'auto' ? c : t);
+    document.documentElement.setAttribute('data-st-theme-pref', t);
+  } catch (e) {}
+})();
+</script>
+</head>
+<body class="st-body" data-trang="tai-lieu">
+<svg class="st-sprite" hidden aria-hidden="true"><defs>
+<symbol id="st-i-light" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3.1"/><path d="M8 1.2v1.5M8 13.3v1.5M14.8 8h-1.5M2.7 8H1.2M12.8 3.2l-1.1 1.1M4.3 11.7l-1.1 1.1M12.8 12.8l-1.1-1.1M4.3 4.3 3.2 3.2" stroke-linecap="round"/></symbol>
+<symbol id="st-i-dark" viewBox="0 0 16 16"><path d="M13.4 9.8A5.8 5.8 0 0 1 6.2 2.6a5.8 5.8 0 1 0 7.2 7.2Z" stroke-linejoin="round"/></symbol>
+<symbol id="st-i-auto" viewBox="0 0 16 16"><rect x="1.6" y="2.6" width="12.8" height="9" rx="1.5"/><path d="M5.2 13.6h5.6M8 11.6v2M8 2.6v9"/></symbol>
+<symbol id="st-i-search" viewBox="0 0 16 16"><circle cx="6.7" cy="6.7" r="4.5"/><path d="m10.1 10.1 3.3 3.3" stroke-linecap="round"/></symbol>
+<symbol id="st-i-menu" viewBox="0 0 16 16"><path d="M2.2 4.2h11.6M2.2 8h11.6M2.2 11.8h11.6" stroke-linecap="round"/></symbol>
+<symbol id="st-i-ext" viewBox="0 0 16 16"><path d="M6.6 3.4H3.4v9.2h9.2V9.4"/><path d="M9.6 2.4h4v4"/><path d="M13.6 2.4 7.4 8.6" stroke-linecap="round"/></symbol>
+<symbol id="st-i-chev" viewBox="0 0 16 16"><path d="m4.5 6.5 3.5 3.5 3.5-3.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+<a class="st-skip" href="#st-chinh">Nhảy tới nội dung chính</a>
+<header class="st-topbar">
+  <div class="st-topbar__in">
+    <button class="st-iconbtn st-only-mobile" id="st-menu-btn" aria-label="Mở mục lục" aria-expanded="false">
+      <svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"><use href="#st-i-menu"/></svg>
+    </button>
+    <a class="st-brand" href="../../index.html">
+      <span class="st-brand__mark">TW</span>
+      <span class="st-brand__text">Sổ tay Tailwind CSS 4<em>v4.3.5</em></span>
+    </a>
+    <div class="st-topbar__spacer"></div>
+    <button class="st-searchbtn" id="st-search-open">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><use href="#st-i-search"/></svg>
+      <span class="st-searchbtn__label">Tìm trong sổ tay…</span>
+      <kbd>Ctrl K</kbd>
+    </button>
+    <div class="st-menu" data-st-menu>
+      <button class="st-iconbtn" data-st-menu-btn aria-label="Chọn giao diện sáng tối" aria-expanded="false">
+        <svg class="st-icon-active" viewBox="0 0 16 16" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#st-i-auto"/></svg>
+      </button>
+      <div class="st-menu__pop">
+        <p class="st-menu__cap">Giao diện</p>
+        <button class="st-menu__item" data-st-theme-value="light"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#st-i-light"/></svg>Sáng</button>
+        <button class="st-menu__item" data-st-theme-value="dark"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#st-i-dark"/></svg>Tối</button>
+        <button class="st-menu__item" data-st-theme-value="auto"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#st-i-auto"/></svg>Theo hệ thống</button>
+      </div>
+    </div>
+    <a class="st-iconbtn" href="https://tailwindcss.com/docs/" target="_blank" rel="noopener" title="Docs chính thức (tiếng Anh)">
+      <svg viewBox="0 0 16 16" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#st-i-ext"/></svg>
+    </a>
+  </div>
+</header>
+<div class="st-progress"><i id="st-progress-bar"></i></div>
+<div class="st-shell">
+<aside class="st-sidebar" id="st-sidebar" aria-label="Mục lục sổ tay">
+  <div class="st-sidebar__in">
+    <details class="st-nav__group" style="--st-mau:#38bdf8">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bắt đầu</span>
+        <span class="st-nav__count">11/11</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/installation.html">Cài đặt Tailwind CSS v4</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/using-vite.html">Dựng với Vite</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/using-nextjs.html">Dựng với Next.js</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/using-laravel.html">Dựng với Laravel</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/using-postcss.html">Dựng với PostCSS</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/tailwind-cli.html">Dựng với Tailwind CLI</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/play-cdn.html">Play CDN cho thử nghiệm</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/framework-guides.html">Hướng dẫn theo framework</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/editor-setup.html">Setup trình soạn thảo</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/compatibility.html">Tương thích trình duyệt</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/upgrade-guide.html">Nâng cấp từ v3 lên v4</a>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#818cf8">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Khái niệm cốt lõi</span>
+        <span class="st-nav__count">11/11</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/khai-niem/styling-with-utility-classes.html">Viết style bằng utility class</a>
+        <a class="st-nav__link" href="../../tai-lieu/khai-niem/detecting-classes-in-source-files.html">Tailwind tìm lớp trong tệp nguồn như thế nào</a>
+        <a class="st-nav__link" href="../../tai-lieu/khai-niem/hover-focus-and-other-states.html">hover, focus và các trạng thái</a>
+        <a class="st-nav__link" href="../../tai-lieu/khai-niem/responsive-design.html">Thiết kế responsive</a>
+        <a class="st-nav__link" href="../../tai-lieu/khai-niem/dark-mode.html">Chế độ tối</a>
+        <a class="st-nav__link" href="../../tai-lieu/khai-niem/theme.html">Biến theme</a>
+        <a class="st-nav__link" href="../../tai-lieu/khai-niem/colors.html">Bảng màu mặc định</a>
+        <a class="st-nav__link" href="../../tai-lieu/khai-niem/adding-custom-styles.html">Thêm style tùy chỉnh</a>
+        <a class="st-nav__link" href="../../tai-lieu/khai-niem/functions-and-directives.html">Hàm và chỉ thị</a>
+        <a class="st-nav__link" href="../../tai-lieu/khai-niem/preflight.html">Preflight</a>
+        <a class="st-nav__link" href="../../tai-lieu/khai-niem/variant-list.html">Toàn tập variant <span class="st-tag-new">mới</span></a>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#2dd4bf">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bố cục</span>
+        <span class="st-nav__count">15/15</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/box-sizing.html">Box sizing</a>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/display.html">Display</a>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/position.html">Position</a>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/top-right-bottom-left.html">inset — top/right/bottom/left</a>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/z-index.html">z-index</a>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/isolation.html">Isolation</a>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/overflow.html">Overflow</a>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/overscroll-behavior.html">Overscroll</a>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/aspect-ratio.html">Aspect ratio</a>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/columns.html">Multi-column</a>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/break.html">Page break</a>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/float.html">Float & clear</a>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/object-fit.html">Object fit & position</a>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/visibility.html">Visibility</a>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/backface-visibility.html">Backface visibility</a>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#f472b6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Flexbox & Grid</span>
+        <span class="st-nav__count">8/8</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/luoi/flexbox.html">Flexbox</a>
+        <a class="st-nav__link" href="../../tai-lieu/luoi/grid-template.html">Grid template</a>
+        <a class="st-nav__link" href="../../tai-lieu/luoi/grid-placement.html">Grid placement</a>
+        <a class="st-nav__link" href="../../tai-lieu/luoi/grid-auto.html">Grid auto</a>
+        <a class="st-nav__link" href="../../tai-lieu/luoi/gap.html">Gap</a>
+        <a class="st-nav__link" href="../../tai-lieu/luoi/alignment.html">Căn chỉnh</a>
+        <a class="st-nav__link" href="../../tai-lieu/luoi/container.html">Container</a>
+        <a class="st-nav__link" href="../../tai-lieu/luoi/grid-vs-flex.html">Chọn Grid hay Flexbox <span class="st-tag-new">mới</span></a>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#fb923c">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Kích thước & khoảng cách</span>
+        <span class="st-nav__count">9/9</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/kich-thuoc/width.html">Width</a>
+        <a class="st-nav__link" href="../../tai-lieu/kich-thuoc/min-width.html">Min width</a>
+        <a class="st-nav__link" href="../../tai-lieu/kich-thuoc/max-width.html">Max width</a>
+        <a class="st-nav__link" href="../../tai-lieu/kich-thuoc/height.html">Height</a>
+        <a class="st-nav__link" href="../../tai-lieu/kich-thuoc/min-max-height.html">Min & max height</a>
+        <a class="st-nav__link" href="../../tai-lieu/kich-thuoc/inline-block-size.html">Inline & block size</a>
+        <a class="st-nav__link" href="../../tai-lieu/kich-thuoc/padding.html">Padding</a>
+        <a class="st-nav__link" href="../../tai-lieu/kich-thuoc/margin.html">Margin</a>
+        <a class="st-nav__link" href="../../tai-lieu/kich-thuoc/spacing-scale.html">Thang spacing <span class="st-tag-new">mới</span></a>
+      </div>
+    </details>
+    <details class="st-nav__group" open style="--st-mau:#a78bfa">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Văn bản</span>
+        <span class="st-nav__count">15/15</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/van-ban/color.html">Màu chữ</a>
+        <a class="st-nav__link" href="../../tai-lieu/van-ban/font-family.html">Phông chữ</a>
+        <a class="st-nav__link" href="../../tai-lieu/van-ban/font-size.html">Cỡ chữ</a>
+        <a class="st-nav__link" href="../../tai-lieu/van-ban/font-weight.html">Độ đậm</a>
+        <a class="st-nav__link" href="../../tai-lieu/van-ban/font-variant.html">Kiểu & biến thể chữ</a>
+        <a class="st-nav__link" href="../../tai-lieu/van-ban/text-align.html">Căn chữ</a>
+        <a class="st-nav__link" href="../../tai-lieu/van-ban/text-decoration.html">Gạch chân & gạch ngang</a>
+        <a class="st-nav__link" href="../../tai-lieu/van-ban/text-transform.html">Chuyển kiểu chữ</a>
+        <a class="st-nav__link" href="../../tai-lieu/van-ban/line-height.html">Dòng & khoảng chữ</a>
+        <a class="st-nav__link" href="../../tai-lieu/van-ban/whitespace.html">Khoảng trắng & vỡ dòng</a>
+        <a class="st-nav__link" href="../../tai-lieu/van-ban/text-overflow.html">Cắt chữ</a>
+        <a class="st-nav__link" href="../../tai-lieu/van-ban/lists.html">Danh sách</a>
+        <a class="st-nav__link is-active" href="../../tai-lieu/van-ban/content.html" aria-current="page">Nội dung generated</a>
+        <a class="st-nav__link" href="../../tai-lieu/van-ban/vertical-align.html">Căn dọc</a>
+        <a class="st-nav__link" href="../../tai-lieu/van-ban/typography-recipes.html">Công thức xếp chữ <span class="st-tag-new">mới</span></a>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#34d399">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Nền & ảnh</span>
+        <span class="st-nav__count">8/8</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/nen/background-color.html">Màu nền</a>
+        <a class="st-nav__link" href="../../tai-lieu/nen/background-image.html">Ảnh nền & gradient</a>
+        <a class="st-nav__link" href="../../tai-lieu/nen/background-position.html">Vị trí nền</a>
+        <a class="st-nav__link" href="../../tai-lieu/nen/background-size-repeat.html">Cỡ & lặp nền</a>
+        <a class="st-nav__link" href="../../tai-lieu/nen/background-clip-origin.html">Clip & origin</a>
+        <a class="st-nav__link" href="../../tai-lieu/nen/mask.html">Mask</a>
+        <a class="st-nav__link" href="../../tai-lieu/nen/blend-mode.html">Blend mode</a>
+        <a class="st-nav__link" href="../../tai-lieu/nen/gradient-recipes.html">Công thức gradient <span class="st-tag-new">mới</span></a>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#f59e0b">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Viền & outline</span>
+        <span class="st-nav__count">6/6</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/vien/border-style-width.html">Kiểu & độ dày viền</a>
+        <a class="st-nav__link" href="../../tai-lieu/vien/border-color.html">Màu viền</a>
+        <a class="st-nav__link" href="../../tai-lieu/vien/border-radius.html">Bo góc</a>
+        <a class="st-nav__link" href="../../tai-lieu/vien/outline.html">Outline & focus ring</a>
+        <a class="st-nav__link" href="../../tai-lieu/vien/ring.html">Ring</a>
+        <a class="st-nav__link" href="../../tai-lieu/vien/divide.html">Vạch chia</a>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#ef4444">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Hiệu ứng</span>
+        <span class="st-nav__count">7/7</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/hieu-ung/box-shadow.html">Box shadow</a>
+        <a class="st-nav__link" href="../../tai-lieu/hieu-ung/opacity.html">Opacity</a>
+        <a class="st-nav__link" href="../../tai-lieu/hieu-ung/filter.html">Filter</a>
+        <a class="st-nav__link" href="../../tai-lieu/hieu-ung/backdrop-filter.html">Backdrop filter</a>
+        <a class="st-nav__link" href="../../tai-lieu/hieu-ung/color-scheme.html">Color scheme</a>
+        <a class="st-nav__link" href="../../tai-lieu/hieu-ung/accent-caret.html">Accent & caret</a>
+        <a class="st-nav__link" href="../../tai-lieu/hieu-ung/zoom.html">Zoom</a>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#06b6d4">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Biến dạng</span>
+        <span class="st-nav__count">8/8</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/bien-dang/transform.html">Transform</a>
+        <a class="st-nav__link" href="../../tai-lieu/bien-dang/translate.html">Translate</a>
+        <a class="st-nav__link" href="../../tai-lieu/bien-dang/rotate.html">Rotate</a>
+        <a class="st-nav__link" href="../../tai-lieu/bien-dang/scale.html">Scale</a>
+        <a class="st-nav__link" href="../../tai-lieu/bien-dang/skew.html">Skew</a>
+        <a class="st-nav__link" href="../../tai-lieu/bien-dang/transform-origin.html">Transform origin</a>
+        <a class="st-nav__link" href="../../tai-lieu/bien-dang/perspective.html">Perspective</a>
+        <a class="st-nav__link" href="../../tai-lieu/bien-dang/transform-style.html">Transform style</a>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#6366f1">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Chuyển động</span>
+        <span class="st-nav__count">6/6</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/chuyen-dong/transition.html">Transition</a>
+        <a class="st-nav__link" href="../../tai-lieu/chuyen-dong/timing-function.html">Hàm thời gian</a>
+        <a class="st-nav__link" href="../../tai-lieu/chuyen-dong/transition-behavior.html">Transition behavior</a>
+        <a class="st-nav__link" href="../../tai-lieu/chuyen-dong/animation.html">Animation</a>
+        <a class="st-nav__link" href="../../tai-lieu/chuyen-dong/will-change.html">Will change</a>
+        <a class="st-nav__link" href="../../tai-lieu/chuyen-dong/motion-recipes.html">Công thức chuyển động <span class="st-tag-new">mới</span></a>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#14b8a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bảng</span>
+        <span class="st-nav__count">4/4</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/bang/table-layout.html">Table layout</a>
+        <a class="st-nav__link" href="../../tai-lieu/bang/caption-side.html">Caption side</a>
+        <a class="st-nav__link" href="../../tai-lieu/bang/border-collapse.html">Border collapse</a>
+        <a class="st-nav__link" href="../../tai-lieu/bang/table-recipes.html">Công thức bảng <span class="st-tag-new">mới</span></a>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#e879f9">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Tương tác</span>
+        <span class="st-nav__count">10/10</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/tuong-tac/appearance.html">Appearance</a>
+        <a class="st-nav__link" href="../../tai-lieu/tuong-tac/cursor.html">Cursor</a>
+        <a class="st-nav__link" href="../../tai-lieu/tuong-tac/pointer-events.html">Pointer events</a>
+        <a class="st-nav__link" href="../../tai-lieu/tuong-tac/resize.html">Resize</a>
+        <a class="st-nav__link" href="../../tai-lieu/tuong-tac/user-select.html">User select</a>
+        <a class="st-nav__link" href="../../tai-lieu/tuong-tac/field-sizing.html">Field sizing</a>
+        <a class="st-nav__link" href="../../tai-lieu/tuong-tac/touch-action.html">Touch action</a>
+        <a class="st-nav__link" href="../../tai-lieu/tuong-tac/scroll-behavior.html">Scroll behavior</a>
+        <a class="st-nav__link" href="../../tai-lieu/tuong-tac/scroll-snap.html">Scroll snap</a>
+        <a class="st-nav__link" href="../../tai-lieu/tuong-tac/scrollbar.html">Scrollbar</a>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#94a3b8">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Trợ năng & mode ép buộc</span>
+        <span class="st-nav__count">3/3</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/tro-giup/screen-readers.html">Lớp cho screen reader</a>
+        <a class="st-nav__link" href="../../tai-lieu/tro-giup/forced-color-adjust.html">Forced color adjust</a>
+        <a class="st-nav__link" href="../../tai-lieu/tro-giup/accessible-recipes.html">Công thức trợ năng <span class="st-tag-new">mới</span></a>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#0ea5e9">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Tailwind Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bàn dựng Tailwind Studio <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối <span class="st-tag-new">mới</span></a>
+      </div>
+    </details>
+    <div class="st-sidebar__foot">
+      <p>Bám sát docs chính thức <strong>v4.3.5</strong>. Mọi utility trong sổ tay đều được biên dịch thật bằng Tailwind CLI trước khi trang được sinh.</p>
+    </div>
+  </div>
+</aside>
+<div class="st-scrim" id="st-scrim" hidden></div>
+  <main class="st-main" id="st-chinh">
+    <div class="st-col">
+<div class="st-masthead" style="--st-mau:#a78bfa">
+  <p class="st-masthead__crumb">Văn bản <span aria-hidden="true">/</span> Content — content-['…'], content-none, before: và after:</p>
+  <h1 class="st-masthead__title">Content — content-['…'], content-none, before: và after:</h1>
+  <p class="st-masthead__lead">content là họ utility ngắn nhất sổ tay — docs liệt kê đúng ba dòng — nhưng cũng là họ dễ viết sai cú pháp nhất: một dấu nháy kép hay một khoảng trắng lọt vào trong ngoặc vuông là cả lớp mất nghĩa.</p>
+  <ul class="st-masthead__meta">
+    <li><span>Nhóm</span><strong>Văn bản</strong></li>
+    <li><span>Docs gốc</span><a href="https://tailwindcss.com/docs/content" target="_blank" rel="noopener">content</a></li>
+    
+  </ul>
+</div>
+      <article class="st-article">
+<div class="callout callout-quan-trong">
+<p><strong>Ba điều giết chết một lớp <code class="st-nowrap">content-*</code>, và cả ba nhìn giống nhau khi gõ code.</strong> (1) Quên nháy: <code class="st-nowrap">content-[x]</code> VẪN sinh quy tắc CSS — đo được <code>--tw-content: x</code> — nhưng <code>x</code> là identifier vô nghĩa với <code>content</code>, trình duyệt vứt khai báo lúc tính giá trị, màn hình trống trơn. (2) Dấu nháy kép trần trong <code>class="…"</code>: CLI 4.3.5 vẫn quét thấy và vẫn sinh quy tắc (đo trên probe), nhưng chính cái <code>"</code> đó đóng thuộc tính HTML — phần tử không bao giờ nhận đủ tên lớp. (3) Thiếu variant <code>before:</code>/<code>after:</code> thì <code>content</code> áp lên hộp của chính phần tử chứ không lên pseudo-element. Mọi kết quả in trên trang này lấy từ CSS do CLI 4.3.5 sinh, không suy đoán.</p>
+</div>
+<h2 id="gắn-nhãn-mới-lên-thẻ-sản-phẩm-đổi-nhãn-khi-rê-chuột">Gắn nhãn “Mới” lên thẻ sản phẩm, đổi nhãn khi rê chuột</h2>
+<p>Tình huống điển hình: nhãn “Mới” phải dính vào tên sản phẩm nhưng không đáng phải là một <code>&lt;span&gt;</code> khai trong HTML — sau này đổi nhãn chỉ sửa một chỗ trong stylesheet.</p>
+<div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Thẻ sản phẩm: nhãn Mới đổi thành Xem ngay lúc hover</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button><button type="button" class="st-demo__mode" data-mode="css" title="Xem CSS mà Tailwind thực sinh cho ví dụ">CSS</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hạ bề rộng khung xem. Khung ở đây là iframe thật nên bề rộng khung điều khiển luôn breakpoint sm/md/lg/xl/2xl — chọn 768 px thì md: đổi bố cục ngay, không cần giãn cửa sổ. Trang tự bật chế độ Kết quả để khung có nguyên bề ngang, và nhãn bên cạnh hiển thị bề rộng THẬT mà media query nhìn thấy."><option value="">Tự do</option><option value="375">375 px · điện thoại</option><option value="640">640 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><span class="st-demo__rong" aria-live="polite"></span><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><iframe class="st-demo__canvas st-demo__frame" title="Thẻ sản phẩm: nhãn Mới đổi thành Xem ngay lúc hover" loading="lazy"></iframe></div><div class="st-demo__pane st-demo__pane--css"><p class="st-demo__css-cap">CSS Tailwind thực sinh cho khung này</p><pre class="st-demo__css" aria-live="polite"></pre></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;a href="#" class="group flex items-start gap-3 rounded-xl border border-slate-200 bg-white p-4"&gt;
+  &lt;div class="grid h-14 w-14 shrink-0 place-items-center rounded-lg bg-linear-to-br from-sky-400 to-indigo-500 text-xs font-semibold text-white"&gt;ảnh&lt;/div&gt;
+  &lt;div class="min-w-0"&gt;
+    &lt;h4 class="font-semibold text-slate-900 after:ms-2 after:inline-block after:rounded-full after:bg-rose-500 after:px-2 after:py-0.5 after:text-[10px] after:font-bold after:text-white after:content-['Mới'] group-hover:after:content-['Xem_ngay']"&gt;Giày chạy Nova&lt;/h4&gt;
+    &lt;p class="mt-1 text-sm text-slate-600"&gt;Đế cao su 12 mm, trọng lượng 240 g một chiếc.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/a&gt;</textarea></div></div></div><p class="st-demo__hint">Rê chuột vào thẻ — bấm nút CSS để thấy group-hover bị bọc trong @media (hover: hover), thiết bị cảm ứng sẽ không đổi nhãn.</p></div>
+<p>Chữ “Mới” không tồn tại trong HTML — nó là hộp <code>::after</code> do <code>content</code> sinh ra. Toàn bộ họ lớp này chỉ có ba dòng trong docs v4.3.5:</p>
+<div class="st-table-wrap"><table>
+<thead>
+<tr>
+<th>Lớp</th>
+<th>CSS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="st-nowrap">content-[&lt;value&gt;]</code></td>
+<td><code>content: &lt;value&gt;;</code></td>
+</tr>
+<tr>
+<td><code>content-(&lt;custom-property&gt;)</code></td>
+<td><code>content: var(&lt;custom-property&gt;);</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">content-none</code></td>
+<td><code>content: none;</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Bản CSS đo được dày hơn một chút: mỗi lớp sinh HAI dòng — <code>--tw-content: &lt;giá trị&gt;;</code> rồi <code>content: var(--tw-content);</code>. Cơ chế hai dòng này là điều v4 làm khác về mặt hình thức: lớp tắt <code class="st-nowrap">content-none</code> chỉ việc ghi đè biến, và <code>@property --tw-content</code> khai báo <code>initial-value: ""</code> — nên “chuỗi rỗng” và “không có gì” là hai trạng thái phân biệt được. <code class="st-nowrap">content-(--nhan)</code> và <code class="st-nowrap">content-[var(--nhan)]</code> đo ra đúng cùng một CSS.</p>
+<h2 id="nháy-dấu-cách-backslash-cú-pháp-nào-thật-sự-in-ra-chữ">Nháy, dấu cách, backslash — cú pháp nào thật sự in ra chữ?</h2>
+<p>Bảng dưới là KẾT QUẢ ĐO: mỗi ứng viên được nhét vào một tệp probe, biên dịch bằng <code class="st-nowrap">@tailwindcss/cli</code> 4.3.5, CSS đầu ra đọc nguyên văn.</p>
+<div class="st-table-wrap"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Viết trong class</th>
+<th>CLI sinh ra</th>
+<th>Màn hình hiện</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="st-nowrap">content-['x']</code></td>
+<td><code>--tw-content: 'x';</code></td>
+<td><code>x</code> — ĐÚNG</td>
+</tr>
+<tr>
+<td><code class="st-nowrap">content-[x]</code></td>
+<td><code>--tw-content: x;</code></td>
+<td>không gì cả — identifier bị vứt</td>
+</tr>
+<tr>
+<td><code class="st-nowrap">content-['']</code></td>
+<td><code>--tw-content: '';</code></td>
+<td>không chữ, NHƯNG hộp pseudo tồn tại</td>
+</tr>
+<tr>
+<td><code class="st-nowrap">content-["x"]</code></td>
+<td>có sinh <code>--tw-content: "x";</code></td>
+<td>không gì cả — HTML cắt thuộc tính tại <code>"</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">content-['"']</code></td>
+<td><code>--tw-content: '“';</code></td>
+<td>dấu ngoặc cong — an toàn, <code>“</code> không phải ký tự HTML</td>
+</tr>
+</tbody>
+</table></div>
+<p>Còn bảng escape — vì sao phải dùng dấu gạch dưới:</p>
+<div class="st-table-wrap"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Muốn in</th>
+<th>Viết</th>
+<th>Sinh ra (đo)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Hello World</code></td>
+<td><code class="st-nowrap">content-['Hello_world']</code></td>
+<td><code>'Hello world'</code> — <code>_</code> thành khoảng trắng</td>
+</tr>
+<tr>
+<td><code>Hello_world</code> (gạch dưới thật)</td>
+<td><code class="st-nowrap">content-['Hello\_world']</code></td>
+<td><code>'Hello_world'</code> — <code>\_</code> giữ nguyên <code>_</code></td>
+</tr>
+<tr>
+<td><code>Hello World</code> (dấu cách thật)</td>
+<td><code>content-['Hello World']</code></td>
+<td>KHÔNG có quy tắc nào — lớp vỡ làm đôi, cả hai mảnh đều vô nghĩa</td>
+</tr>
+<tr>
+<td><code>It's</code></td>
+<td><code class="st-nowrap">content-['It\'s']</code></td>
+<td><code>'It\'s'</code> — nháy đơn thoát được, vì <code>'</code> không cắt <code>class="</code></td>
+</tr>
+<tr>
+<td><code>"</code> thẳng (nháy kép lồng)</td>
+<td><code class="st-nowrap">content-['\"']</code></td>
+<td>CLI sinh <code>'\"'</code>, nhưng browser cắt thuộc tính tại <code>"</code> → dùng <code>“</code> hoặc mã hex</td>
+</tr>
+<tr>
+<td><code>“</code> không gõ được</td>
+<td><code class="st-nowrap">content-['\201C']</code></td>
+<td><code>'\201C'</code> — CSS tự giải mã hex trong chuỗi</td>
+</tr>
+</tbody>
+</table></div>
+<div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Ba ô cùng một câu chuyện: nháy đúng, quên nháy, chuỗi rỗng</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button><button type="button" class="st-demo__mode" data-mode="css" title="Xem CSS mà Tailwind thực sinh cho ví dụ">CSS</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hạ bề rộng khung xem. Khung ở đây là iframe thật nên bề rộng khung điều khiển luôn breakpoint sm/md/lg/xl/2xl — chọn 768 px thì md: đổi bố cục ngay, không cần giãn cửa sổ. Trang tự bật chế độ Kết quả để khung có nguyên bề ngang, và nhãn bên cạnh hiển thị bề rộng THẬT mà media query nhìn thấy."><option value="">Tự do</option><option value="375">375 px · điện thoại</option><option value="640">640 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><span class="st-demo__rong" aria-live="polite"></span><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><iframe class="st-demo__canvas st-demo__frame" title="Ba ô cùng một câu chuyện: nháy đúng, quên nháy, chuỗi rỗng" loading="lazy"></iframe></div><div class="st-demo__pane st-demo__pane--css"><p class="st-demo__css-cap">CSS Tailwind thực sinh cho khung này</p><pre class="st-demo__css" aria-live="polite"></pre></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="grid gap-3 text-sm sm:grid-cols-3"&gt;
+  &lt;div class="rounded-xl border border-emerald-200 bg-emerald-50 p-4"&gt;
+    &lt;p class="st-label mb-1"&gt;nháy đơn&lt;/p&gt;
+    &lt;p class="text-emerald-900 before:font-bold before:text-emerald-600 before:content-['x']"&gt;có dấu nháy&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="rounded-xl border border-rose-200 bg-rose-50 p-4"&gt;
+    &lt;p class="st-label mb-1"&gt;quên nháy&lt;/p&gt;
+    &lt;p class="text-rose-900 before:font-bold before:text-rose-600 before:content-[x]"&gt;quên dấu nháy&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="rounded-xl border border-slate-200 bg-white p-4"&gt;
+    &lt;p class="st-label mb-1"&gt;chuỗi rỗng&lt;/p&gt;
+    &lt;p class="text-slate-800 before:me-2 before:inline-block before:size-2 before:rounded-full before:bg-slate-800 before:content-['']"&gt;vẫn là một hộp&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm CSS: ô giữa và ô trái đều CÓ quy tắc trong stylesheet — khác biệt nằm ở giá trị, không ở sự tồn tại của lớp. Ô phải chứng minh content-[''] vẫn vẽ được một hộp tròn.</p></div>
+<p>Hai chi tiết dễ bị đoán sai, đều đã đo. Dấu <code class="st-nowrap">/</code> nằm trong nháy KHÔNG bị hiểu là opacity modifier: <code class="st-nowrap">content-['/']</code> sinh đúng <code>content: '/'</code> — đó là cách kẻ dấu phân cách breadcrumb mà markup không thêm ký tự nào. Và quy tắc <code>_</code> → khoảng trắng không riêng gì content: phép đo với <code class="st-nowrap">[counter-reset:step_0]</code> cho ra <code>counter-reset: step 0</code> — mọi giá trị tùy biến đều theo luật đó. Docs tiếng Anh dùng đúng mánh này cho link ngoài: <code class="st-nowrap">after:content-['_↗']</code> sinh <code>' ↗'</code> — gạch dưới đầu tiên là khoảng trắng đệm giữa chữ và mũi tên.</p>
+<h2 id="dấu-gạch-chéo-dấu-ngoặc-dấu-hoa-thị-chép-vào-html-hay-để-css-vẽ">Dấu gạch chéo, dấu ngoặc, dấu hoa thị — chép vào HTML hay để CSS vẽ?</h2>
+<p>Ba ứng dụng lặp lại khắp mọi trang: phân cách breadcrumb, ngoặc trích dẫn, dấu bắt buộc của form. Cả ba đều là ký tự TRANG TRÍ — không mang nghĩa từ vựng — nên để <code>content</code> vẽ là đúng chỗ.</p>
+<div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Breadcrumb có gạch chéo, trích dẫn có ngoặc, form tự gắn dấu sao</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button><button type="button" class="st-demo__mode" data-mode="css" title="Xem CSS mà Tailwind thực sinh cho ví dụ">CSS</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hạ bề rộng khung xem. Khung ở đây là iframe thật nên bề rộng khung điều khiển luôn breakpoint sm/md/lg/xl/2xl — chọn 768 px thì md: đổi bố cục ngay, không cần giãn cửa sổ. Trang tự bật chế độ Kết quả để khung có nguyên bề ngang, và nhãn bên cạnh hiển thị bề rộng THẬT mà media query nhìn thấy."><option value="">Tự do</option><option value="375">375 px · điện thoại</option><option value="640">640 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><span class="st-demo__rong" aria-live="polite"></span><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><iframe class="st-demo__canvas st-demo__frame" title="Breadcrumb có gạch chéo, trích dẫn có ngoặc, form tự gắn dấu sao" loading="lazy"></iframe></div><div class="st-demo__pane st-demo__pane--css"><p class="st-demo__css-cap">CSS Tailwind thực sinh cho khung này</p><pre class="st-demo__css" aria-live="polite"></pre></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="grid gap-5 rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-700"&gt;
+  &lt;nav aria-label="Đường dẫn" class="text-xs font-medium uppercase tracking-wide text-slate-500"&gt;
+    &lt;ol class="flex flex-wrap items-center gap-2"&gt;
+      &lt;li class="first:before:content-none before:me-2 before:text-slate-300 before:content-['/']"&gt;Trang chủ&lt;/li&gt;
+      &lt;li class="before:me-2 before:text-slate-300 before:content-['/']"&gt;Giày chạy&lt;/li&gt;
+      &lt;li class="before:me-2 before:text-slate-300 before:content-['/'] font-semibold text-slate-900"&gt;Nova X1&lt;/li&gt;
+    &lt;/ol&gt;
+  &lt;/nav&gt;
+  &lt;figure class="m-0 rounded-lg bg-slate-50 p-4"&gt;
+    &lt;blockquote class="text-slate-800 before:text-xl before:text-slate-400 before:content-[open-quote] after:text-xl after:text-slate-400 after:content-[close-quote]"&gt;Đừng chép dấu ngoặc vào HTML; ngoặc là phần trang trí, không phải nội dung.&lt;/blockquote&gt;
+  &lt;/figure&gt;
+  &lt;div class="grid gap-2"&gt;
+    &lt;div class="flex items-center gap-2 has-[:required]:after:ms-1 has-[:required]:after:text-base has-[:required]:after:font-bold has-[:required]:after:text-rose-500 has-[:required]:after:content-['*']"&gt;
+      &lt;span class="w-32"&gt;Email&lt;/span&gt;&lt;input class="h-8 w-48 rounded-md border border-slate-300 px-2" required&gt;
+    &lt;/div&gt;
+    &lt;div class="flex items-center gap-2 has-[:required]:after:ms-1 has-[:required]:after:content-['*']"&gt;
+      &lt;span class="w-32"&gt;Số điện thoại&lt;/span&gt;&lt;input class="h-8 w-48 rounded-md border border-slate-300 px-2"&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Ôn lại từng lớp ở chế độ CSS: dấu gạch chéo biến mất ở mục đầu nhờ first:before:content-none; dấu sao chỉ xuất hiện vì input mang required.</p></div>
+<p>Dòng thứ ba của bảng escape trên giải thích vì sao hàng “Số điện thoại” không có dấu sao: variant <code class="st-nowrap">has-[:required]</code> sinh selector <code>:has(:is(:required))::after</code> — đo được — nên chỉ ô bắt buộc mới gắn <code>*</code>. Trích dẫn dùng cặp keyword <code class="st-nowrap">content-[open-quote]</code> / <code class="st-nowrap">content-[close-quote]</code> (cũng sinh CSS thật, đã đo): ký tự ngoặc lúc này do thuộc tính <code>quotes</code> của phần tử quyết định theo <code>lang</code>, không phải do các bạn gõ vào class.</p>
+<div class="callout callout-can-bao">
+<p><strong>Đừng nhét thông tin duy nhất vào <code>content</code>.</strong> Chuỗi tiếng Việt có dấu hiển thị hoàn hảo qua <code>content</code> — đo: <code class="st-nowrap">content-['Mới']</code> sinh đúng <code>'Mới'</code> — nhưng kênh máy đọc màn hình thì không ổn định: NVDA và JAWS đọc chuỗi trong <code>::before</code>/<code>::after</code>, VoiceOver và TalkBack hành xử thất thường, và người dùng tắt hiển thị trang trí là mất luôn chữ. Nhãn “Mới” ở demo đầu phải có bản text thật hoặc <a href="../tro-giup/screen-readers.html">Screen readers</a> nói rõ cách vá; ký tự thuần trang trí (<code class="st-nowrap">/</code>, <code>*</code>, ngoặc kép) thì <code>content</code> là lựa chọn đúng.</p>
+</div>
+<h2 id="khi-content-không-đọc-từ-nháy-attr-và-counter-lấy-dữ-liệu-từ-đâu">Khi content không đọc từ nháy: attr() và counter() lấy dữ liệu từ đâu?</h2>
+<p><code>content-[attr(tên-thuộc-tính)]</code> kéo giá trị từ chính thẻ HTML ra màn hình; <code class="st-nowrap">content-[counter(tên)]</code> in một bộ đếm CSS. Cả hai đều đã đo: sinh <code>--tw-content: attr(data-nhan)</code> và <code>--tw-content: counter(step)</code> nguyên văn. Điểm chung quan trọng: chuỗi của <code>attr()</code> nằm trong THUỘC TÍNH HTML chứ không trong class — nên dấu cách sống thoải mái, không cần <code>_</code> hay <code>\_</code> gì cả.</p>
+<div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Bảng thuộc tính đọc bằng attr, ba bước cài đặt đếm bằng counter</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button><button type="button" class="st-demo__mode" data-mode="css" title="Xem CSS mà Tailwind thực sinh cho ví dụ">CSS</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hạ bề rộng khung xem. Khung ở đây là iframe thật nên bề rộng khung điều khiển luôn breakpoint sm/md/lg/xl/2xl — chọn 768 px thì md: đổi bố cục ngay, không cần giãn cửa sổ. Trang tự bật chế độ Kết quả để khung có nguyên bề ngang, và nhãn bên cạnh hiển thị bề rộng THẬT mà media query nhìn thấy."><option value="">Tự do</option><option value="375">375 px · điện thoại</option><option value="640">640 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><span class="st-demo__rong" aria-live="polite"></span><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><iframe class="st-demo__canvas st-demo__frame" title="Bảng thuộc tính đọc bằng attr, ba bước cài đặt đếm bằng counter" loading="lazy"></iframe></div><div class="st-demo__pane st-demo__pane--css"><p class="st-demo__css-cap">CSS Tailwind thực sinh cho khung này</p><pre class="st-demo__css" aria-live="polite"></pre></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="grid gap-5 md:grid-cols-2"&gt;
+  &lt;ul class="grid gap-2 self-start rounded-xl bg-white p-4 text-sm ring-1 ring-slate-200"&gt;
+    &lt;li class="flex items-baseline justify-between gap-3"&gt;
+      &lt;span class="text-slate-800"&gt;Giao hàng tiêu chuẩn&lt;/span&gt;
+      &lt;span class="text-xs font-medium text-slate-500 before:text-slate-300 before:content-[attr(data-nhan)]" data-nhan="2 – 3 ngày làm việc"&gt;&lt;/span&gt;
+    &lt;/li&gt;
+    &lt;li class="flex items-baseline justify-between gap-3"&gt;
+      &lt;span class="text-slate-800"&gt;Giao nhanh nội đô&lt;/span&gt;
+      &lt;span class="text-xs font-medium text-slate-500 before:text-slate-300 before:content-[attr(data-nhan)]" data-nhan="trong 4 giờ"&gt;&lt;/span&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;div&gt;
+    &lt;p class="st-label mb-2"&gt;Ba bước cài đặt — tự đánh số&lt;/p&gt;
+    &lt;ol class="[counter-reset:step] grid gap-3 rounded-xl bg-white p-4 text-sm ring-1 ring-slate-200"&gt;
+      &lt;li class="[counter-increment:step] flex items-start gap-3 text-slate-700 before:grid before:size-6 before:shrink-0 before:place-items-center before:rounded-full before:bg-slate-900 before:text-xs before:font-bold before:text-white before:content-[counter(step,decimal-leading-zero)]"&gt;Cài Tailwind CLI 4.3.5 vào dự án&lt;/li&gt;
+      &lt;li class="[counter-increment:step] flex items-start gap-3 text-slate-700 before:grid before:size-6 before:shrink-0 before:place-items-center before:rounded-full before:bg-slate-900 before:text-xs before:font-bold before:text-white before:content-[counter(step,decimal-leading-zero)]"&gt;Khai báo @source trong tệp CSS nhập&lt;/li&gt;
+      &lt;li class="[counter-increment:step] flex items-start gap-3 text-slate-700 before:grid before:size-6 before:shrink-0 before:place-items-center before:rounded-full before:bg-slate-900 before:text-xs before:font-bold before:text-white before:content-[counter(step,decimal-leading-zero)]"&gt;Chạy chế độ watch và mở trang thử&lt;/li&gt;
+    &lt;/ol&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Demo chạy hoàn toàn offline: không một dòng JS — số 01 02 03 do CSS counter sinh khi trình duyệt bố cục trang. Bấm CSS để tìm hai quy tắc counter-reset và counter-increment.</p></div>
+<p>Bộ đếm cần đúng ba mảnh: <code class="st-nowrap">[counter-reset:step]</code> trên hộp danh sách tạo bộ đếm, <code class="st-nowrap">[counter-increment:step]</code> trên từng <code>&lt;li&gt;</code> cộng thêm một, và <code>before:content-[counter(step,decimal-leading-zero)]</code> in giá trị — phẩy trong ngoặc vuông được truyền nguyên văn, đã đo. Muốn đánh số từ một chỗ khác, đổi giá trị khởi tạo: <code class="st-nowrap">[counter-reset:step_2]</code> sinh <code>counter-reset: step 2</code> — nhớ <code>_</code> thay cho dấu cách, cùng luật với chuỗi. Danh sách số kiểu này ăn đứt <code class="st-nowrap">list-decimal</code> khi con số phải nằm TRONG hình tròn; họ <code class="st-nowrap">list-*</code> chuẩn và <code>::marker</code> — về bản chất cũng là một hộp <code>content</code> — nằm ở <a href="../van-ban/lists.html">Lists</a>.</p>
+<h2 id="viết-đúng-cú-pháp-rồi-mà-vẫn-không-thấy-chữ">Viết đúng cú pháp rồi mà vẫn không thấy chữ?</h2>
+<div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Đúng cú pháp nhưng chết vì hidden, và content trần không có pseudo</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button><button type="button" class="st-demo__mode" data-mode="css" title="Xem CSS mà Tailwind thực sinh cho ví dụ">CSS</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hạ bề rộng khung xem. Khung ở đây là iframe thật nên bề rộng khung điều khiển luôn breakpoint sm/md/lg/xl/2xl — chọn 768 px thì md: đổi bố cục ngay, không cần giãn cửa sổ. Trang tự bật chế độ Kết quả để khung có nguyên bề ngang, và nhãn bên cạnh hiển thị bề rộng THẬT mà media query nhìn thấy."><option value="">Tự do</option><option value="375">375 px · điện thoại</option><option value="640">640 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><span class="st-demo__rong" aria-live="polite"></span><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><iframe class="st-demo__canvas st-demo__frame" title="Đúng cú pháp nhưng chết vì hidden, và content trần không có pseudo" loading="lazy"></iframe></div><div class="st-demo__pane st-demo__pane--css"><p class="st-demo__css-cap">CSS Tailwind thực sinh cho khung này</p><pre class="st-demo__css" aria-live="polite"></pre></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-4 text-sm"&gt;
+  &lt;p class="text-slate-700 before:font-bold before:text-rose-600 before:me-1 before:content-['Mới']"&gt;Giày chạy Nova&lt;/p&gt;
+  &lt;p class="hidden text-slate-700 before:font-bold before:text-rose-600 before:content-['Mới']"&gt;Giày chạy Nova bản hidden&lt;/p&gt;
+  &lt;button type="button" class="w-fit rounded-lg bg-slate-900 px-4 py-2 font-medium text-white content-['Bấm']"&gt;Gửi đơn&lt;/button&gt;
+&lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Ô giữa DOM vẫn còn nguyên dòng chữ — chỉ màn hình trống. Ô cuối: mở CSS để xem quy tắc không có đuôi ::before — trên máy Chromium khung này chữ Gửi đơn có thể bị thay bằng Bấm.</p></div>
+<p>Hai dòng CSS đo được giải thích hết hiện tượng:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode css"><code class="sourceCode css"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">/* đo từ @tailwindcss/cli 4.3.5 — chú ý phần đuôi selector */</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">.before\:content-\[\&#39;Mới\&#39;\]</span><span class="in">::before</span> { <span class="va">--tw-content</span><span class="ch">:</span> <span class="st">&#39;Mới&#39;</span><span class="op">;</span>  <span class="kw">content</span><span class="ch">:</span> <span class="fu">var(</span><span class="va">--tw-content</span><span class="fu">)</span><span class="op">;</span> }</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">.content-\[\&#39;Bấm\&#39;\]</span>                 { <span class="va">--tw-content</span><span class="ch">:</span> <span class="st">&#39;Bấm&#39;</span><span class="op">;</span>  <span class="kw">content</span><span class="ch">:</span> <span class="fu">var(</span><span class="va">--tw-content</span><span class="fu">)</span><span class="op">;</span> }</span></code></pre></div>
+<p><code>before:</code> là một variant như mọi variant khác: nó không thêm lớp mới mà quyết định QUY TẮC CSS gắn đuôi <code>::before</code> hay đứng trần. Không có <code>before:</code>/<code>after:</code> thì <code>content</code> áp vào chính hộp phần tử — việc phần tử thường có được phép mang <code>content</code> hay không là chuyện rất mới và các engine còn bất đồng, nên đừng bao giờ dựa vào nó. Dòng thứ hai của demo thì ngược lại: cú pháp đúng, lớp đúng, nhưng <code>hidden</code> là <code>display: none</code> — phần tử mất luôn hộp, và <code>::before</code> là hộp con SINH RA của hộp đó: cha không còn hộp thì pseudo không có chỗ để tồn tại. Muốn ẩn nội dung mà giữ chỗ, dùng <code>invisible:</code>; muốn gỡ riêng trang trí bằng content, dùng <code class="st-nowrap">content-none</code> — đo ra <code>--tw-content: none; content: none;</code>.</p>
+<div class="callout callout-kinh-nghiem">
+<p><strong><code>content</code> CHÈN thêm, không thay chữ thật.</strong> Hai hộp <code>::before</code>/<code>::after</code> đứng TRƯỚC và SAU nội dung gốc; đoạn văn vẫn y nguyên trong DOM, vẫn bôi đen được, vẫn Ctrl+F được. Không tồn tại cách nào dùng <code class="st-nowrap">content-['…']</code> để xóa hay sửa chữ đang có trên màn hình — muốn đổi dữ liệu thật thì sửa HTML, hoặc để <code>attr()</code> đọc từ thuộc tính. Và khi cần TẮT một trang trí đã bật ở breakpoint khác, đừng xóa lớp đi: <code class="st-nowrap">md:before:content-none</code> (đã đo, nằm trong <code>@media (width &gt;= 48rem)</code>) ghi đè gọn hơn.</p>
+</div>
+<h2 id="thường-vấp">Thường vấp</h2>
+<div class="callout callout-loi">
+<p><strong>Triệu chứng:</strong> DevTools thấy <code class="st-nowrap">.content-\[Mới\]</code> ngồi đó, màn hình trống trơn. <strong>Nguyên nhân:</strong> quên nháy — <code>content</code> chỉ nhận chuỗi có nháy, <code>url()</code>, <code>attr()</code>, <code>counter()</code> hoặc từ khóa; chuỗi trần lọt vào Tailwind thì Tailwind vẫn biên dịch vì nó KHÔNG kiểm tra ngữ nghĩa giá trị. <strong>Sửa:</strong> <code class="st-nowrap">content-['Mới']</code>, và mở chế độ CSS của khung demo mà đối chiếu giá trị sau <code class="st-nowrap">--tw-content:</code>.</p>
+</div>
+<div class="callout callout-loi">
+<p><strong>Triệu chứng:</strong> thêm dấu cách vào chuỗi rồi MẤT CẢ quy tắc trong CSS — khác hẳn lỗi quên nháy (vẫn có quy tắc). <strong>Nguyên nhân:</strong> HTML tách class bằng khoảng trắng; <code class="st-nowrap">content-['Hello</code> cụt ngoặc nên không phải utility, mảnh sau cũng vậy — đo probe: không có selector nào. <strong>Sửa:</strong> <code class="st-nowrap">content-['Hello_world']</code>; cần gạch dưới literal thì <code class="st-nowrap">content-['Hello\_world']</code>; cần nháy kép thì dùng <code>“</code> hoặc mã hex <code class="st-nowrap">content-['\201C']</code>.</p>
+</div>
+<div class="callout callout-loi">
+<p><strong>Triệu chứng:</strong> breadcrumb in sẵn dấu <code class="st-nowrap">/</code> trong HTML rồi mới thêm <code class="st-nowrap">before:content-['/']</code>, thành <code class="st-nowrap">//</code>; hoặc dấu gạch chéo mọc ngay trước mục ĐẦU tiên. <strong>Nguyên nhân:</strong> <code>before:</code> áp cho mọi phần tử mang lớp, không tự biết mục đầu tiên không cần dấu phân cách. <strong>Sửa:</strong> thống nhất một nguồn ký tự — chỉ content, xóa <code class="st-nowrap">/</code> khỏi HTML — và thêm <code>first:before:content-none</code> cho mục đầu; muốn ẩn hẳn trang trí ở một cỡ màn hình thì <code class="st-nowrap">md:before:content-none</code>.</p>
+</div>
+<h2 id="xem-tiếp">Xem tiếp</h2>
+<ul>
+<li><a href="../van-ban/lists.html">Lists</a> — <code>::marker</code> cũng là một hộp <code>content</code>; trọn họ đánh số chuẩn nằm ở đó.</li>
+<li><a href="../van-ban/typography-recipes.html">Typography recipes</a> — công thức trích dẫn và drop-cap dùng <code>before:</code>/<code>after:</code>.</li>
+<li><a href="../bo-cuc/display.html">Display</a> — <code>hidden</code> là <code>display: none</code>: mất hộp là mất luôn pseudo đính vào hộp đó.</li>
+<li><a href="../khai-niem/hover-focus-and-other-states.html">Hover, focus and other states</a> — <code>before:</code>/<code>after:</code> là variant, ghép <code>hover:</code> và <code>md:</code> theo đúng luật bọc media query.</li>
+<li><a href="../khai-niem/adding-custom-styles.html">Adding custom styles</a> — chuỗi dài và lặp thì đặt vào CSS variable, gọi <code class="st-nowrap">content-(--nhan-moi)</code>.</li>
+<li><a href="../tro-giup/screen-readers.html">Screen readers</a> — những gì trình đọc màn hình thấy (và không thấy) trong generated content.</li>
+</ul>
+
+      </article>
+<footer class="st-foot"><nav class="st-flips" aria-label="Sang trang kế tiếp"><a class="st-flip st-flip--prev" href="../../tai-lieu/van-ban/lists.html"><span>Trang trước</span><strong>Danh sách</strong></a><a class="st-flip st-flip--next" href="../../tai-lieu/van-ban/vertical-align.html"><span>Trang sau</span><strong>Căn dọc</strong></a></nav><div class="st-foot__note"><p><strong>Nguồn.</strong> Trang này bám sát docs chính thức <a href="https://tailwindcss.com/docs/content" target="_blank" rel="noopener">content</a> của Tailwind CSS v4.3.5. Toàn bộ CSS/JS đã tải về thư mục <code>assets/</code> nên sổ tay chạy được khi mất mạng.</p></div></footer>    </div>
+  </main>
+<div class="st-rail"><nav class="st-toc" aria-label="Trong trang này"><p class="st-toc__title">Trong trang này</p><a class="st-toc__link st-toc__link--2" href="#gắn-nhãn-mới-lên-thẻ-sản-phẩm-đổi-nhãn-khi-rê-chuột">Gắn nhãn “Mới” lên thẻ sản phẩm, đổi nhãn khi rê chuột</a><a class="st-toc__link st-toc__link--2" href="#nháy-dấu-cách-backslash-cú-pháp-nào-thật-sự-in-ra-chữ">Nháy, dấu cách, backslash — cú pháp nào thật sự in ra chữ?</a><a class="st-toc__link st-toc__link--2" href="#dấu-gạch-chéo-dấu-ngoặc-dấu-hoa-thị-chép-vào-html-hay-để-css-vẽ">Dấu gạch chéo, dấu ngoặc, dấu hoa thị — chép vào HTML hay để CSS vẽ?</a><a class="st-toc__link st-toc__link--2" href="#khi-content-không-đọc-từ-nháy-attr-và-counter-lấy-dữ-liệu-từ-đâu">Khi content không đọc từ nháy: attr() và counter() lấy dữ liệu từ đâu?</a><a class="st-toc__link st-toc__link--2" href="#viết-đúng-cú-pháp-rồi-mà-vẫn-không-thấy-chữ">Viết đúng cú pháp rồi mà vẫn không thấy chữ?</a><a class="st-toc__link st-toc__link--2" href="#thường-vấp">Thường vấp</a><a class="st-toc__link st-toc__link--2" href="#xem-tiếp">Xem tiếp</a></nav></div>
+</div>
+<div class="st-modal" id="st-search" hidden role="dialog" aria-modal="true" aria-label="Tìm kiếm trong sổ tay">
+  <div class="st-modal__box">
+    <div class="st-modal__head">
+      <svg viewBox="0 0 16 16" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><use href="#st-i-search"/></svg>
+      <input id="st-q" type="search" placeholder="Tìm theo tên trang, lớp CSS, từ khoá…" autocomplete="off" spellcheck="false">
+      <kbd>Esc</kbd>
+    </div>
+    <p class="st-modal__tip" id="st-tip">Thử gõ <code>bg-sky-500</code>, <code>md:grid-cols-3</code>, <code>--spacing</code> — tên lớp CSS được ưu tiên hơn văn xuôi.</p>
+    <ul class="st-results" id="st-results"></ul>
+    <div class="st-modal__foot"><span><kbd>↑</kbd><kbd>↓</kbd> di chuyển</span><span><kbd>Enter</kbd> mở trang</span></div>
+  </div>
+</div>
+<script src="../../assets/js/highlight/highlight.min.js"></script>
+<script src="../../assets/js/highlight/languages/xml.min.js"></script>
+<script src="../../assets/js/highlight/languages/css.min.js"></script>
+<script src="../../assets/js/highlight/languages/scss.min.js"></script>
+<script src="../../assets/js/highlight/languages/javascript.min.js"></script>
+<script src="../../assets/js/highlight/languages/typescript.min.js"></script>
+<script src="../../assets/js/highlight/languages/json.min.js"></script>
+<script src="../../assets/js/highlight/languages/bash.min.js"></script>
+<script src="../../assets/js/du-lieu.js"></script>
+<script src="../../assets/js/so-tay.js" defer></script>

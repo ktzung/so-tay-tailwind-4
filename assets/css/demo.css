@@ -23,6 +23,12 @@ body.st-frame {
   -webkit-text-size-adjust: 100%;
 }
 
+/* Bàn dựng Studio (?tron=1): trang dựng phải chạm mép viewport như trang thật, nên bỏ đệm
+   16px mà demo bài học cần để `p-4` đọc ra đúng một đơn vị spacing. */
+.st-frame--tron {
+  padding: 0;
+}
+
 /* Ô kẻ biên cho ví dụ lưới/spacing — KHÔNG phải utility của Tailwind, sổ tay tự định nghĩa
    ngay trong tệp này nên cổng kiem_lop_tw không đòi nó sinh CSS Tailwind. */
 .st-cell {

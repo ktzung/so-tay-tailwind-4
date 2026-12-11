@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="vi" data-st-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Định vị nền — bg-top/center/bottom, bg-repeat-*, bg-cover, bg-fixed · Sổ tay Tailwind CSS 4</title>
+<meta name="description" content="Bốn họ lớp ảnh nền trong Tailwind v4.3.5: chín điểm neo, lặp round khác space, cover ghép center, bg-full không tồn tại, attachment và iOS.">
+<meta name="generator" content="Sổ tay Tailwind CSS 4 — v4.3.5">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/fonts.css">
+<link rel="stylesheet" href="../../assets/css/so-tay.css">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('st-theme') || 'auto';
+    var c = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-st-theme', t === 'auto' ? c : t);
+    document.documentElement.setAttribute('data-st-theme-pref', t);
+  } catch (e) {}
+})();
+</script>
+</head>
+<body class="st-body" data-trang="tai-lieu">
+<svg class="st-sprite" hidden aria-hidden="true"><defs>
+<symbol id="st-i-light" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3.1"/><path d="M8 1.2v1.5M8 13.3v1.5M14.8 8h-1.5M2.7 8H1.2M12.8 3.2l-1.1 1.1M4.3 11.7l-1.1 1.1M12.8 12.8l-1.1-1.1M4.3 4.3 3.2 3.2" stroke-linecap="round"/></symbol>
+<symbol id="st-i-dark" viewBox="0 0 16 16"><path d="M13.4 9.8A5.8 5.8 0 0 1 6.2 2.6a5.8 5.8 0 1 0 7.2 7.2Z" stroke-linejoin="round"/></symbol>
+<symbol id="st-i-auto" viewBox="0 0 16 16"><rect x="1.6" y="2.6" width="12.8" height="9" rx="1.5"/><path d="M5.2 13.6h5.6M8 11.6v2M8 2.6v9"/></symbol>
+<symbol id="st-i-search" viewBox="0 0 16 16"><circle cx="6.7" cy="6.7" r="4.5"/><path d="m10.1 10.1 3.3 3.3" stroke-linecap="round"/></symbol>
+<symbol id="st-i-menu" viewBox="0 0 16 16"><path d="M2.2 4.2h11.6M2.2 8h11.6M2.2 11.8h11.6" stroke-linecap="round"/></symbol>
+<symbol id="st-i-ext" viewBox="0 0 16 16"><path d="M6.6 3.4H3.4v9.2h9.2V9.4"/><path d="M9.6 2.4h4v4"/><path d="M13.6 2.4 7.4 8.6" stroke-linecap="round"/></symbol>
+<symbol id="st-i-chev" viewBox="0 0 16 16"><path d="m4.5 6.5 3.5 3.5 3.5-3.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+<a class="st-skip" href="#st-chinh">Nhảy tới nội dung chính</a>
+<header class="st-topbar">
+  <div class="st-topbar__in">
+    <button class="st-iconbtn st-only-mobile" id="st-menu-btn" aria-label="Mở mục lục" aria-expanded="false">
+      <svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"><use href="#st-i-menu"/></svg>
+    </button>
+    <a class="st-brand" href="../../index.html">
+      <span class="st-brand__mark">TW</span>
+      <span class="st-brand__text">Sổ tay Tailwind CSS 4<em>v4.3.5</em></span>
+    </a>
+    <div class="st-topbar__spacer"></div>
+    <button class="st-searchbtn" id="st-search-open">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><use href="#st-i-search"/></svg>
+      <span class="st-searchbtn__label">Tìm trong sổ tay…</span>
+      <kbd>Ctrl K</kbd>
+    </button>
+    <div class="st-menu" data-st-menu>
+      <button class="st-iconbtn" data-st-menu-btn aria-label="Chọn giao diện sáng tối" aria-expanded="false">
+        <svg class="st-icon-active" viewBox="0 0 16 16" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#st-i-auto"/></svg>
+      </button>
+      <div class="st-menu__pop">
+        <p class="st-menu__cap">Giao diện</p>
+        <button class="st-menu__item" data-st-theme-value="light"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#st-i-light"/></svg>Sáng</button>
+        <button class="st-menu__item" data-st-theme-value="dark"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#st-i-dark"/></svg>Tối</button>
+        <button class="st-menu__item" data-st-theme-value="auto"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#st-i-auto"/></svg>Theo hệ thống</button>
+      </div>
+    </div>
+    <a class="st-iconbtn" href="https://tailwindcss.com/docs/" target="_blank" rel="noopener" title="Docs chính thức (tiếng Anh)">
+      <svg viewBox="0 0 16 16" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#st-i-ext"/></svg>
+    </a>
+  </div>
+</header>
+<div class="st-progress"><i id="st-progress-bar"></i></div>
+<div class="st-shell">
+<aside class="st-sidebar" id="st-sidebar" aria-label="Mục lục sổ tay">
+  <div class="st-sidebar__in">
+    <details class="st-nav__group" style="--st-mau:#38bdf8">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bắt đầu</span>
+        <span class="st-nav__count">11/11</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/installation.html">Cài đặt Tailwind CSS v4</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/using-vite.html">Dựng với Vite</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/using-nextjs.html">Dựng với Next.js</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/using-laravel.html">Dựng với Laravel</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/using-postcss.html">Dựng với PostCSS</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/tailwind-cli.html">Dựng với Tailwind CLI</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/play-cdn.html">Play CDN cho thử nghiệm</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/framework-guides.html">Hướng dẫn theo framework</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/editor-setup.html">Setup trình soạn thảo</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/compatibility.html">Tương thích trình duyệt</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/upgrade-guide.html">Nâng cấp từ v3 lên v4</a>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#818cf8">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Khái niệm cốt lõi</span>
+        <span class="st-nav__count">11/11</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/khai-niem/styling-with-utility-classes.html">Viết style bằng utility class</a>
+        <a class="st-nav__link" href="../../tai-lieu/khai-niem/detecting-classes-in-source-files.html">Tailwind tìm lớp trong tệp nguồn như thế nào</a>
+        <a class="st-nav__link" href="../../tai-lieu/khai-niem/hover-focus-and-other-states.html">hover, focus và các trạng thái</a>
+        <a class="st-nav__link" href="../../tai-lieu/khai-niem/responsive-design.html">Thiết kế responsive</a>
+        <a class="st-nav__link" href="../../tai-lieu/khai-niem/dark-mode.html">Chế độ tối</a>
+        <a class="st-nav__link" href="../../tai-lieu/khai-niem/theme.html">Biến theme</a>
+        <a class="st-nav__link" href="../../tai-lieu/khai-niem/colors.html">Bảng màu mặc định</a>
+        <a class="st-nav__link" href="../../tai-lieu/khai-niem/adding-custom-styles.html">Thêm style tùy chỉnh</a>
+        <a class="st-nav__link" href="../../tai-lieu/khai-niem/functions-and-directives.html">Hàm và chỉ thị</a>
+        <a class="st-nav__link" href="../../tai-lieu/khai-niem/preflight.html">Preflight</a>
+        <a class="st-nav__link" href="../../tai-lieu/khai-niem/variant-list.html">Toàn tập variant <span class="st-tag-new">mới</span></a>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#2dd4bf">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bố cục</span>
+        <span class="st-nav__count">15/15</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/box-sizing.html">Box sizing</a>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/display.html">Display</a>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/position.html">Position</a>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/top-right-bottom-left.html">inset — top/right/bottom/left</a>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/z-index.html">z-index</a>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/isolation.html">Isolation</a>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/overflow.html">Overflow</a>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/overscroll-behavior.html">Overscroll</a>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/aspect-ratio.html">Aspect ratio</a>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/columns.html">Multi-column</a>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/break.html">Page break</a>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/float.html">Float & clear</a>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/object-fit.html">Object fit & position</a>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/visibility.html">Visibility</a>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/backface-visibility.html">Backface visibility</a>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#f472b6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Flexbox & Grid</span>
+        <span class="st-nav__count">8/8</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/luoi/flexbox.html">Flexbox</a>
+        <a class="st-nav__link" href="../../tai-lieu/luoi/grid-template.html">Grid template</a>
+        <a class="st-nav__link" href="../../tai-lieu/luoi/grid-placement.html">Grid placement</a>
+        <a class="st-nav__link" href="../../tai-lieu/luoi/grid-auto.html">Grid auto</a>
+        <a class="st-nav__link" href="../../tai-lieu/luoi/gap.html">Gap</a>
+        <a class="st-nav__link" href="../../tai-lieu/luoi/alignment.html">Căn chỉnh</a>
+        <a class="st-nav__link" href="../../tai-lieu/luoi/container.html">Container</a>
+        <a class="st-nav__link" href="../../tai-lieu/luoi/grid-vs-flex.html">Chọn Grid hay Flexbox <span class="st-tag-new">mới</span></a>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#fb923c">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Kích thước & khoảng cách</span>
+        <span class="st-nav__count">9/9</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/kich-thuoc/width.html">Width</a>
+        <a class="st-nav__link" href="../../tai-lieu/kich-thuoc/min-width.html">Min width</a>
+        <a class="st-nav__link" href="../../tai-lieu/kich-thuoc/max-width.html">Max width</a>
+        <a class="st-nav__link" href="../../tai-lieu/kich-thuoc/height.html">Height</a>
+        <a class="st-nav__link" href="../../tai-lieu/kich-thuoc/min-max-height.html">Min & max height</a>
+        <a class="st-nav__link" href="../../tai-lieu/kich-thuoc/inline-block-size.html">Inline & block size</a>
+        <a class="st-nav__link" href="../../tai-lieu/kich-thuoc/padding.html">Padding</a>
+        <a class="st-nav__link" href="../../tai-lieu/kich-thuoc/margin.html">Margin</a>
+        <a class="st-nav__link" href="../../tai-lieu/kich-thuoc/spacing-scale.html">Thang spacing <span class="st-tag-new">mới</span></a>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#a78bfa">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Văn bản</span>
+        <span class="st-nav__count">15/15</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/van-ban/color.html">Màu chữ</a>
+        <a class="st-nav__link" href="../../tai-lieu/van-ban/font-family.html">Phông chữ</a>
+        <a class="st-nav__link" href="../../tai-lieu/van-ban/font-size.html">Cỡ chữ</a>
+        <a class="st-nav__link" href="../../tai-lieu/van-ban/font-weight.html">Độ đậm</a>
+        <a class="st-nav__link" href="../../tai-lieu/van-ban/font-variant.html">Kiểu & biến thể chữ</a>
+        <a class="st-nav__link" href="../../tai-lieu/van-ban/text-align.html">Căn chữ</a>
+        <a class="st-nav__link" href="../../tai-lieu/van-ban/text-decoration.html">Gạch chân & gạch ngang</a>
+        <a class="st-nav__link" href="../../tai-lieu/van-ban/text-transform.html">Chuyển kiểu chữ</a>
+        <a class="st-nav__link" href="../../tai-lieu/van-ban/line-height.html">Dòng & khoảng chữ</a>
+        <a class="st-nav__link" href="../../tai-lieu/van-ban/whitespace.html">Khoảng trắng & vỡ dòng</a>
+        <a class="st-nav__link" href="../../tai-lieu/van-ban/text-overflow.html">Cắt chữ</a>
+        <a class="st-nav__link" href="../../tai-lieu/van-ban/lists.html">Danh sách</a>
+        <a class="st-nav__link" href="../../tai-lieu/van-ban/content.html">Nội dung generated</a>
+        <a class="st-nav__link" href="../../tai-lieu/van-ban/vertical-align.html">Căn dọc</a>
+        <a class="st-nav__link" href="../../tai-lieu/van-ban/typography-recipes.html">Công thức xếp chữ <span class="st-tag-new">mới</span></a>
+      </div>
+    </details>
+    <details class="st-nav__group" open style="--st-mau:#34d399">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Nền & ảnh</span>
+        <span class="st-nav__count">8/8</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/nen/background-color.html">Màu nền</a>
+        <a class="st-nav__link" href="../../tai-lieu/nen/background-image.html">Ảnh nền & gradient</a>
+        <a class="st-nav__link is-active" href="../../tai-lieu/nen/background-position.html" aria-current="page">Vị trí nền</a>
+        <a class="st-nav__link" href="../../tai-lieu/nen/background-size-repeat.html">Cỡ & lặp nền</a>
+        <a class="st-nav__link" href="../../tai-lieu/nen/background-clip-origin.html">Clip & origin</a>
+        <a class="st-nav__link" href="../../tai-lieu/nen/mask.html">Mask</a>
+        <a class="st-nav__link" href="../../tai-lieu/nen/blend-mode.html">Blend mode</a>
+        <a class="st-nav__link" href="../../tai-lieu/nen/gradient-recipes.html">Công thức gradient <span class="st-tag-new">mới</span></a>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#f59e0b">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Viền & outline</span>
+        <span class="st-nav__count">6/6</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/vien/border-style-width.html">Kiểu & độ dày viền</a>
+        <a class="st-nav__link" href="../../tai-lieu/vien/border-color.html">Màu viền</a>
+        <a class="st-nav__link" href="../../tai-lieu/vien/border-radius.html">Bo góc</a>
+        <a class="st-nav__link" href="../../tai-lieu/vien/outline.html">Outline & focus ring</a>
+        <a class="st-nav__link" href="../../tai-lieu/vien/ring.html">Ring</a>
+        <a class="st-nav__link" href="../../tai-lieu/vien/divide.html">Vạch chia</a>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#ef4444">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Hiệu ứng</span>
+        <span class="st-nav__count">7/7</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/hieu-ung/box-shadow.html">Box shadow</a>
+        <a class="st-nav__link" href="../../tai-lieu/hieu-ung/opacity.html">Opacity</a>
+        <a class="st-nav__link" href="../../tai-lieu/hieu-ung/filter.html">Filter</a>
+        <a class="st-nav__link" href="../../tai-lieu/hieu-ung/backdrop-filter.html">Backdrop filter</a>
+        <a class="st-nav__link" href="../../tai-lieu/hieu-ung/color-scheme.html">Color scheme</a>
+        <a class="st-nav__link" href="../../tai-lieu/hieu-ung/accent-caret.html">Accent & caret</a>
+        <a class="st-nav__link" href="../../tai-lieu/hieu-ung/zoom.html">Zoom</a>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#06b6d4">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Biến dạng</span>
+        <span class="st-nav__count">8/8</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/bien-dang/transform.html">Transform</a>
+        <a class="st-nav__link" href="../../tai-lieu/bien-dang/translate.html">Translate</a>
+        <a class="st-nav__link" href="../../tai-lieu/bien-dang/rotate.html">Rotate</a>
+        <a class="st-nav__link" href="../../tai-lieu/bien-dang/scale.html">Scale</a>
+        <a class="st-nav__link" href="../../tai-lieu/bien-dang/skew.html">Skew</a>
+        <a class="st-nav__link" href="../../tai-lieu/bien-dang/transform-origin.html">Transform origin</a>
+        <a class="st-nav__link" href="../../tai-lieu/bien-dang/perspective.html">Perspective</a>
+        <a class="st-nav__link" href="../../tai-lieu/bien-dang/transform-style.html">Transform style</a>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#6366f1">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Chuyển động</span>
+        <span class="st-nav__count">6/6</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/chuyen-dong/transition.html">Transition</a>
+        <a class="st-nav__link" href="../../tai-lieu/chuyen-dong/timing-function.html">Hàm thời gian</a>
+        <a class="st-nav__link" href="../../tai-lieu/chuyen-dong/transition-behavior.html">Transition behavior</a>
+        <a class="st-nav__link" href="../../tai-lieu/chuyen-dong/animation.html">Animation</a>
+        <a class="st-nav__link" href="../../tai-lieu/chuyen-dong/will-change.html">Will change</a>
+        <a class="st-nav__link" href="../../tai-lieu/chuyen-dong/motion-recipes.html">Công thức chuyển động <span class="st-tag-new">mới</span></a>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#14b8a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bảng</span>
+        <span class="st-nav__count">4/4</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/bang/table-layout.html">Table layout</a>
+        <a class="st-nav__link" href="../../tai-lieu/bang/caption-side.html">Caption side</a>
+        <a class="st-nav__link" href="../../tai-lieu/bang/border-collapse.html">Border collapse</a>
+        <a class="st-nav__link" href="../../tai-lieu/bang/table-recipes.html">Công thức bảng <span class="st-tag-new">mới</span></a>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#e879f9">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Tương tác</span>
+        <span class="st-nav__count">10/10</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/tuong-tac/appearance.html">Appearance</a>
+        <a class="st-nav__link" href="../../tai-lieu/tuong-tac/cursor.html">Cursor</a>
+        <a class="st-nav__link" href="../../tai-lieu/tuong-tac/pointer-events.html">Pointer events</a>
+        <a class="st-nav__link" href="../../tai-lieu/tuong-tac/resize.html">Resize</a>
+        <a class="st-nav__link" href="../../tai-lieu/tuong-tac/user-select.html">User select</a>
+        <a class="st-nav__link" href="../../tai-lieu/tuong-tac/field-sizing.html">Field sizing</a>
+        <a class="st-nav__link" href="../../tai-lieu/tuong-tac/touch-action.html">Touch action</a>
+        <a class="st-nav__link" href="../../tai-lieu/tuong-tac/scroll-behavior.html">Scroll behavior</a>
+        <a class="st-nav__link" href="../../tai-lieu/tuong-tac/scroll-snap.html">Scroll snap</a>
+        <a class="st-nav__link" href="../../tai-lieu/tuong-tac/scrollbar.html">Scrollbar</a>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#94a3b8">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Trợ năng & mode ép buộc</span>
+        <span class="st-nav__count">3/3</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/tro-giup/screen-readers.html">Lớp cho screen reader</a>
+        <a class="st-nav__link" href="../../tai-lieu/tro-giup/forced-color-adjust.html">Forced color adjust</a>
+        <a class="st-nav__link" href="../../tai-lieu/tro-giup/accessible-recipes.html">Công thức trợ năng <span class="st-tag-new">mới</span></a>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#0ea5e9">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Tailwind Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bàn dựng Tailwind Studio <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối <span class="st-tag-new">mới</span></a>
+      </div>
+    </details>
+    <div class="st-sidebar__foot">
+      <p>Bám sát docs chính thức <strong>v4.3.5</strong>. Mọi utility trong sổ tay đều được biên dịch thật bằng Tailwind CLI trước khi trang được sinh.</p>
+    </div>
+  </div>
+</aside>
+<div class="st-scrim" id="st-scrim" hidden></div>
+  <main class="st-main" id="st-chinh">
+    <div class="st-col">
+<div class="st-masthead" style="--st-mau:#34d399">
+  <p class="st-masthead__crumb">Nền & ảnh <span aria-hidden="true">/</span> Định vị nền — bg-top/center/bottom, bg-repeat-*, bg-cover, bg-fixed</p>
+  <h1 class="st-masthead__title">Định vị nền — bg-top/center/bottom, bg-repeat-*, bg-cover, bg-fixed</h1>
+  <p class="st-masthead__lead">Banner mất khuôn mặt, họa tiết bị cắt nửa, nền nhảy khi cuộn — thủ phạm nằm ở bốn họ lớp ít người đọc kỹ nhất: position, size, repeat, attachment.</p>
+  <ul class="st-masthead__meta">
+    <li><span>Nhóm</span><strong>Nền & ảnh</strong></li>
+    <li><span>Docs gốc</span><a href="https://tailwindcss.com/docs/background-position" target="_blank" rel="noopener">background-position</a></li>
+    
+  </ul>
+</div>
+      <article class="st-article">
+<div class="callout callout-quan-trong">
+<p><strong>Ba điều đã nghiệm bằng Tailwind CLI 4.3.5 trước khi đọc tiếp.</strong> (1) Docs v4 viết tên góc theo trật tự dọc-trước: <code class="st-nowrap">bg-top-left</code>, <code class="st-nowrap">bg-bottom-right</code>… — bốn tên v3 (<code class="st-nowrap">bg-left-top</code> và các biến thể) vẫn còn biên dịch được, nhưng hãy theo bảng dưới cho thống nhất. (2) Giá trị tùy biến cho vị trí nên dùng tên riêng <code class="st-nowrap">bg-position-[&lt;value&gt;]</code>; khoảng trắng <strong>bắt buộc</strong> viết là <code>_</code>, vì lớp không được chứa dấu cách. (3) <code class="st-nowrap">bg-full</code> <strong>không tồn tại</strong> ở v4.3.5 — phủ khít vẫn là <code class="st-nowrap">bg-cover</code>.</p>
+</div>
+<h2 id="chín-điểm-neo-ảnh-nằm-đâu-trong-hộp">Chín điểm neo — ảnh nằm đâu trong hộp?</h2>
+<p>Cả chín ô dùng đúng một ảnh SVG 64x48 nạp bằng data URI (không tải gì từ mạng), để nguyên cỡ thật, tắt lặp; chỉ điểm neo đổi. Nhìn quả mặt trời và đồi xanh nằm đâu trong hộp là đọc được lớp ngay.</p>
+<div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Chín điểm neo trên cùng một ảnh 64x48</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button><button type="button" class="st-demo__mode" data-mode="css" title="Xem CSS mà Tailwind thực sinh cho ví dụ">CSS</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hạ bề rộng khung xem. Khung ở đây là iframe thật nên bề rộng khung điều khiển luôn breakpoint sm/md/lg/xl/2xl — chọn 768 px thì md: đổi bố cục ngay, không cần giãn cửa sổ. Trang tự bật chế độ Kết quả để khung có nguyên bề ngang, và nhãn bên cạnh hiển thị bề rộng THẬT mà media query nhìn thấy."><option value="">Tự do</option><option value="375">375 px · điện thoại</option><option value="640">640 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><span class="st-demo__rong" aria-live="polite"></span><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><iframe class="st-demo__canvas st-demo__frame" title="Chín điểm neo trên cùng một ảnh 64x48" loading="lazy"></iframe></div><div class="st-demo__pane st-demo__pane--css"><p class="st-demo__css-cap">CSS Tailwind thực sinh cho khung này</p><pre class="st-demo__css" aria-live="polite"></pre></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="grid grid-cols-3 gap-3"&gt;
+  &lt;div&gt;&lt;p class="st-label mb-1"&gt;bg-top-left&lt;/p&gt;&lt;div class="h-28 w-full bg-slate-50 ring-1 ring-slate-200 bg-[url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2248%22%3E%3Crect%20width%3D%2264%22%20height%3D%2248%22%20fill%3D%22%23bfdbfe%22/%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2212%22%20r%3D%227%22%20fill%3D%22%23fde68a%22/%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2234%22%20r%3D%2214%22%20fill%3D%22%2386efac%22/%3E%3C/svg%3E)] bg-auto bg-no-repeat bg-top-left"&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div&gt;&lt;p class="st-label mb-1"&gt;bg-top&lt;/p&gt;&lt;div class="h-28 w-full bg-slate-50 ring-1 ring-slate-200 bg-[url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2248%22%3E%3Crect%20width%3D%2264%22%20height%3D%2248%22%20fill%3D%22%23bfdbfe%22/%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2212%22%20r%3D%227%22%20fill%3D%22%23fde68a%22/%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2234%22%20r%3D%2214%22%20fill%3D%22%2386efac%22/%3E%3C/svg%3E)] bg-auto bg-no-repeat bg-top"&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div&gt;&lt;p class="st-label mb-1"&gt;bg-top-right&lt;/p&gt;&lt;div class="h-28 w-full bg-slate-50 ring-1 ring-slate-200 bg-[url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2248%22%3E%3Crect%20width%3D%2264%22%20height%3D%2248%22%20fill%3D%22%23bfdbfe%22/%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2212%22%20r%3D%227%22%20fill%3D%22%23fde68a%22/%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2234%22%20r%3D%2214%22%20fill%3D%22%2386efac%22/%3E%3C/svg%3E)] bg-auto bg-no-repeat bg-top-right"&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div&gt;&lt;p class="st-label mb-1"&gt;bg-left&lt;/p&gt;&lt;div class="h-28 w-full bg-slate-50 ring-1 ring-slate-200 bg-[url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2248%22%3E%3Crect%20width%3D%2264%22%20height%3D%2248%22%20fill%3D%22%23bfdbfe%22/%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2212%22%20r%3D%227%22%20fill%3D%22%23fde68a%22/%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2234%22%20r%3D%2214%22%20fill%3D%22%2386efac%22/%3E%3C/svg%3E)] bg-auto bg-no-repeat bg-left"&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div&gt;&lt;p class="st-label mb-1"&gt;bg-center&lt;/p&gt;&lt;div class="h-28 w-full bg-slate-50 ring-1 ring-slate-200 bg-[url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2248%22%3E%3Crect%20width%3D%2264%22%20height%3D%2248%22%20fill%3D%22%23bfdbfe%22/%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2212%22%20r%3D%227%22%20fill%3D%22%23fde68a%22/%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2234%22%20r%3D%2214%22%20fill%3D%22%2386efac%22/%3E%3C/svg%3E)] bg-auto bg-no-repeat bg-center"&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div&gt;&lt;p class="st-label mb-1"&gt;bg-right&lt;/p&gt;&lt;div class="h-28 w-full bg-slate-50 ring-1 ring-slate-200 bg-[url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2248%22%3E%3Crect%20width%3D%2264%22%20height%3D%2248%22%20fill%3D%22%23bfdbfe%22/%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2212%22%20r%3D%227%22%20fill%3D%22%23fde68a%22/%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2234%22%20r%3D%2214%22%20fill%3D%22%2386efac%22/%3E%3C/svg%3E)] bg-auto bg-no-repeat bg-right"&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div&gt;&lt;p class="st-label mb-1"&gt;bg-bottom-left&lt;/p&gt;&lt;div class="h-28 w-full bg-slate-50 ring-1 ring-slate-200 bg-[url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2248%22%3E%3Crect%20width%3D%2264%22%20height%3D%2248%22%20fill%3D%22%23bfdbfe%22/%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2212%22%20r%3D%227%22%20fill%3D%22%23fde68a%22/%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2234%22%20r%3D%2214%22%20fill%3D%22%2386efac%22/%3E%3C/svg%3E)] bg-auto bg-no-repeat bg-bottom-left"&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div&gt;&lt;p class="st-label mb-1"&gt;bg-bottom&lt;/p&gt;&lt;div class="h-28 w-full bg-slate-50 ring-1 ring-slate-200 bg-[url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2248%22%3E%3Crect%20width%3D%2264%22%20height%3D%2248%22%20fill%3D%22%23bfdbfe%22/%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2212%22%20r%3D%227%22%20fill%3D%22%23fde68a%22/%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2234%22%20r%3D%2214%22%20fill%3D%22%2386efac%22/%3E%3C/svg%3E)] bg-auto bg-no-repeat bg-bottom"&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div&gt;&lt;p class="st-label mb-1"&gt;bg-bottom-right&lt;/p&gt;&lt;div class="h-28 w-full bg-slate-50 ring-1 ring-slate-200 bg-[url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2248%22%3E%3Crect%20width%3D%2264%22%20height%3D%2248%22%20fill%3D%22%23bfdbfe%22/%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2212%22%20r%3D%227%22%20fill%3D%22%23fde68a%22/%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2234%22%20r%3D%2214%22%20fill%3D%22%2386efac%22/%3E%3C/svg%3E)] bg-auto bg-no-repeat bg-bottom-right"&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="col-span-3"&gt;&lt;p class="st-label mb-1"&gt;bg-position-[50%_25%]&lt;/p&gt;&lt;div class="h-28 w-full bg-amber-50 ring-1 ring-amber-300 bg-[url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2248%22%3E%3Crect%20width%3D%2264%22%20height%3D%2248%22%20fill%3D%22%23bfdbfe%22/%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2212%22%20r%3D%227%22%20fill%3D%22%23fde68a%22/%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2234%22%20r%3D%2214%22%20fill%3D%22%2386efac%22/%3E%3C/svg%3E)] bg-auto bg-no-repeat bg-position-[50%_25%]"&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Ô cuối dùng giá trị tùy biến bg-position-[50%_25%] — dấu cách viết thành gạch dưới. Mở tab CSS để đọc nguyên văn các quy tắc nền.</p></div>
+<p>Toàn bộ họ vị trí, chép nguyên văn từ docs v4.3.5:</p>
+<div class="st-table-wrap"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Lớp</th>
+<th>CSS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="st-nowrap">bg-top-left</code></td>
+<td><code>background-position: top left;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">bg-top</code></td>
+<td><code>background-position: top;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">bg-top-right</code></td>
+<td><code>background-position: top right;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">bg-left</code></td>
+<td><code>background-position: left;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">bg-center</code></td>
+<td><code>background-position: center;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">bg-right</code></td>
+<td><code>background-position: right;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">bg-bottom-left</code></td>
+<td><code>background-position: bottom left;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">bg-bottom</code></td>
+<td><code>background-position: bottom;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">bg-bottom-right</code></td>
+<td><code>background-position: bottom right;</code></td>
+</tr>
+<tr>
+<td><code>bg-position-(&lt;custom-property&gt;)</code></td>
+<td><code>background-position: var(&lt;custom-property&gt;);</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">bg-position-[&lt;value&gt;]</code></td>
+<td><code>background-position: &lt;value&gt;;</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Bốn tên góc trật tự cũ của v3 — <code class="st-nowrap">bg-left-top</code>, <code class="st-nowrap">bg-right-top</code>, <code class="st-nowrap">bg-left-bottom</code>, <code class="st-nowrap">bg-right-bottom</code> — vẫn sinh CSS y hệt cặp tên mới khi nghiệm bằng CLI 4.3.5, nên dự án nâng cấp không vỡ; chỉ cần một trật tự nhất quán trong codebase, và nên là trật tự docs.</p>
+<p>Điểm cần hiểu kỹ trước khi dùng giá trị tùy biến: phần trăm <strong>không</strong> đo vị trí góc trái-trên của ảnh. Cặp <code>50% 25%</code> nghĩa là “lấy điểm 50% ngang và 25% dọc của ảnh, đặt lên điểm cùng tỉ lệ của hộp”. Ảnh nhỏ hơn hộp thì con số dịch chuyển ngắn hơn bạn tưởng. Muốn neo theo góc cụ thể, CSS có cú pháp bốn giá trị <code>left 20% top 10%</code> — viết <code>bg-position-[left_20%_top_10%]</code>; dạng <code>bg-[position:left_20%_top_10%]</code> và cả dạng cụt <code class="st-nowrap">bg-[50%_25%]</code>, <code class="st-nowrap">bg-[center_top]</code> đều được CLI 4.3.5 biên dịch ra <code class="st-nowrap">background-position</code> thật, nhưng tên <code class="st-nowrap">bg-position-[…]</code> tự nói rõ giá trị rơi vào thuộc tính nào, nên nó là dạng nên ưu tiên.</p>
+<h2 id="lặp-cắt-nửa-chừa-khe-hay-giãn-ra">Lặp: cắt nửa, chừa khe, hay giãn ra?</h2>
+<p>Mặc định CSS của <code class="st-nowrap">background-repeat</code> là <code>repeat</code> — ô đầu tiên của cả bốn hộp dưới đây giống nhau, khác biệt nằm ở viên giáp mép. Họa tiết 64px đặt trong hộp 220x96: phép chia không chẵn, và mỗi lớp xử lý phần dư một kiểu.</p>
+<div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Họa tiết 64px trong hộp 220x96 — phần dư đi đâu?</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button><button type="button" class="st-demo__mode" data-mode="css" title="Xem CSS mà Tailwind thực sinh cho ví dụ">CSS</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hạ bề rộng khung xem. Khung ở đây là iframe thật nên bề rộng khung điều khiển luôn breakpoint sm/md/lg/xl/2xl — chọn 768 px thì md: đổi bố cục ngay, không cần giãn cửa sổ. Trang tự bật chế độ Kết quả để khung có nguyên bề ngang, và nhãn bên cạnh hiển thị bề rộng THẬT mà media query nhìn thấy."><option value="">Tự do</option><option value="375">375 px · điện thoại</option><option value="640">640 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><span class="st-demo__rong" aria-live="polite"></span><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><iframe class="st-demo__canvas st-demo__frame" title="Họa tiết 64px trong hộp 220x96 — phần dư đi đâu?" loading="lazy"></iframe></div><div class="st-demo__pane st-demo__pane--css"><p class="st-demo__css-cap">CSS Tailwind thực sinh cho khung này</p><pre class="st-demo__css" aria-live="polite"></pre></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="grid gap-4 sm:grid-cols-2"&gt;
+  &lt;div&gt;&lt;p class="st-label mb-1"&gt;bg-repeat&lt;/p&gt;&lt;div class="h-24 w-[220px] bg-slate-50 ring-1 ring-slate-200 bg-[url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2262%22%20height%3D%2262%22%20fill%3D%22none%22%20stroke%3D%22%23a5b4fc%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2210%22%20fill%3D%22%236366f1%22/%3E%3C/svg%3E)] bg-repeat"&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div&gt;&lt;p class="st-label mb-1"&gt;bg-repeat-x&lt;/p&gt;&lt;div class="h-24 w-[220px] bg-slate-50 ring-1 ring-slate-200 bg-[url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2262%22%20height%3D%2262%22%20fill%3D%22none%22%20stroke%3D%22%23a5b4fc%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2210%22%20fill%3D%22%236366f1%22/%3E%3C/svg%3E)] bg-repeat-x"&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div&gt;&lt;p class="st-label mb-1"&gt;bg-repeat-space&lt;/p&gt;&lt;div class="h-24 w-[220px] bg-slate-50 ring-1 ring-slate-200 bg-[url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2262%22%20height%3D%2262%22%20fill%3D%22none%22%20stroke%3D%22%23a5b4fc%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2210%22%20fill%3D%22%236366f1%22/%3E%3C/svg%3E)] bg-repeat-space"&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div&gt;&lt;p class="st-label mb-1"&gt;bg-repeat-round&lt;/p&gt;&lt;div class="h-24 w-[220px] bg-slate-50 ring-1 ring-slate-200 bg-[url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2262%22%20height%3D%2262%22%20fill%3D%22none%22%20stroke%3D%22%23a5b4fc%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2210%22%20fill%3D%22%236366f1%22/%3E%3C/svg%3E)] bg-repeat-round"&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">So hai ô cuối: round kéo giãn viên để lấp khít, không viên nào bị cắt; space giữ nguyên cỡ viên rồi chèn khe đều. Ô giữa: repeat-x tắt lặp dọc, nửa dưới hộp trống.</p></div>
+<div class="st-table-wrap"><table>
+<thead>
+<tr>
+<th>Lớp</th>
+<th>CSS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="st-nowrap">bg-repeat</code></td>
+<td><code>background-repeat: repeat;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">bg-repeat-x</code></td>
+<td><code>background-repeat: repeat-x;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">bg-repeat-y</code></td>
+<td><code>background-repeat: repeat-y;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">bg-repeat-space</code></td>
+<td><code>background-repeat: space;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">bg-repeat-round</code></td>
+<td><code>background-repeat: round;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">bg-no-repeat</code></td>
+<td><code>background-repeat: no-repeat;</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>repeat</code> vẽ đến đâu cắt đến đó; <code>space</code> không bao giờ cắt nhưng chừa khe trống giữa các viên; <code>round</code> không cắt và không khe — đánh đổi là viên họa tiết bị co giãn, dùng cho ảnh chụp thì vỡ tỉ lệ. Bộ đôi mặc định của một banner hay avatar là <code>bg-cover bg-no-repeat</code>; <code class="st-nowrap">bg-no-repeat</code> đứng một mình không đổi cỡ ảnh, và ngược lại <code class="st-nowrap">bg-cover</code> không tự tắt lặp — nếu ảnh lớn hơn hộp thì lặp vốn vô hại, nhưng khi cover bị một lớp khác ghi đè thì họa tiết lộ ra ngay.</p>
+<h2 id="cover-contain-hay-auto-ảnh-vào-khung-thế-nào">Cover, contain hay auto — ảnh vào khung thế nào?</h2>
+<p>Hai ảnh cùng khung khác nhau hoàn toàn ở một câu hỏi: cái gì hy sinh — khung trời, hay độ rộng của ảnh.</p>
+<div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Ba cách phủ khung, hai avatar cùng một khuôn mặt</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button><button type="button" class="st-demo__mode" data-mode="css" title="Xem CSS mà Tailwind thực sinh cho ví dụ">CSS</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hạ bề rộng khung xem. Khung ở đây là iframe thật nên bề rộng khung điều khiển luôn breakpoint sm/md/lg/xl/2xl — chọn 768 px thì md: đổi bố cục ngay, không cần giãn cửa sổ. Trang tự bật chế độ Kết quả để khung có nguyên bề ngang, và nhãn bên cạnh hiển thị bề rộng THẬT mà media query nhìn thấy."><option value="">Tự do</option><option value="375">375 px · điện thoại</option><option value="640">640 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><span class="st-demo__rong" aria-live="polite"></span><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><iframe class="st-demo__canvas st-demo__frame" title="Ba cách phủ khung, hai avatar cùng một khuôn mặt" loading="lazy"></iframe></div><div class="st-demo__pane st-demo__pane--css"><p class="st-demo__css-cap">CSS Tailwind thực sinh cho khung này</p><pre class="st-demo__css" aria-live="polite"></pre></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="grid gap-4 sm:grid-cols-3"&gt;
+  &lt;div&gt;&lt;p class="st-label mb-1"&gt;bg-auto&lt;/p&gt;&lt;div class="h-40 w-full bg-slate-50 ring-1 ring-slate-200 bg-[url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2248%22%3E%3Crect%20width%3D%2264%22%20height%3D%2248%22%20fill%3D%22%23bfdbfe%22/%3E%3Ccircle%20cx%3D%2252%22%20cy%3D%2210%22%20r%3D%226%22%20fill%3D%22%23fde68a%22/%3E%3Cpath%20d%3D%22M0%2042%20Q16%2032%2034%2040%20T64%2036%20V48%20H0%20Z%22%20fill%3D%22%2386efac%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2224%22%20r%3D%227%22%20fill%3D%22%23fcd34d%22/%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%2223%22%20r%3D%221%22%20fill%3D%22%23334155%22/%3E%3Ccircle%20cx%3D%2234%22%20cy%3D%2223%22%20r%3D%221%22%20fill%3D%22%23334155%22/%3E%3C/svg%3E)] bg-auto bg-no-repeat bg-center"&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div&gt;&lt;p class="st-label mb-1"&gt;bg-cover bg-center&lt;/p&gt;&lt;div class="h-40 w-full bg-[url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2248%22%3E%3Crect%20width%3D%2264%22%20height%3D%2248%22%20fill%3D%22%23bfdbfe%22/%3E%3Ccircle%20cx%3D%2252%22%20cy%3D%2210%22%20r%3D%226%22%20fill%3D%22%23fde68a%22/%3E%3Cpath%20d%3D%22M0%2042%20Q16%2032%2034%2040%20T64%2036%20V48%20H0%20Z%22%20fill%3D%22%2386efac%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2224%22%20r%3D%227%22%20fill%3D%22%23fcd34d%22/%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%2223%22%20r%3D%221%22%20fill%3D%22%23334155%22/%3E%3Ccircle%20cx%3D%2234%22%20cy%3D%2223%22%20r%3D%221%22%20fill%3D%22%23334155%22/%3E%3C/svg%3E)] bg-cover bg-center"&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div&gt;&lt;p class="st-label mb-1"&gt;bg-contain&lt;/p&gt;&lt;div class="h-40 w-full bg-slate-50 ring-1 ring-slate-200 bg-[url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2248%22%3E%3Crect%20width%3D%2264%22%20height%3D%2248%22%20fill%3D%22%23bfdbfe%22/%3E%3Ccircle%20cx%3D%2252%22%20cy%3D%2210%22%20r%3D%226%22%20fill%3D%22%23fde68a%22/%3E%3Cpath%20d%3D%22M0%2042%20Q16%2032%2034%2040%20T64%2036%20V48%20H0%20Z%22%20fill%3D%22%2386efac%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2224%22%20r%3D%227%22%20fill%3D%22%23fcd34d%22/%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%2223%22%20r%3D%221%22%20fill%3D%22%23334155%22/%3E%3Ccircle%20cx%3D%2234%22%20cy%3D%2223%22%20r%3D%221%22%20fill%3D%22%23334155%22/%3E%3C/svg%3E)] bg-contain bg-no-repeat"&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="mt-4 flex items-end gap-5"&gt;
+  &lt;div&gt;&lt;p class="st-label mb-1"&gt;avatar: chỉ bg-cover&lt;/p&gt;&lt;div class="h-24 w-16 rounded-full bg-[url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2248%22%3E%3Crect%20width%3D%2264%22%20height%3D%2248%22%20fill%3D%22%23bfdbfe%22/%3E%3Ccircle%20cx%3D%2252%22%20cy%3D%2210%22%20r%3D%226%22%20fill%3D%22%23fde68a%22/%3E%3Cpath%20d%3D%22M0%2042%20Q16%2032%2034%2040%20T64%2036%20V48%20H0%20Z%22%20fill%3D%22%2386efac%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2224%22%20r%3D%227%22%20fill%3D%22%23fcd34d%22/%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%2223%22%20r%3D%221%22%20fill%3D%22%23334155%22/%3E%3Ccircle%20cx%3D%2234%22%20cy%3D%2223%22%20r%3D%221%22%20fill%3D%22%23334155%22/%3E%3C/svg%3E)] bg-cover"&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div&gt;&lt;p class="st-label mb-1"&gt;avatar: bg-cover + bg-center&lt;/p&gt;&lt;div class="h-24 w-16 rounded-full bg-[url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2248%22%3E%3Crect%20width%3D%2264%22%20height%3D%2248%22%20fill%3D%22%23bfdbfe%22/%3E%3Ccircle%20cx%3D%2252%22%20cy%3D%2210%22%20r%3D%226%22%20fill%3D%22%23fde68a%22/%3E%3Cpath%20d%3D%22M0%2042%20Q16%2032%2034%2040%20T64%2036%20V48%20H0%20Z%22%20fill%3D%22%2386efac%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2224%22%20r%3D%227%22%20fill%3D%22%23fcd34d%22/%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%2223%22%20r%3D%221%22%20fill%3D%22%23334155%22/%3E%3Ccircle%20cx%3D%2234%22%20cy%3D%2223%22%20r%3D%221%22%20fill%3D%22%23334155%22/%3E%3C/svg%3E)] bg-cover bg-center"&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Dòng trên: cùng ảnh 64x48 với bg-auto, bg-cover bg-center, bg-contain. Dòng dưới: khung 64x96 — chỉ bg-cover cắt nửa mặt; thêm bg-center là giữ được.</p></div>
+<div class="st-table-wrap"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Lớp</th>
+<th>CSS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="st-nowrap">bg-auto</code></td>
+<td><code>background-size: auto;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">bg-cover</code></td>
+<td><code>background-size: cover;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">bg-contain</code></td>
+<td><code>background-size: contain;</code></td>
+</tr>
+<tr>
+<td><code>bg-size-(&lt;custom-property&gt;)</code></td>
+<td><code>background-size: var(&lt;custom-property&gt;);</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">bg-size-[&lt;value&gt;]</code></td>
+<td><code>background-size: &lt;value&gt;;</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>docs không có lớp <code class="st-nowrap">bg-full</code>, và CLI 4.3.5 xác nhận: viết <code class="st-nowrap">bg-full</code> không sinh ra CSS nào. Muốn phủ khít thì <code class="st-nowrap">bg-cover</code>; muốn một cỡ px tuyệt đối thì <code class="st-nowrap">bg-size-[80%_60%]</code> hoặc <code class="st-nowrap">bg-[length:80%_60%]</code> — cả hai đều ra <code class="st-nowrap">background-size</code>, khác với cặp vị trí đã nghiệm ở mục trên.</p>
+<div class="callout callout-kinh-nghiem">
+<p><strong><code class="st-nowrap">bg-cover</code> và <code class="st-nowrap">bg-center</code> là đôi không rời.</strong> <code>cover</code> chỉ quyết định <em>tỉ lệ phóng to</em>; cái bị cắt đi đâu do <code class="st-nowrap">background-position</code> định, mà giá trị mặc định là <code>0% 0%</code> — góc trái-trên. Avatar khung dọc chỉ <code class="st-nowrap">bg-cover</code> cắt nửa mặt như trong demo trên; thêm <code class="st-nowrap">bg-center</code> là khuôn mặt về đúng giữa khung. Quên một trong hai, banner trả giá ngay.</p>
+</div>
+<h2 id="cuộn-trang-thì-nền-đi-theo-ai">Cuộn trang thì nền đi theo ai?</h2>
+<p><code class="st-nowrap">background-attachment</code> chọn hệ quy chiếu cho nền khi hộp cuộn. Kéo thanh cuộn trong từng hộp: <code class="st-nowrap">bg-scroll</code> ghim nền vào hộp, <code class="st-nowrap">bg-local</code> thả nền trôi theo nội dung, <code class="st-nowrap">bg-fixed</code> neo nền vào viewport — trong khung demo, viewport là chính cái iframe.</p>
+<div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Cùng hộp cuộn 160px, ba hệ quy chiếu</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button><button type="button" class="st-demo__mode" data-mode="css" title="Xem CSS mà Tailwind thực sinh cho ví dụ">CSS</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hạ bề rộng khung xem. Khung ở đây là iframe thật nên bề rộng khung điều khiển luôn breakpoint sm/md/lg/xl/2xl — chọn 768 px thì md: đổi bố cục ngay, không cần giãn cửa sổ. Trang tự bật chế độ Kết quả để khung có nguyên bề ngang, và nhãn bên cạnh hiển thị bề rộng THẬT mà media query nhìn thấy."><option value="">Tự do</option><option value="375">375 px · điện thoại</option><option value="640">640 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><span class="st-demo__rong" aria-live="polite"></span><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><iframe class="st-demo__canvas st-demo__frame" title="Cùng hộp cuộn 160px, ba hệ quy chiếu" loading="lazy"></iframe></div><div class="st-demo__pane st-demo__pane--css"><p class="st-demo__css-cap">CSS Tailwind thực sinh cho khung này</p><pre class="st-demo__css" aria-live="polite"></pre></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="grid gap-4 sm:grid-cols-3"&gt;
+  &lt;div&gt;&lt;p class="st-label mb-1"&gt;bg-scroll (mặc định)&lt;/p&gt;&lt;div class="h-40 overflow-auto rounded-xl bg-[url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2248%22%3E%3Crect%20width%3D%2264%22%20height%3D%2248%22%20fill%3D%22%23bfdbfe%22/%3E%3Ccircle%20cx%3D%2252%22%20cy%3D%2210%22%20r%3D%226%22%20fill%3D%22%23fde68a%22/%3E%3Cpath%20d%3D%22M0%2042%20Q16%2032%2034%2040%20T64%2036%20V48%20H0%20Z%22%20fill%3D%22%2386efac%22/%3E%3C/svg%3E)] bg-cover bg-scroll p-3 ring-1 ring-slate-300"&gt;&lt;div class="h-64 rounded-lg bg-white/85 p-3 text-sm text-slate-700"&gt;&lt;p&gt;Nội dung dài hơn hộp.&lt;/p&gt;&lt;p class="mt-2"&gt;Kéo để xem nền đứng hay đi.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div&gt;&lt;p class="st-label mb-1"&gt;bg-local&lt;/p&gt;&lt;div class="h-40 overflow-auto rounded-xl bg-[url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2248%22%3E%3Crect%20width%3D%2264%22%20height%3D%2248%22%20fill%3D%22%23bfdbfe%22/%3E%3Ccircle%20cx%3D%2252%22%20cy%3D%2210%22%20r%3D%226%22%20fill%3D%22%23fde68a%22/%3E%3Cpath%20d%3D%22M0%2042%20Q16%2032%2034%2040%20T64%2036%20V48%20H0%20Z%22%20fill%3D%22%2386efac%22/%3E%3C/svg%3E)] bg-cover bg-local p-3 ring-1 ring-slate-300"&gt;&lt;div class="h-64 rounded-lg bg-white/85 p-3 text-sm text-slate-700"&gt;&lt;p&gt;Nội dung dài hơn hộp.&lt;/p&gt;&lt;p class="mt-2"&gt;Kéo để xem nền đứng hay đi.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div&gt;&lt;p class="st-label mb-1"&gt;bg-fixed&lt;/p&gt;&lt;div class="h-40 overflow-auto rounded-xl bg-[url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2248%22%3E%3Crect%20width%3D%2264%22%20height%3D%2248%22%20fill%3D%22%23bfdbfe%22/%3E%3Ccircle%20cx%3D%2252%22%20cy%3D%2210%22%20r%3D%226%22%20fill%3D%22%23fde68a%22/%3E%3Cpath%20d%3D%22M0%2042%20Q16%2032%2034%2040%20T64%2036%20V48%20H0%20Z%22%20fill%3D%22%2386efac%22/%3E%3C/svg%3E)] bg-cover bg-fixed p-3 ring-1 ring-slate-300"&gt;&lt;div class="h-64 rounded-lg bg-white/85 p-3 text-sm text-slate-700"&gt;&lt;p&gt;Nội dung dài hơn hộp.&lt;/p&gt;&lt;p class="mt-2"&gt;Kéo để xem nền đứng hay đi.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Kéo thanh cuộn của từng hộp. Nền giữa (bg-local) trôi cùng chữ; hai hộp kia nền đứng yên. Khác biệt của bg-fixed chỉ thấy khi cuộn cả trang — thử mở khung ở chế độ Kết quả rồi cuộn.</p></div>
+<div class="st-table-wrap"><table>
+<thead>
+<tr>
+<th>Lớp</th>
+<th>CSS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="st-nowrap">bg-fixed</code></td>
+<td><code>background-attachment: fixed;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">bg-local</code></td>
+<td><code>background-attachment: local;</code></td>
+</tr>
+<tr>
+<td><code class="st-nowrap">bg-scroll</code></td>
+<td><code>background-attachment: scroll;</code></td>
+</tr>
+</tbody>
+</table></div>
+<div class="callout callout-can-bao">
+<p><strong>Trên iOS, <code class="st-nowrap">bg-fixed</code> có nhiều báo cáo hỏng — sổ tay này chưa đo được trên máy nào.</strong> Triệu chứng lan truyền: ảnh nền nhảy, lệch vị trí hoặc xử lý như <code>scroll</code> khi trang cuộn, thường quy cho cách WebKit của Safari định nghĩa viewport khi thanh địa chỉ thu vào. Nguyên do cụ thể và mức độ <strong>chưa được kiểm chứng bằng thiết bị thật ở đây</strong>, nên đừng coi là hằng số. Nếu giao diện phụ thuộc hiệu ứng neo nền, tự đo trên iPhone/iPad thật; phương án an toàn hơn là <code>&lt;img&gt;</code> đặt <code>position: fixed</code> tách riêng khỏi nền, hoặc bỏ hẳn hiệu ứng.</p>
+</div>
+<h2 id="chữ-đè-lên-ảnh-nền-hay-thẻ-img">Chữ đè lên ảnh: nền hay thẻ img?</h2>
+<p>Bài toán kinh điển: banner có slogan đặt chồng lên ảnh, và khuôn mặt chủ thể phải sống sót. Ảnh ở đây là SVG 64x48 với khuôn mặt nằm giữa — khung banner cắt dọc nên phần bị mất phụ thuộc hẳn điểm neo.</p>
+<div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Cùng ảnh, ba cách phủ chữ</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button><button type="button" class="st-demo__mode" data-mode="css" title="Xem CSS mà Tailwind thực sinh cho ví dụ">CSS</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hạ bề rộng khung xem. Khung ở đây là iframe thật nên bề rộng khung điều khiển luôn breakpoint sm/md/lg/xl/2xl — chọn 768 px thì md: đổi bố cục ngay, không cần giãn cửa sổ. Trang tự bật chế độ Kết quả để khung có nguyên bề ngang, và nhãn bên cạnh hiển thị bề rộng THẬT mà media query nhìn thấy."><option value="">Tự do</option><option value="375">375 px · điện thoại</option><option value="640">640 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><span class="st-demo__rong" aria-live="polite"></span><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><iframe class="st-demo__canvas st-demo__frame" title="Cùng ảnh, ba cách phủ chữ" loading="lazy"></iframe></div><div class="st-demo__pane st-demo__pane--css"><p class="st-demo__css-cap">CSS Tailwind thực sinh cho khung này</p><pre class="st-demo__css" aria-live="polite"></pre></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="grid gap-4 sm:grid-cols-2"&gt;
+  &lt;div&gt;
+    &lt;p class="st-label mb-1"&gt;div nền: bg-cover bg-top&lt;/p&gt;
+    &lt;div class="relative h-14 overflow-hidden bg-[url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2248%22%3E%3Crect%20width%3D%2264%22%20height%3D%2248%22%20fill%3D%22%23bfdbfe%22/%3E%3Ccircle%20cx%3D%2252%22%20cy%3D%2210%22%20r%3D%226%22%20fill%3D%22%23fde68a%22/%3E%3Cpath%20d%3D%22M0%2042%20Q16%2032%2034%2040%20T64%2036%20V48%20H0%20Z%22%20fill%3D%22%2386efac%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2224%22%20r%3D%227%22%20fill%3D%22%23fcd34d%22/%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%2223%22%20r%3D%221%22%20fill%3D%22%23334155%22/%3E%3Ccircle%20cx%3D%2234%22%20cy%3D%2223%22%20r%3D%221%22%20fill%3D%22%23334155%22/%3E%3C/svg%3E)] bg-cover bg-top"&gt;&lt;div class="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/70 to-transparent p-2 text-sm font-semibold text-white"&gt;Slogan chạy trên nền tối&lt;/div&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div&gt;
+    &lt;p class="st-label mb-1"&gt;div nền: bg-cover bg-center&lt;/p&gt;
+    &lt;div class="relative h-14 overflow-hidden bg-[url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2248%22%3E%3Crect%20width%3D%2264%22%20height%3D%2248%22%20fill%3D%22%23bfdbfe%22/%3E%3Ccircle%20cx%3D%2252%22%20cy%3D%2210%22%20r%3D%226%22%20fill%3D%22%23fde68a%22/%3E%3Cpath%20d%3D%22M0%2042%20Q16%2032%2034%2040%20T64%2036%20V48%20H0%20Z%22%20fill%3D%22%2386efac%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2224%22%20r%3D%227%22%20fill%3D%22%23fcd34d%22/%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%2223%22%20r%3D%221%22%20fill%3D%22%23334155%22/%3E%3Ccircle%20cx%3D%2234%22%20cy%3D%2223%22%20r%3D%221%22%20fill%3D%22%23334155%22/%3E%3C/svg%3E)] bg-cover bg-center"&gt;&lt;div class="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/70 to-transparent p-2 text-sm font-semibold text-white"&gt;Slogan chạy trên nền tối&lt;/div&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="sm:col-span-2"&gt;
+    &lt;p class="st-label mb-1"&gt;img + object-cover (mặc định đã là giữa)&lt;/p&gt;
+    &lt;div class="relative h-14 overflow-hidden"&gt;
+      &lt;img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2248%22%3E%3Crect%20width%3D%2264%22%20height%3D%2248%22%20fill%3D%22%23bfdbfe%22/%3E%3Ccircle%20cx%3D%2252%22%20cy%3D%2210%22%20r%3D%226%22%20fill%3D%22%23fde68a%22/%3E%3Cpath%20d%3D%22M0%2042%20Q16%2032%2034%2040%20T64%2036%20V48%20H0%20Z%22%20fill%3D%22%2386efac%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2224%22%20r%3D%227%22%20fill%3D%22%23fcd34d%22/%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%2223%22%20r%3D%221%22%20fill%3D%22%23334155%22/%3E%3Ccircle%20cx%3D%2234%22%20cy%3D%2223%22%20r%3D%221%22%20fill%3D%22%23334155%22/%3E%3C/svg%3E" alt="Minh họa phong cảnh có khuôn mặt" class="size-full object-cover"&gt;
+      &lt;div class="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/70 to-transparent p-2 text-sm font-semibold text-white"&gt;Slogan chạy trên nền tối&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Banner trên dùng bg-cover bg-top — khuôn mặt rơi khỏi vùng nhìn thấy. Banner giữa chỉ đổi sang bg-center. Khối dưới là img + object-cover: mặc định giữa khung, kèm alt.</p></div>
+<p>Hai con đường giải cùng bài toán, khác nhau ở chỗ ảnh có phải là <strong>nội dung</strong> hay không. <code>background-size: cover</code> trên div chỉ vẽ lớp trang trí: ảnh không có <code>alt</code>, không vào danh sách đọc của trình duyệt, không <code>loading="lazy"</code>, và hộp phải tự có chiều cao. <code class="st-nowrap">object-cover</code> trên <code>&lt;img&gt;</code> giữ nguyên ngữ nghĩa — ảnh là nội dung thì con đường này thắng; ảnh chỉ làm đẹp thì nền nhẹ hơn. Hai họ điều chỉnh song song từng cặp: <code class="st-nowrap">background-position</code> so với <code class="st-nowrap">object-position</code>, <code class="st-nowrap">background-size</code> so với <code class="st-nowrap">object-fit</code>. Xem <a href="../bo-cuc/object-fit.html">object-fit</a>.</p>
+<p>Còn <code class="st-nowrap">bg-clip-text</code> cho chữ dải gradient, và bộ <code>bg-origin-border/content/padding</code> quyết định nền đếm từ mép nào khi hộp có border dày — tên thật của cả bảy lớp đã nghiệm bằng CLI, nhưng chúng thuộc trang <a href="../nen/background-clip-origin.html">Clip &amp; origin</a> theo phân nhóm docs, ở đó có demo riêng.</p>
+<h2 id="thường-vấp">Thường vấp</h2>
+<div class="callout callout-loi">
+<p><strong>Viết <code>bg-[50% 25%]</code> với dấu cách thật.</strong> <em>Triệu chứng:</em> giá trị tùy biến im lặng, nền nằm góc trái-trên như chưa từng có lớp nào — vì <code>class="…"</code> tách token theo khoảng trắng, thứ nhìn thấy là hai mẩu vô nghĩa <code class="st-nowrap">bg-[50%</code> và <code>25%]</code>. <em>Nguyên nhân:</em> không có escape nào trong HTML attribute. <em>Sửa:</em> <code class="st-nowrap">bg-position-[50%_25%]</code> — gạch dưới được Tailwind đổi thành khoảng trắng khi sinh CSS.</p>
+</div>
+<div class="callout callout-loi">
+<p><strong>Đổi <code class="st-nowrap">bg-top</code> thành <code class="st-nowrap">bg-center</code> mà ảnh không nhúc nhích.</strong> <em>Triệu chứng:</em> banner vẫn kín ảnh, điểm neo như vô dụng. <em>Nguyên nhân:</em> ảnh nhỏ hơn hộp và <code class="st-nowrap">background-repeat</code> mặc định là <code>repeat</code> — họa tiết phủ kín hộp nên không còn “viên đầu tiên” nào để mà dời. <em>Sửa:</em> thêm <code class="st-nowrap">bg-no-repeat</code> trước khi đòi hỏi gì ở vị trí.</p>
+</div>
+<div class="callout callout-loi">
+<p><strong>Chờ sẵn <code class="st-nowrap">bg-full</code> như <code class="st-nowrap">w-full</code>.</strong> <em>Triệu chứng:</em> viết <code class="st-nowrap">bg-full</code> cho nền phủ kín, trình biên dịch không phàn nàn (nó chỉ bỏ qua lớp lạ), màn hình trơ màu nền. <em>Nguyên nhân:</em> không tồn tại lớp <code class="st-nowrap">bg-full</code> ở v4.3.5 — đã nghiệm CLI, không sinh CSS; <code>full</code> là giá trị của họ width, không phải của background-size. <em>Sửa:</em> <code class="st-nowrap">bg-cover</code> cho phủ khít, <code class="st-nowrap">bg-contain</code> cho nguyên vẹn, <code class="st-nowrap">bg-size-[…]</code> cho số đo riêng.</p>
+</div>
+<h2 id="xem-tiếp">Xem tiếp</h2>
+<ul>
+<li><a href="../nen/background-size-repeat.html">Cỡ &amp; lặp nền</a> — bảng đầy đủ <code class="st-nowrap">bg-size-*</code>, <code class="st-nowrap">bg-repeat-*</code> và các tổ hợp letterbox.</li>
+<li><a href="../nen/background-clip-origin.html">Clip &amp; origin</a> — <code class="st-nowrap">bg-clip-text</code> làm chữ dải gradient, <code class="st-nowrap">bg-origin-*</code> đếm mép.</li>
+<li><a href="../nen/background-image.html">Ảnh nền &amp; gradient</a> — nơi <code class="st-nowrap">bg-[url()]</code> và <code class="st-nowrap">bg-linear-*</code> được sinh ra.</li>
+<li><a href="../bo-cuc/object-fit.html">object-fit</a> — họ lớp cho thẻ img thật, song lộ trình với background-size.</li>
+<li><a href="../nen/gradient-recipes.html">Công thức gradient</a> — gradient Fade-to-bg phủ lên ảnh nền cho chữ đọc được.</li>
+</ul>
+
+      </article>
+<footer class="st-foot"><nav class="st-flips" aria-label="Sang trang kế tiếp"><a class="st-flip st-flip--prev" href="../../tai-lieu/nen/background-image.html"><span>Trang trước</span><strong>Ảnh nền & gradient</strong></a><a class="st-flip st-flip--next" href="../../tai-lieu/nen/background-size-repeat.html"><span>Trang sau</span><strong>Cỡ & lặp nền</strong></a></nav><div class="st-foot__note"><p><strong>Nguồn.</strong> Trang này bám sát docs chính thức <a href="https://tailwindcss.com/docs/background-position" target="_blank" rel="noopener">background-position</a> của Tailwind CSS v4.3.5. Toàn bộ CSS/JS đã tải về thư mục <code>assets/</code> nên sổ tay chạy được khi mất mạng.</p></div></footer>    </div>
+  </main>
+<div class="st-rail"><nav class="st-toc" aria-label="Trong trang này"><p class="st-toc__title">Trong trang này</p><a class="st-toc__link st-toc__link--2" href="#chín-điểm-neo-ảnh-nằm-đâu-trong-hộp">Chín điểm neo — ảnh nằm đâu trong hộp?</a><a class="st-toc__link st-toc__link--2" href="#lặp-cắt-nửa-chừa-khe-hay-giãn-ra">Lặp: cắt nửa, chừa khe, hay giãn ra?</a><a class="st-toc__link st-toc__link--2" href="#cover-contain-hay-auto-ảnh-vào-khung-thế-nào">Cover, contain hay auto — ảnh vào khung thế nào?</a><a class="st-toc__link st-toc__link--2" href="#cuộn-trang-thì-nền-đi-theo-ai">Cuộn trang thì nền đi theo ai?</a><a class="st-toc__link st-toc__link--2" href="#chữ-đè-lên-ảnh-nền-hay-thẻ-img">Chữ đè lên ảnh: nền hay thẻ img?</a><a class="st-toc__link st-toc__link--2" href="#thường-vấp">Thường vấp</a><a class="st-toc__link st-toc__link--2" href="#xem-tiếp">Xem tiếp</a></nav></div>
+</div>
+<div class="st-modal" id="st-search" hidden role="dialog" aria-modal="true" aria-label="Tìm kiếm trong sổ tay">
+  <div class="st-modal__box">
+    <div class="st-modal__head">
+      <svg viewBox="0 0 16 16" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><use href="#st-i-search"/></svg>
+      <input id="st-q" type="search" placeholder="Tìm theo tên trang, lớp CSS, từ khoá…" autocomplete="off" spellcheck="false">
+      <kbd>Esc</kbd>
+    </div>
+    <p class="st-modal__tip" id="st-tip">Thử gõ <code>bg-sky-500</code>, <code>md:grid-cols-3</code>, <code>--spacing</code> — tên lớp CSS được ưu tiên hơn văn xuôi.</p>
+    <ul class="st-results" id="st-results"></ul>
+    <div class="st-modal__foot"><span><kbd>↑</kbd><kbd>↓</kbd> di chuyển</span><span><kbd>Enter</kbd> mở trang</span></div>
+  </div>
+</div>
+<script src="../../assets/js/highlight/highlight.min.js"></script>
+<script src="../../assets/js/highlight/languages/xml.min.js"></script>
+<script src="../../assets/js/highlight/languages/css.min.js"></script>
+<script src="../../assets/js/highlight/languages/scss.min.js"></script>
+<script src="../../assets/js/highlight/languages/javascript.min.js"></script>
+<script src="../../assets/js/highlight/languages/typescript.min.js"></script>
+<script src="../../assets/js/highlight/languages/json.min.js"></script>
+<script src="../../assets/js/highlight/languages/bash.min.js"></script>
+<script src="../../assets/js/du-lieu.js"></script>
+<script src="../../assets/js/so-tay.js" defer></script>

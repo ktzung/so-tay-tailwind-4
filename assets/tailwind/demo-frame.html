@@ -28,6 +28,10 @@
     }
   }
 
+  if (/[?&]tron=1/.test(location.search)) document.body.classList.add("st-frame--tron");
+  /* Bàn dựng Studio nạp khung này bằng `?tron=1`: trang đang dựng phải chạm mép viewport như
+     trang thật, còn demo bài học thì cần đệm 16px của .st-frame để p-4 đọc ra một đơn vị spacing. */
+
   // document.write trong lúc parse chạy ĐỒNG BỘ: markup có mặt trong DOM trước khi
   // tailwindcss-browser đọc tài liệu, nên lần vẽ đầu không bị trễ một nhịp.
   document.write(giai_ma());
@@ -142,9 +146,22 @@
 
   window.addEventListener("message", function (e) {
     var d = e.data || {};
+    if (d.type === "st-chi-dinh") {
+      /* Bàn dựng đánh dấu khối đang chọn bằng chính lớp Tailwind trong markup nó gửi sang,
+         nên ở đây chỉ việc cuộn tới. Không sửa innerHTML: làm vậy sẽ xoá mất trạng thái hover
+         và khiến Play CDN dựng lại toàn bộ. */
+      var kh = document.querySelector('[data-st-khoi="' + d.khoi + '"]');
+      if (kh) kh.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
     if (d.type !== "st-vi-ma") return;
+    /* innerHTML thay cả class của body nếu viết `classList.add("st-frame")`: Bàn dựng nạp khung
+       bằng `?tron=1` nên body mang "st-frame st-frame--tron"; mất `--tron` là thân khung nhận đệm
+       16px của bài học, sân khấu nhảy chiều cao sau mỗi cú bấm núm (đo 10-12-2026: 934 → 1010px).
+       Giữ nguyên class mà trang mẹ đã định, chỉ xoá nội dung cũ. */
+    var class_khung = document.body.className;
     document.body.innerHTML = d.html || "";
-    document.body.classList.add("st-frame");
+    document.body.className = class_khung;
     ve_lai();
   });
 
