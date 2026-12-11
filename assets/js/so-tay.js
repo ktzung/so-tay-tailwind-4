@@ -247,6 +247,37 @@
       var da_nap = false;
       var hen = null;
 
+      /* Mã trong ô sửa cũng phải có màu như khối mã tĩnh. <textarea> chỉ vẽ được MỘT màu chữ
+         nên phần tô nằm ở <pre> ngay dưới: textarea nhận class `is-mo` để chữ trong suốt nhưng
+         vẫn còn con trỏ và vùng chọn. Không có hljs thì bỏ hẳn lớp phủ — chữ vẫn hiện bình thường,
+         thà không tô màu còn hơn mất chữ. */
+      var coHljs = !!window.hljs;
+      var lopPhu = null;
+      if (coHljs) {
+        var vBoc = document.createElement("div");
+        vBoc.className = "st-demo__ma";
+        src.parentNode.insertBefore(vBoc, src);
+        vBoc.appendChild(src);
+        lopPhu = document.createElement("pre");
+        lopPhu.className = "st-demo__highlight";
+        lopPhu.setAttribute("aria-hidden", "true");
+        vBoc.insertBefore(lopPhu, src);
+        src.classList.add("is-mo");
+      }
+      function danh_dau_ma() {
+        if (!lopPhu) return;
+        try {
+          lopPhu.innerHTML = window.hljs.highlight(src.value, { language: "xml", ignoreIllegals: true }).value;
+        } catch (e) {
+          lopPhu.textContent = src.value;
+        }
+        /* clientWidth TRỪ cả thanh cuộn: textarea dài quá 420px thì nó có scrollbar dọc, còn lớp
+           phủ `overflow: hidden` thì không. Không kẹp bề rộng thì hai bên đứt dòng ở chỗ khác nhau. */
+        lopPhu.style.width = src.clientWidth + "px";
+        lopPhu.scrollTop = src.scrollTop;
+        lopPhu.scrollLeft = src.scrollLeft;
+      }
+
       function ve() {
         if (da_nap && canvas.contentWindow) {
           try {
@@ -284,16 +315,22 @@
       ve();
       so_dong();
       tu_vong();
+      danh_dau_ma();
 
       src.addEventListener("input", function () {
         clearTimeout(hen);
         hen = setTimeout(ve, 260);
         so_dong();
         tu_vong();
+        danh_dau_ma();
         widget.classList.toggle("is-dirty", src.value !== goc);
       });
       src.addEventListener("scroll", function () {
         luu_so.style.transform = "translateY(" + -src.scrollTop + "px)";
+        if (lopPhu) {
+          lopPhu.scrollTop = src.scrollTop;
+          lopPhu.scrollLeft = src.scrollLeft;
+        }
       });
       src.addEventListener("keydown", function (e) {
         if (e.key === "Tab") {
@@ -518,7 +555,9 @@
             .map(function (c) { return "<code>" + c + "</code>"; })
             .join("");
           return (
-            '<li class="st-result"><a href="' + e.u + '" style="--st-rc:' + e.m + '">' +
+            /* --st-rc-ink do gen.py tính từ luminance của màu nhóm: trắng trên #2dd4bf chỉ 1.86:1,
+               nên nhãn nhóm trong hộp tìm kiếm phải mang mực theo nền của chính nó. */
+            '<li class="st-result"><a href="' + e.u + '" style="--st-rc:' + e.m + ";--st-rc-ink:" + (e.mi || "#04121f") + '">' +
             '<span class="st-result__top">' +
             '<span class="st-result__grp">' + e.n + "</span>" +
             '<span class="st-result__title">' + noi_bo_tu(e.t, kq) + "</span>" +

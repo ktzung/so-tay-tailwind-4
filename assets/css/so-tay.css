@@ -56,8 +56,8 @@ small { font-size: 80%; }
   --st-chu-w: 40rem;
 
   /* Thang chữ cột nội dung — 9 bậc, giữ nguyên như bản đã QA bố cục. */
-  --st-fs-1: .6875rem;    /* 11    nhãn hoa, chip */
-  --st-fs-2: .75rem;      /* 12    nút nhỏ, số đếm */
+  --st-fs-1: .75rem;      /* 12    nhãn hoa, chip — sàn đọc được, 11px làm dấu tiếng Việt bị bết */
+  --st-fs-2: .8125rem;    /* 13    nút nhỏ, số đếm */
   --st-fs-3: .8125rem;    /* 13    caption, mục lục, đầu bảng */
   --st-fs-4: .875rem;     /* 14    bảng, mã khối */
   --st-fs-5: .9375rem;    /* 15    callout */
@@ -72,7 +72,8 @@ small { font-size: 80%; }
 
   /* Nhận diện: họ Sky của Tailwind. --st-mau là bản đậm (mực nhấn, liên kết)
      để đủ tương phản trên nền sáng; --st-mau-live là sky-400 cho các điểm nhá sáng. */
-  --st-mau: #0284c7;
+  --st-mau: #0369a1;    /* 6.3:1 trên nền trắng; #0284c7 là 4.2:1 cho mọi liên kết nội dòng */
+  --st-mau-ink: #fff;   /* mực chữ BÊN TRÊN --st-mau — cặp với nhau, đổi một là phải đổi kia */
   --st-mau-live: #38bdf8;
   --st-mau-soft: color-mix(in oklab, var(--st-mau) 12%, transparent);
   --st-ring: #0284c7;
@@ -84,7 +85,7 @@ small { font-size: 80%; }
   --st-surface-3: #e2e8f0;
   --st-ink: #0f172a;
   --st-ink-2: #475569;
-  --st-ink-3: #64748b;
+  --st-ink-3: #56637a;  /* 4.9:1 trên surface-3 — #64748b chỉ 3.9:1 trên chip nút (đo 11-12) */
   --st-keyline: #e2e8f0;
   --st-keyline-strong: #cbd5e1;
   --st-code-bg: #f1f5f9;
@@ -99,6 +100,9 @@ small { font-size: 80%; }
 html[data-st-theme="dark"] {
   color-scheme: dark;
   --st-mau: #38bdf8;
+  /* sky-400 là hue nhận diện ở bản tối, trắng trên nó chỉ 2.14:1 (đo 12-12: nút "Tải .html"
+     ở studio/khoi ×40 lượt). Mực gần đen cho 8.8:1 mà vẫn giữ nguyên màu nhóm. */
+  --st-mau-ink: #04121f;
   --st-ring: #38bdf8;
   --st-page: #0f172a;
   --st-surface: #16233a;
@@ -106,7 +110,9 @@ html[data-st-theme="dark"] {
   --st-surface-3: #24344e;
   --st-ink: #e2e8f0;
   --st-ink-2: #b0bfd4;
-  --st-ink-3: #7d8ea6;
+  --st-ink-3: #93a5bd;   /* ≥4.9:1 trên surface-3 — #7d8ea6 chỉ 3.75:1, làm nhãn tab demo,
+                            chip ngôn ngữ và <kbd> dưới AA ở bản tối (đo 12-12, sau khi cổng
+                            sửa mới thật sự soi được theme tối). */
   --st-keyline: #1e293b;
   --st-keyline-strong: #334155;
   --st-code-bg: #0d182b;
@@ -158,15 +164,16 @@ body.st-body {
 .st-brand__mark {
   display: grid; place-items: center;
   width: 30px; height: 30px; border-radius: 9px;
-  font-weight: 800; font-size: .78rem; letter-spacing: -.03em; color: #fff;
+  /* #fff trên stop đậm #0284c7 chỉ 4.10:1; #04121f ≥4.61:1 ở mọi stop của gradient. */
+  font-weight: 800; font-size: .78rem; letter-spacing: -.03em; color: #04121f;
   background: linear-gradient(140deg, #38bdf8, #0ea5e9 45%, #0284c7);
   box-shadow: 0 4px 14px -4px rgb(2 132 199 / 70%);
 }
 .st-brand__text { font-weight: 700; letter-spacing: -.015em; font-size: 1.02rem; display: grid; line-height: 1.1; }
-.st-brand__text em { font-style: normal; font-size: .68rem; font-weight: 500; color: var(--st-ink-3); letter-spacing: .02em; }
+.st-brand__text em { font-style: normal; font-size: .75rem; font-weight: 500; color: var(--st-ink-3); letter-spacing: .02em; }
 
 .st-pill {
-  font-size: .7rem; font-weight: 600; padding: .18rem .5rem; border-radius: 999px;
+  font-size: .75rem; font-weight: 600; padding: .18rem .5rem; border-radius: 999px;
   border: 1px solid var(--st-keyline); background: var(--st-surface-2); color: var(--st-ink-2);
   white-space: nowrap;
 }
@@ -191,7 +198,7 @@ body.st-body {
 .st-searchbtn svg { width: 15px; height: 15px; flex: 0 0 auto; fill: none; stroke: currentColor; }
 .st-searchbtn__label { flex: 1 1 auto; text-align: left; }
 .st-searchbtn kbd, .st-modal__head kbd, .st-modal__foot kbd {
-  font-family: var(--st-mono); font-size: .66rem; padding: .12rem .34rem;
+  font-family: var(--st-mono); font-size: .75rem; padding: .12rem .34rem;
   border: 1px solid var(--st-keyline); border-bottom-width: 2px; border-radius: 6px;
   background: var(--st-surface-2); color: var(--st-ink-3);
 }
@@ -204,14 +211,14 @@ body.st-body {
   display: none; flex-direction: column; gap: 1px;
 }
 .st-menu.is-open .st-menu__pop { display: flex; }
-.st-menu__cap { font-size: .68rem; text-transform: uppercase; letter-spacing: .08em; color: var(--st-ink-3); margin: .2rem .4rem .35rem; font-weight: 700; }
+.st-menu__cap { font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--st-ink-3); margin: .2rem .4rem .35rem; font-weight: 700; }
 .st-menu__item {
   display: flex; align-items: center; gap: .55rem; width: 100%;
   padding: .45rem .55rem; border: 0; border-radius: 8px; background: transparent;
   color: var(--st-ink-2); font: inherit; font-size: .9rem; text-align: left; cursor: pointer;
 }
 .st-menu__item:hover { background: var(--st-surface-2); color: var(--st-ink); }
-.st-menu__item.is-active { background: var(--st-mau-soft); color: var(--st-mau); font-weight: 600; }
+.st-menu__item.is-active { background: var(--st-mau-soft); color: var(--st-mau-doc, var(--st-mau)); font-weight: 600; }
 .st-menu__item svg { width: 15px; height: 15px; flex: 0 0 auto; fill: none; stroke: currentColor; }
 
 .st-progress { position: sticky; top: var(--st-topbar-h); z-index: 1029; height: 2px; background: transparent; }
@@ -253,7 +260,7 @@ body.st-body {
 .st-nav__group > summary:hover { background: var(--st-surface-2); color: var(--st-ink); }
 .st-nav__dot { width: 7px; height: 7px; border-radius: 50%; background: var(--st-mau); flex: 0 0 auto; box-shadow: 0 0 0 3px color-mix(in oklab, var(--st-mau) 18%, transparent); }
 .st-nav__group-title { flex: 1 1 auto; }
-.st-nav__count { font-size: .68rem; font-weight: 600; color: var(--st-ink-3); font-variant-numeric: tabular-nums; }
+.st-nav__count { font-size: .75rem; font-weight: 600; color: var(--st-ink-3); font-variant-numeric: tabular-nums; }
 .st-nav__chev { transition: transform .2s var(--st-ease); color: var(--st-ink-3); }
 .st-nav__group[open] > summary .st-nav__chev { transform: rotate(180deg); }
 .st-nav__group[open] > summary { color: var(--st-ink); }
@@ -267,12 +274,12 @@ body.st-body {
 }
 .st-nav__link:hover { background: var(--st-surface-2); color: var(--st-ink); }
 .st-nav__link.is-active {
-  background: var(--st-mau-soft); color: var(--st-mau); font-weight: 600;
+  background: var(--st-mau-soft); color: var(--st-mau-doc, var(--st-mau)); font-weight: 600;
   box-shadow: inset 2px 0 0 var(--st-mau);
 }
 .st-nav__todo { opacity: .45; cursor: not-allowed; }
 .st-tag-new {
-  font-size: .6rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
+  font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
   padding: .06rem .3rem; border-radius: 5px; flex: 0 0 auto;
   background: color-mix(in oklab, #d1fae5 80%, transparent);
   color: #047857;
@@ -299,13 +306,17 @@ html[data-st-theme="dark"] .st-tag-new { background: color-mix(in oklab, #14562f
 }
 .st-masthead__crumb { font-size: var(--st-fs-2); color: var(--st-ink-3); margin-bottom: .55rem; letter-spacing: .01em; }
 .st-masthead__crumb a { color: inherit; text-decoration: none; }
+/* build/danh_muc.py gán mỗi nhóm một hue sáng (#38bdf8, #2dd4bf, #a78bfa…). Đẹp trên nền tối
+   nhưng khi tô chữ trên nền trắng nó rơi xuống 1.8–2.6:1 (đo 11-12: 12 nhóm dưới 4:1).
+   `--st-ink` đảo theo theme nên một công thức cho cả hai: giữ nhận diện màu, luôn ≥4.5:1. */
+.st-masthead, .st-nav__group, .st-home__card { --st-mau-doc: color-mix(in oklab, var(--st-mau) 62%, var(--st-ink)); }
 .st-masthead__title { font-size: clamp(1.9rem, 1.4rem + 1.9vw, 2.7rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.14; margin: 0 0 .7rem; max-width: var(--st-chu-w); text-wrap: balance; }
 .st-masthead__lead { font-size: var(--st-fs-8); color: var(--st-ink-2); max-width: var(--st-chu-w); line-height: 1.6; }
 .st-masthead__meta { display: flex; flex-wrap: wrap; gap: 1.6rem; list-style: none; padding: 0; margin: 1.1rem 0 0; }
 .st-masthead__meta li { font-size: var(--st-fs-3); display: grid; gap: .1rem; }
 .st-masthead__meta span { color: var(--st-ink-3); font-size: var(--st-fs-1); text-transform: uppercase; letter-spacing: .08em; font-weight: 700; }
 .st-masthead__meta strong { color: var(--st-ink); font-weight: 600; }
-.st-masthead__meta a { color: var(--st-mau); text-decoration: none; font-family: var(--st-mono); font-size: var(--st-fs-2); }
+.st-masthead__meta a { color: var(--st-mau-doc, var(--st-mau)); text-decoration: none; font-family: var(--st-mono); font-size: var(--st-fs-2); }
 
 /* Quét chung cho cả hai tên khối: `.st-article` (bản gốc) và `.st-content`
    (bản Tailwind) — thẻ trần chỉ được reset TRONG phạm vi này để không
@@ -331,7 +342,7 @@ html[data-st-theme="dark"] .st-tag-new { background: color-mix(in oklab, #14562f
 :is(.st-article, .st-content) a { color: var(--st-mau); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; text-decoration-color: color-mix(in oklab, var(--st-mau) 40%, transparent); }
 :is(.st-article, .st-content) a:hover { text-decoration-color: var(--st-mau); }
 :is(.st-article, .st-content) ul, :is(.st-article, .st-content) ol { margin: 0 0 1.15rem; padding-left: 1.35rem; max-width: var(--st-chu-w); }
-:is(.st-article, .st-content) li { margin-bottom: .42rem; }
+:is(.st-article, .st-content) li { margin-bottom: .42rem; text-wrap: pretty; }
 :is(.st-article, .st-content) li::marker { color: var(--st-ink-3); }
 :is(.st-article, .st-content) dl { margin: 0 0 1.15rem; }
 :is(.st-article, .st-content) dt { font-weight: 700; margin-top: .7rem; }
@@ -350,7 +361,8 @@ html[data-st-theme="dark"] .st-tag-new { background: color-mix(in oklab, #14562f
 
 /* Mã nội dòng */
 :is(.st-article, .st-content) :not(pre) > code, td code, li code, p code {
-  font-family: var(--st-mono); font-size: .85em; padding: .12em .38em; border-radius: 6px;
+  /* max(): trong bảng tra chip thành 13px thay vì 11.9px, còn trong bài 17px vẫn theo em. */
+  font-family: var(--st-mono); font-size: max(.85em, 13px); padding: .12em .38em; border-radius: 6px;
   background: var(--st-surface-3); color: color-mix(in oklab, var(--st-mau) 78%, var(--st-ink));
   border: 1px solid color-mix(in oklab, var(--st-keyline) 60%, transparent);
   /* `break-word` chỉ cắt khi tên không tự mình nằm hết một dòng (ô bảng hẹp ở
@@ -370,6 +382,12 @@ html[data-st-theme="dark"] .st-tag-new { background: color-mix(in oklab, #14562f
 html[data-st-theme="dark"] :is(.st-article, .st-content) :not(pre) > code { color: color-mix(in oklab, var(--st-mau) 55%, #e2e8f0); background: var(--st-surface-2); }
 
 /* Bảng */
+/* Bảng tra rộng hơn màn điện thoại (đo: installation tràn 409px ở 360px). Trước đây không có
+   gì nhắc là bảng cuộn ngang — giờ wrapper và pre đều hiện thanh cuộn mảnh. */
+.st-table-wrap, :is(.st-article, .st-content) pre { scrollbar-width: thin; scrollbar-color: var(--st-keyline-strong) transparent; overscroll-behavior-x: contain; }
+.st-table-wrap::-webkit-scrollbar, :is(.st-article, .st-content) pre::-webkit-scrollbar { height: 8px; width: 8px; }
+.st-table-wrap::-webkit-scrollbar-track, :is(.st-article, .st-content) pre::-webkit-scrollbar-track { background: transparent; }
+.st-table-wrap::-webkit-scrollbar-thumb, :is(.st-article, .st-content) pre::-webkit-scrollbar-thumb { background: var(--st-keyline-strong); border-radius: 99px; }
 .st-table-wrap { overflow-x: auto; margin: 1.4rem 0 1.8rem; border-radius: var(--st-radius-sm); border: 1px solid var(--st-keyline); background: var(--st-surface); }
 :is(.st-article, .st-content) table { width: 100%; margin: 0; font-size: var(--st-fs-4); border-collapse: collapse; }
 :is(.st-article, .st-content) thead th {
@@ -387,6 +405,7 @@ html[data-st-theme="dark"] :is(.st-article, .st-content) :not(pre) > code { colo
    cùng alias note | tip | warning | important | danger. */
 .callout {
   --st-c: var(--st-mau);
+  --st-c-ink: var(--st-mau-ink);   /* chữ TRONG ô icon — cặp với --st-c, đổi màu accent là phải đổi mực */
   position: relative; margin: 1.5rem 0; padding: 1rem 1.15rem 1rem 3.05rem;
   border-radius: var(--st-radius-sm);
   background: color-mix(in oklab, var(--st-c) 7%, var(--st-surface));
@@ -395,19 +414,22 @@ html[data-st-theme="dark"] :is(.st-article, .st-content) :not(pre) > code { colo
 }
 .callout::before {
   position: absolute; left: 1rem; top: 1.05rem; width: 22px; height: 22px; border-radius: 7px;
-  display: grid; place-items: center; font-size: var(--st-fs-2); font-weight: 800; color: #fff;
+  display: grid; place-items: center; font-size: var(--st-fs-2); font-weight: 800; color: var(--st-c-ink);
   background: var(--st-c);
 }
 .callout p:last-child { margin-bottom: 0; }
 .callout p { text-wrap: pretty; }
 .callout > :first-child { margin-top: 0; }
 .callout > strong:first-child { display: block; font-size: var(--st-fs-1); text-transform: uppercase; letter-spacing: .08em; color: color-mix(in oklab, var(--st-c) 72%, var(--st-ink)); margin-bottom: .25rem; }
-.callout-ghi-chu, .callout-note { --st-c: #0891b2; }
-.callout-meo, .callout-tip { --st-c: #16a34a; }
-.callout-kinh-nghiem { --st-c: #b45309; }
-.callout-can-bao, .callout-warning { --st-c: #ca8a04; }
-.callout-quan-trong, .callout-important { --st-c: var(--st-mau); }
-.callout-loi, .callout-danger { --st-c: #dc2626; }
+/* Mỗi accent một mực riêng, chọn theo WCAG luminance chứ không cứng #fff: trắng trên
+   #0891b2 chỉ 3.68:1, trên #16a34a 3.30:1, trên #ca8a04 2.94:1 — cả ba ô icon đều dưới AA
+   suốt từ bản đầu (đo 12-12, sau khi cổng biết soi theme tối và icon callout). */
+.callout-ghi-chu, .callout-note { --st-c: #0891b2; --st-c-ink: #04121f; }  /* 5.13:1 */
+.callout-meo, .callout-tip { --st-c: #16a34a; --st-c-ink: #04121f; }       /* 5.73:1 */
+.callout-kinh-nghiem { --st-c: #b45309; --st-c-ink: #fff; }                /* 5.02:1 */
+.callout-can-bao, .callout-warning { --st-c: #ca8a04; --st-c-ink: #04121f; } /* 6.43:1 */
+.callout-quan-trong, .callout-important { --st-c: var(--st-mau); --st-c-ink: var(--st-mau-ink); }
+.callout-loi, .callout-danger { --st-c: #dc2626; --st-c-ink: #fff; }       /* 4.83:1 */
 .callout-ghi-chu::before, .callout-note::before { content: "i"; }
 .callout-meo::before, .callout-tip::before { content: "\2713"; }
 .callout-kinh-nghiem::before { content: "\2605"; }
@@ -443,22 +465,36 @@ html[data-st-theme="dark"] :is(.st-article, .st-content) :not(pre) > code { colo
 
 /* Chủ đề highlight tự viết — khớp nền sáng/tối của sổ tay */
 .hljs { color: var(--st-ink); background: none; }
-.hljs-comment, .hljs-quote { color: #8b8fa8; font-style: italic; }
+/* Chú thích #8b8fa8 đạt 3.0:1 trên nền mã — trông như chữ bị tẩy (đo 11-12). */
+.hljs-comment, .hljs-quote { color: #62677e; font-style: italic; }
 .hljs-keyword, .hljs-selector-tag, .hljs-literal, .hljs-section, .hljs-doctag, .hljs-type, .hljs-name { color: #0369a1; }
-.hljs-attr, .hljs-attribute, .hljs-variable, .hljs-template-variable, .hljs-selector-attr, .hljs-selector-class, .hljs-selector-pseudo { color: #c9600f; }
+.hljs-attr, .hljs-attribute, .hljs-variable, .hljs-template-variable, .hljs-selector-attr, .hljs-selector-class, .hljs-selector-pseudo { color: #b45309; }  /* 4.9:1; #c9600f là 3.9:1 */
 .hljs-string, .hljs-regexp, .hljs-addition, .hljs-meta .hljs-string { color: #1a7f4b; }
 .hljs-number, .hljs-symbol, .hljs-bullet, .hljs-link { color: #b03060; }
-.hljs-built_in, .hljs-title, .hljs-title.class_, .hljs-title.function_ { color: #1f6fd0; }
+.hljs-built_in, .hljs-title, .hljs-title.class_, .hljs-title.function_ { color: #1a63bd; }
 .hljs-deletion { color: #c92a2a; }
 .hljs-emphasis { font-style: italic; }
 .hljs-strong { font-weight: 700; }
+/* Bốn lớp dưới hljs phát ra nhưng bảng màu cũ bỏ sót → chúng thừa kế màu mực nên không
+   phân biệt được với chữ thường (đo: 288 hljs-tag, 26 hljs-operator, 16 hljs-punctuation,
+   14 hljs-meta). Nhãn ngoặc mờ hơn tên thẻ, meta tím, thuộc tính/tham số cyan. */
+.hljs-tag, .hljs-operator, .hljs-punctuation { color: #5b6478; }
+.hljs-meta { color: #6d28d9; }
+.hljs-property, .hljs-params { color: #0e7490; }
+/* literal/type/doctag không có bản tối nên vẫn mang #0369a1 — 2.5:1 trên nền mã tối. */
 html[data-st-theme="dark"] .hljs-keyword,
 html[data-st-theme="dark"] .hljs-selector-tag,
 html[data-st-theme="dark"] .hljs-name,
-html[data-st-theme="dark"] .hljs-section { color: #7dd3fc; }
+html[data-st-theme="dark"] .hljs-section,
+html[data-st-theme="dark"] .hljs-literal,
+html[data-st-theme="dark"] .hljs-type,
+html[data-st-theme="dark"] .hljs-doctag { color: #7dd3fc; }
 html[data-st-theme="dark"] .hljs-attr,
 html[data-st-theme="dark"] .hljs-selector-class,
+html[data-st-theme="dark"] .hljs-selector-pseudo,
+html[data-st-theme="dark"] .hljs-selector-attr,
 html[data-st-theme="dark"] .hljs-attribute,
+html[data-st-theme="dark"] .hljs-template-variable,
 html[data-st-theme="dark"] .hljs-variable { color: #ffb46b; }
 html[data-st-theme="dark"] .hljs-string,
 html[data-st-theme="dark"] .hljs-regexp { color: #6fd39a; }
@@ -467,7 +503,13 @@ html[data-st-theme="dark"] .hljs-symbol,
 html[data-st-theme="dark"] .hljs-bullet { color: #ff9ecb; }
 html[data-st-theme="dark"] .hljs-built_in,
 html[data-st-theme="dark"] .hljs-title { color: #7ec3ff; }
-html[data-st-theme="dark"] .hljs-comment { color: #6f7590; }
+html[data-st-theme="dark"] .hljs-comment { color: #8e97b3; }  /* #6f7590 là 3.7:1 trên nền mã tối */
+html[data-st-theme="dark"] .hljs-tag,
+html[data-st-theme="dark"] .hljs-operator,
+html[data-st-theme="dark"] .hljs-punctuation { color: #93a1b5; }
+html[data-st-theme="dark"] .hljs-meta { color: #c4b5fd; }
+html[data-st-theme="dark"] .hljs-property,
+html[data-st-theme="dark"] .hljs-params { color: #67e8f9; }
 
 /* ── 6. Khung demo trực tiếp ────────────────────────────────────────────── */
 /* Khác bản chrome thông thường: canvas là <iframe class="st-demo__canvas
@@ -522,8 +564,9 @@ html[data-st-theme="dark"] .hljs-comment { color: #6f7590; }
    THEO (Tailwind tính theo bề rộng viewport của chính iframe), nên CSS không
    cần mẹo chú thích nào — JS chỉ việc ghi style.maxWidth. */
 .st-demo__width, .st-demo__act {
-  font: inherit; font-size: var(--st-fs-2); font-weight: 600; color: var(--st-ink-3);
-  height: 25px; padding: 0 .4rem; border-radius: 7px;
+  /* --st-ink-3 trên nền surface-3 chỉ 3.9:1; nút nhỏ vẫn phải ≥4.5. */
+  font: inherit; font-size: var(--st-fs-2); font-weight: 600; color: var(--st-ink-2);
+  height: 28px; padding: 0 .45rem; border-radius: 7px;
   border: 1px solid var(--st-keyline); background: var(--st-surface); cursor: pointer;
 }
 .st-demo__width { font-family: var(--st-mono); }
@@ -587,9 +630,26 @@ html[data-st-theme="dark"] .hljs-comment { color: #6f7590; }
   flex: 1 1 auto; min-width: 0; border: 0; outline: 0; resize: none; background: transparent;
   padding: .85rem 1rem; color: var(--st-ink);
   font-family: var(--st-mono); font-size: var(--st-fs-3); line-height: 1.62;
-  white-space: pre; overflow: auto;
+  white-space: pre; overflow: auto; tab-size: 2;
 }
 .st-demo__src:focus { box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--st-mau) 35%, transparent); }
+/* textarea chỉ vẽ được MỘT màu chữ, nên phần tô màu nằm ở <pre> dưới, textarea trong suốt
+   chữ nhưng giữ nguyên con trỏ và vùng chọn. Font/padding/line-height PHẢI khớp từng số —
+   lệch một px là các dòng nhảy so nhau khi gõ. */
+.st-demo__ma { position: relative; flex: 1 1 auto; min-width: 0; }
+.st-demo__ma .st-demo__src { display: block; width: 100%; }
+.st-demo__ma .st-demo__highlight {
+  /* Đặc tính (0,2,0): nếu để một class, quy tắc
+     `:is(.st-article,.st-content) pre` (0,1,1) ăn mất position/padding/font-size (đo 11-12). */
+  position: absolute; inset: 0; margin: 0; padding: .85rem 1rem; overflow: hidden; pointer-events: none;
+  font-family: var(--st-mono); font-size: var(--st-fs-3); line-height: 1.62; white-space: pre; tab-size: 2;
+  color: var(--st-ink); background: none; border: 0;
+  /* `text-rendering: optimizeLegibility` (dòng 125) bật kerning+ligature cho <pre> nhưng textarea
+     thì không; hai bên đo advance width khác nhau là lớp phủ trôi dần về cuối dòng. */
+  text-rendering: auto; unicode-bidi: normal;
+}
+.st-demo__src.is-mo { color: transparent; caret-color: var(--st-ink); }
+.st-demo__src.is-mo::selection { background: color-mix(in oklab, var(--st-mau) 28%, transparent); }
 .st-demo__hint {
   margin: 0; padding: .5rem .9rem; border-top: 1px dashed var(--st-keyline);
   font-size: var(--st-fs-3); color: var(--st-ink-3); background: var(--st-surface);
@@ -610,7 +670,7 @@ html[data-st-theme="dark"] .hljs-comment { color: #6f7590; }
    Bản trước viết ".st-demo__css pre" (con) — không phần tử nào khớp, nên mọi quy tắc
    dưới đây im lặng không thi hành, kể cả giới hạn chiều cao và ngắt dòng (đo 10-12-2026:
    panel CSS vẫn cắt ngang dòng dù pre-wrap đã "được đặt"). */
-.st-demo__css {
+.st-demo__pane--css .st-demo__css {
   margin: 0; padding: .5rem .9rem .8rem;
   max-height: 240px; overflow: auto;
   border-top: 1px solid var(--st-keyline);
@@ -693,14 +753,14 @@ html[data-st-theme="dark"] .hljs-comment { color: #6f7590; }
 }
 .st-result a:hover, .st-result.is-sel a { background: var(--st-surface-2); border-color: var(--st-keyline); }
 .st-result__top { display: flex; align-items: center; gap: .5rem; }
-.st-result__grp { font-size: .66rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #fff; background: var(--st-rc, var(--st-mau)); padding: .1rem .4rem; border-radius: 5px; }
+.st-result__grp { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--st-rc-ink, #04121f); background: var(--st-rc, var(--st-mau)); padding: .1rem .4rem; border-radius: 5px; }
 .st-result__title { font-weight: 700; font-size: .93rem; }
 .st-result__desc { font-size: .82rem; color: var(--st-ink-2); line-height: 1.55; }
 .st-result__lop { display: flex; flex-wrap: wrap; gap: .25rem; margin-top: .2rem; }
-.st-result__lop code { font-family: var(--st-mono); font-size: .7rem; padding: .05rem .35rem; border-radius: 5px; background: var(--st-surface-3); color: var(--st-ink-2); }
+.st-result__lop code { font-family: var(--st-mono); font-size: .78rem; padding: .05rem .35rem; border-radius: 5px; background: var(--st-surface-3); color: var(--st-ink-2); }
 .st-results mark { background: color-mix(in oklab, var(--st-mau) 26%, transparent); color: inherit; border-radius: 3px; }
 .st-empty { padding: 1.6rem 1.1rem; text-align: center; color: var(--st-ink-3); font-size: .88rem; }
-.st-modal__foot { display: flex; gap: 1.1rem; padding: .55rem 1.1rem; border-top: 1px solid var(--st-keyline); background: var(--st-surface-2); font-size: .74rem; color: var(--st-ink-3); }
+.st-modal__foot { display: flex; gap: 1.1rem; padding: .55rem 1.1rem; border-top: 1px solid var(--st-keyline); background: var(--st-surface-2); font-size: .78rem; color: var(--st-ink-3); }
 
 /* ── 10. Trang chủ ──────────────────────────────────────────────────────── */
 
@@ -747,12 +807,17 @@ html[data-st-theme="dark"] .st-hero__glow { opacity: .5; }
 .st-hero__cta { display: flex; flex-wrap: wrap; gap: .7rem; margin-bottom: 2.2rem; }
 .st-btn-primary {
   display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
-  background: linear-gradient(135deg, #0ea5e9, #0284c7); border: 1px solid transparent; color: #fff;
+  /* Nền CTA giữ nguyên hue sáng ở CẢ HAI theme, mực đổi sang gần đen: trắng trên #0ea5e9
+     chỉ 2.77:1, trên #0284c7 4.10:1 — hai điểm dừng đều hụt AA cho nút lớn nhất trang chủ
+     (đo 12-12; trước đó cổng BỎ QUA nền gradient nên lỗi này chưa từng được đo).
+     #04121f cho 6.82:1 trên stop nhạt nhất, và brightness(1.07) lúc hover làm nền sáng thêm
+     nên tương phản tăng chứ không giảm. */
+  background: linear-gradient(135deg, #38bdf8, #0ea5e9); border: 1px solid transparent; color: #04121f;
   font-weight: 600; text-decoration: none; cursor: pointer; border-radius: 11px; padding: .62rem 1.25rem;
   box-shadow: 0 10px 26px -12px rgb(2 132 199 / 85%);
   transition: transform .18s var(--st-ease), box-shadow .18s, filter .18s;
 }
-.st-btn-primary:hover { transform: translateY(-2px); filter: brightness(1.07); box-shadow: 0 16px 32px -14px rgb(2 132 199 / 90%); color: #fff; }
+.st-btn-primary:hover { transform: translateY(-2px); filter: brightness(1.07); box-shadow: 0 16px 32px -14px rgb(2 132 199 / 90%); color: #04121f; }
 .st-btn-ghost {
   display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
   font-weight: 600; border-radius: 11px; padding: .62rem 1.25rem; text-decoration: none; cursor: pointer;
@@ -764,7 +829,7 @@ html[data-st-theme="dark"] .st-hero__glow { opacity: .5; }
 .st-hero__stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .4rem; margin: 0; max-width: 34rem; }
 .st-hero__stats > div { padding: .5rem .2rem; border-top: 1px solid var(--st-keyline); }
 .st-hero__stats dt { font-size: 1.5rem; font-weight: 800; letter-spacing: -.03em; color: var(--st-ink); }
-.st-hero__stats dd { margin: 0; font-size: .74rem; color: var(--st-ink-3); line-height: 1.35; }
+.st-hero__stats dd { margin: 0; font-size: .78rem; color: var(--st-ink-3); line-height: 1.35; }
 
 .st-codecard {
   border-radius: var(--st-radius); overflow: hidden;
@@ -777,7 +842,7 @@ html[data-st-theme="dark"] .st-hero__glow { opacity: .5; }
 .st-codecard__bar i:nth-child(1) { background: #ff5f57; }
 .st-codecard__bar i:nth-child(2) { background: #febc2e; }
 .st-codecard__bar i:nth-child(3) { background: #28c840; }
-.st-codecard__bar span { margin-inline-start: .5rem; font-family: var(--st-mono); font-size: .74rem; color: var(--st-ink-3); }
+.st-codecard__bar span { margin-inline-start: .5rem; font-family: var(--st-mono); font-size: .78rem; color: var(--st-ink-3); }
 .st-codecard pre { margin: 0; padding: 1.1rem 1.2rem; background: none; border: 0; font-family: var(--st-mono); font-size: .775rem; line-height: 1.72; overflow: auto; }
 .st-codecard code { font-family: inherit; }
 
@@ -797,7 +862,7 @@ html[data-st-theme="dark"] .st-hero__glow { opacity: .5; }
 .st-home__card:hover { transform: translateY(-4px); box-shadow: var(--st-shadow-2); border-color: color-mix(in oklab, var(--st-mau) 38%, var(--st-keyline)); }
 .st-home__card-head { display: flex; gap: .85rem; align-items: flex-start; }
 .st-home__num {
-  font-family: var(--st-mono); font-size: .78rem; font-weight: 700; color: var(--st-mau);
+  font-family: var(--st-mono); font-size: .78rem; font-weight: 700; color: var(--st-mau-doc, var(--st-mau));
   background: var(--st-mau-soft); border-radius: 8px; padding: .3rem .45rem; flex: 0 0 auto;
 }
 .st-home__card-head h3 { font-size: 1.08rem; font-weight: 700; letter-spacing: -.02em; margin: 0 0 .28rem; }
@@ -808,13 +873,13 @@ html[data-st-theme="dark"] .st-hero__glow { opacity: .5; }
   background: var(--st-surface-2); border: 1px solid var(--st-keyline); color: var(--st-ink-2);
   transition: background .14s, color .14s, border-color .14s;
 }
-.st-home__chip:hover { background: var(--st-mau-soft); color: var(--st-mau); border-color: color-mix(in oklab, var(--st-mau) 35%, var(--st-keyline)); }
+.st-home__chip:hover { background: var(--st-mau-soft); color: var(--st-mau-doc, var(--st-mau)); border-color: color-mix(in oklab, var(--st-mau) 35%, var(--st-keyline)); }
 .st-home__chip.is-cho { opacity: .45; }
 .st-home__card-foot { margin-top: auto; display: flex; align-items: center; gap: .7rem; font-size: .76rem; color: var(--st-ink-3); }
 .st-home__prog { flex: 1 1 auto; height: 4px; border-radius: 4px; background: var(--st-surface-3); overflow: hidden; }
 .st-home__prog i { display: block; height: 100%; background: var(--st-mau); border-radius: 4px; }
 .st-home__count { font-variant-numeric: tabular-nums; white-space: nowrap; }
-.st-home__go { color: var(--st-mau); text-decoration: none; font-weight: 600; white-space: nowrap; }
+.st-home__go { color: var(--st-mau-doc, var(--st-mau)); text-decoration: none; font-weight: 600; white-space: nowrap; }
 .st-home__wait { color: var(--st-ink-3); font-style: italic; }
 
 .st-shift__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.1rem; }
@@ -822,7 +887,10 @@ html[data-st-theme="dark"] .st-hero__glow { opacity: .5; }
 .st-shift__grid span { font-family: var(--st-mono); font-size: .8rem; font-weight: 700; color: var(--st-mau); }
 .st-shift__grid h3 { font-size: 1.05rem; font-weight: 700; margin: .35rem 0 .5rem; letter-spacing: -.02em; }
 .st-shift__grid p { font-size: .875rem; color: var(--st-ink-2); margin: 0; line-height: 1.7; }
-.st-shift__grid code { font-family: var(--st-mono); font-size: .82em; background: var(--st-surface-3); padding: .08rem .3rem; border-radius: 5px; }
+/* max(): quy tắc này (0,2,0) thắng sàn đọc `max(.85em, 13px)` của bài viết (0,1,1), nên nếu để
+   trần .82em thì chữ trong <p> 14px của trang chủ rơi xuống 11.48px (đo 12-12: 5 ô code ở mục
+   "Ba thay đổi lớn nhất" trên index). */
+.st-shift__grid code { font-family: var(--st-mono); font-size: max(.82em, 13px); background: var(--st-surface-3); padding: .08rem .3rem; border-radius: 5px; }
 
 .st-prose { max-width: 47rem; }
 .st-prose h2 { font-size: 1.5rem; font-weight: 800; letter-spacing: -.03em; margin: 2.4rem 0 .8rem; }
@@ -886,6 +954,20 @@ body.st-body--tron .st-sidebar.is-open { transform: none; }
 body.st-body--tron .st-only-mobile { display: grid; }
 body.st-body--tron .st-col { max-width: none; }
 body.st-body--tron .st-rail { display: none; }
+/* Khổ rộng giữ nguyên một dòng vì so sánh cột dọc quan trọng hơn; ở chỗ hẹp thì cuộn ngang
+   là không đọc nổi. Container query cho ô sửa mã: cột mã hẹp vì khung hẹp, không phải vì
+   cửa sổ hẹp — hai chuyện khác nhau trên màn dọc. */
+.st-demo__pane--code { container-type: inline-size; }
+@container (max-width: 560px) {
+  .st-demo__src, .st-demo__ma .st-demo__highlight { white-space: pre-wrap; overflow-wrap: anywhere; }
+  /* Bánh số dòng kẻ theo DÒNG LOGICAL (white-space:pre). Mở pre-wrap thì một dòng dài chiếm hai
+     hàng thật, số 12 rơi xuống ngang dòng 8 — đánh số lúc này là nói sai, nên ẩn hẳn. */
+  .st-demo__ln { display: none; }
+}
+@media (max-width: 640px) {
+  :is(.st-article, .st-content) pre > code { white-space: pre-wrap; overflow-wrap: anywhere; }
+}
+
 @media (max-width: 575.98px) {
   .st-searchbtn { min-width: 0; width: 34px; justify-content: center; padding: 0; }
   .st-searchbtn__label, .st-searchbtn kbd { display: none; }
@@ -912,9 +994,15 @@ body.st-body--tron .st-rail { display: none; }
   .st-demo__pane--css { display: block !important; }
   .st-demo__pane--code { display: block !important; }
   :is(.st-article, .st-content) pre { white-space: pre-wrap; border: 1px solid #ccc; }
+  .st-demo__src, .st-demo__ma .st-demo__highlight { white-space: pre-wrap; overflow-wrap: anywhere; }
+  /* Giấy đã pre-wrap thì bánh số dòng lệch thật — cùng lý do như @container 560px ở trên. */
+  .st-demo__ln { display: none; }
   :is(.st-article, .st-content) a { color: #000; text-decoration: none; }
   :is(.st-article, .st-content) h2, :is(.st-article, .st-content) h3 { break-after: avoid; }
   .st-table-wrap { overflow: visible; }
+  /* `.st-reveal` dựng hình bằng IntersectionObserver lúc CUỘN. Người in ngay từ đầu trang chưa hề
+     cuộn tới các khối dưới, chúng còn opacity:0 — in ra thành khoảng trắng trên giấy. */
+  .st-reveal { opacity: 1 !important; transform: none !important; }
 }
 
 /* ── 14. Trang bàn dựng (Studio) ────────────────────────────────────────── */
@@ -1013,7 +1101,10 @@ body.st-body--tron .st-rail { display: none; }
 .st-studio__dieu-khien { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .9rem; padding: .45rem .6rem; border-bottom: 1px solid var(--st-keyline); background: var(--st-surface); flex: 0 0 auto; }
 .st-knob { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
 .st-knob__ten { font-size: var(--st-fs-1); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--st-ink-3); }
-.st-sw { width: 1.35rem; height: 1.35rem; border-radius: 50%; cursor: pointer; border: 2px solid transparent; box-shadow: 0 0 0 1px var(--st-keyline) inset; padding: 0; transition: transform .15s; }
+.st-sw { position: relative; width: 1.35rem; height: 1.35rem; border-radius: 50%; cursor: pointer; border: 2px solid transparent; box-shadow: 0 0 0 1px var(--st-keyline) inset; padding: 0; transition: transform .15s; }
+/* Viên màu phải nhỏ để xem được cả dải, nhưng vùng bấm thì không: lớp phủ mở nó ra 32px
+   mà hình dáng giữ nguyên. */
+.st-sw::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; }
 .st-sw:hover { transform: scale(1.15); }
 .st-sw.is-on { border-color: var(--st-ink); box-shadow: 0 0 0 2px var(--st-surface) inset, 0 0 0 1px var(--st-keyline); }
 .st-btn {
@@ -1022,9 +1113,9 @@ body.st-body--tron .st-rail { display: none; }
   transition: background .15s, color .15s, border-color .15s;
 }
 .st-btn:hover { background: var(--st-surface-2); color: var(--st-ink); }
-.st-btn.is-on { background: var(--st-mau); border-color: var(--st-mau); color: #fff; font-weight: 600; }
-.st-btn--go { background: var(--st-mau); border-color: var(--st-mau); color: #fff; font-weight: 600; }
-.st-btn--go:hover { filter: brightness(1.07); color: #fff; }
+.st-btn.is-on { background: var(--st-mau); border-color: var(--st-mau); color: var(--st-mau-ink); font-weight: 600; }
+.st-btn--go { background: var(--st-mau); border-color: var(--st-mau); color: var(--st-mau-ink); font-weight: 600; }
+.st-btn--go:hover { filter: brightness(1.07); color: var(--st-mau-ink); }
 
 /* `overflow: auto` trên cả hai trục: iframe mang bề rộng thật (1280px), và khi người dùng
    chọn tỉ lệ 100% thì phần thừa PHẢI cuộn được thay vì bị cắt — đó là cách duy nhất đọc được
@@ -1065,10 +1156,10 @@ body.st-body--tron .st-rail { display: none; }
 .st-studio__lop[draggable="true"]:active { cursor: grabbing; }
 .st-studio__so { width: 1.35rem; height: 1.35rem; flex: 0 0 auto; display: grid; place-items: center; border-radius: 6px; background: var(--st-surface-3); font-size: var(--st-fs-1); font-weight: 700; color: var(--st-ink-3); }
 .st-studio__ten { flex: 1 1 auto; min-width: 0; }
-.st-studio__ten button { font: inherit; font-size: var(--st-fs-3); font-weight: 500; cursor: pointer; display: block; width: 100%; text-align: start; border: 0; background: transparent; color: var(--st-ink); padding: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.st-studio__ten button { font: inherit; font-size: var(--st-fs-3); font-weight: 500; cursor: pointer; display: block; width: 100%; text-align: start; border: 0; background: transparent; color: var(--st-ink); padding: .25rem 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .st-studio__ten button:focus-visible { outline: 2px solid var(--st-mau); outline-offset: 2px; border-radius: 4px; }
 .st-studio__hanh { display: flex; gap: .1rem; flex: 0 0 auto; }
-.st-studio__hanh button { font: inherit; font-size: var(--st-fs-2); line-height: 1; cursor: pointer; width: 1.5rem; height: 1.5rem; border-radius: 6px; border: 1px solid transparent; background: transparent; color: var(--st-ink-3); }
+.st-studio__hanh button { font: inherit; font-size: var(--st-fs-2); line-height: 1; cursor: pointer; width: 1.75rem; height: 1.75rem; border-radius: 6px; border: 1px solid transparent; background: transparent; color: var(--st-ink-3); }
 .st-studio__hanh button:hover { background: var(--st-surface); border-color: var(--st-keyline); color: var(--st-ink); }
 
 #st-bao {
